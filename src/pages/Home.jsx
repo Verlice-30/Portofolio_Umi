@@ -167,7 +167,7 @@ export default function Home() {
           <div className="contact-info">
             <a href="mailto:Bublupblup@gmail.com">Bublupblup@gmail.com</a>
             <a href="tel:081539864547">081539864547</a>
-            <span>IG : Bubicart</span>
+            <span>IG : Bubi</span>
           </div>
         </Reveal>
       </section>
