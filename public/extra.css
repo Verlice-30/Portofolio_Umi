@@ -1,0 +1,50 @@
+/* Dimuat SETELAH style.css: menetralkan reveal CSS lama (diganti Framer Motion) + gaya baru */
+.section-heading, .about-grid, .skill-card, .timeline-item,
+.education-box, .gallery-card, .contact {
+  opacity: 1; transform: none;
+  transition: border-color .3s, transform .3s;
+}
+.gallery-card { display: block; }
+.navbar { transition: padding .3s ease; }
+.navbar.scrolled { padding-top: 14px; padding-bottom: 14px; }
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--red);
+  transform-origin: 0 50%; z-index: 2000; }
+
+/* Tirai transisi antar halaman */
+.curtain { position: fixed; inset: 0; z-index: 3000; background: var(--red); pointer-events: none; }
+.curtain-dark { z-index: 2999; background: var(--red-dark); }
+
+/* =====================================
+   FONT: Playfair Display (judul) + DM Sans (teks)
+===================================== */
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+body { font-family: var(--font-body); }
+h1, h2, .logo, .hero-number { font-family: var(--font-display); }
+h3, h4 { font-family: var(--font-body); }
+
+h1 { font-weight: 500; font-style: normal; }
+h2 { font-weight: 600; }
+.logo { font-weight: 700; letter-spacing: 0; }
+
+/* kata berwarna merah dibuat miring supaya lebih elegan */
+.hero h1 span, .project-hero h1 span,
+.contact h2 span, .section-heading h2 span, .category-header h2 span { font-style: italic; }
+
+.hero h1 { letter-spacing: -1px; line-height: 1.1; }
+.project-hero h1 { letter-spacing: -2px; line-height: 1.05; }
+.detail-header h1 { letter-spacing: 1px; line-height: 1.15; }
+.eyebrow { font-family: var(--font-body); }
+
+@media (min-width: 651px) {
+  .hero h1 { font-size: clamp(46px, 5.4vw, 78px); }
+  .project-hero h1 { font-size: clamp(52px, 7vw, 92px); }
+  .detail-header h1 { font-size: clamp(32px, 5vw, 60px); }
+}
+@media (max-width: 650px) {
+  .hero h1 { font-size: 44px; letter-spacing: -1px; }
+  .project-hero h1 { font-size: 56px; letter-spacing: -1px; }
+  .detail-header h1 { font-size: 32px; }
+}
