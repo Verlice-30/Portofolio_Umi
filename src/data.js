@@ -8,11 +8,13 @@ export const skills = [
 export const softSkills = ["Creative", "Teamwork", "Time Management", "Discipline", "Adaptability"];
 
 export const experience = [
+  ["2026", "Graphics Designer", "ShoePolice", "Membuat postingan feeds Instagram di akun shoepolice_, femme_police, nspproject."],
   ["2025 — 2026", "Lineart Assistant", "Webtoon Official", "Melakukan lineart dari sketsa kasar, merapikan lineart, serta menambahkan atau memperbaiki aset gambar."],
   ["2025 — 2026", "Comic Artist, Illustrator & Graphic Designer", "Mizan Publishing — Internship", "Membuat komik strip untuk feed Instagram KKPK, komik buku KKPK, ilustrasi wallpaper, dan menyusun katalog buku Mizan."],
   ["2024 — 2025", "Author – Please Take Me!", "Webtoon Canvas", "Membuat cerita, sketsa, aset, lineart, coloring, dan finishing."],
   ["2025", "Character Design", "Poppy Peach Studio", "Riset referensi karakter, sketsa, revisi, finishing, dan pembuatan aset rintangan."],
-  ["2025", "Rebranding Projects", "Poppy Peach Studio & Kiwari Studio", "Rebranding Koperasi Nanas Pemalang dan UMKM JN Crepes, termasuk logo, GSM, supergraphic, dan desain kemasan."],
+  ["2025", "Rebranding Projects Nanas Pemalang", "Poppy Peach Studio & Kiwari Studio", "Rebranding Koperasi Nanas Pemalang, termasuk logo, GSM, supergraphic, dan desain kemasan."],
+  ["2025", "Rebranding Projects Jn Crepes", "Poppy Peach Studio & Kiwari Studio", "Rebranding Koperasi JN Crepes, termasuk logo, GSM, supergraphic, dan desain kemasan."],
   ["2024", "Cergam Remaja", "Kolaborasi Siar Sirah", "Membuat cerita, storyboard, desain karakter, dan layout buku."],
   ["2020 — 2021", "Graphic Design Internship", "Sky Line Printing", "Mendesain banner, spanduk, pamflet, brosur, undangan, dan kartu nama."],
 ];
