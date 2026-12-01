@@ -114,3 +114,21 @@ h2 { font-weight: 600; }
   background: var(--red);
   color: #fff;
 }
+
+.primary-btn {
+  background: #25e5e0;
+  color: #090909;
+}
+.primary-btn:hover {
+  background: #fff;
+  color: #090909;
+  box-shadow: 0 10px 30px rgba(37, 229, 224, 0.25);   /* bayangan saat hover, ikut cyan */
+}
+
+.nav-links .project-link,
+.nav-links .project-link.active {
+  color: #25e5e0;
+}
+.nav-links .project-link:hover {
+  color: #fff;
+}
