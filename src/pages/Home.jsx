@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import Reveal from "../components/Reveal.jsx";
+import PixelFlower from "../components/PixelFlower.jsx";
 import { skills, softSkills, experience } from "../data.js";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } };
@@ -23,6 +24,7 @@ export default function Home() {
     <main>
       {/* HERO */}
       <section className="hero section" id="home">
+        <PixelFlower />
         <motion.div className="hero-content" variants={container} initial="hidden" animate="show">
           <motion.p variants={item} className="eyebrow">GRAPHIC DESIGNER / ILLUSTRATOR / COMIC ARTIST</motion.p>
           <motion.h1 variants={item}>Creating<br /><span>Visual Stories.</span></motion.h1>
