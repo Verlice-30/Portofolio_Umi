@@ -3,7 +3,6 @@ import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import Reveal from "../components/Reveal.jsx";
 import Lightbox from "../components/Lightbox.jsx";
-import PixelFlower from "../components/PixelFlower.jsx";
 import { projects } from "../data.js";
 
 export default function ProjectDetail() {
@@ -40,7 +39,6 @@ function Detail({ p }) {
 
   return (
     <main className="detail-page">
-      <PixelFlower />
       <section className="detail-header">
         <motion.p className="detail-category" {...fade(0)}>{p.label}</motion.p>
         <motion.h1 {...fade(0.1)}>{p.title}</motion.h1>
