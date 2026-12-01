@@ -24,6 +24,7 @@ export default function Home() {
     <main>
       {/* HERO */}
       <section className="hero section" id="home">
+        <PixelFlower />
         <motion.div className="hero-content" variants={container} initial="hidden" animate="show">
           <motion.p variants={item} className="eyebrow">GRAPHIC DESIGNER / ILLUSTRATOR / COMIC ARTIST</motion.p>
           <motion.h1 variants={item}>Creating<br /><span>Visual Stories.</span></motion.h1>
