@@ -71,3 +71,30 @@ h2 { font-weight: 600; }
 @media (max-width: 1000px) {
   .pixel-field { top: auto; height: 640px; opacity: 0.35; }
 }
+
+/* =====================================
+   PIXEL FLOWER (hiasan hero)
+===================================== */
+.hero { position: relative; overflow: clip; }
+.hero-content, .hero-visual { position: relative; z-index: 1; }
+
+.pixel-flower {
+  position: absolute;
+  top: 70px;
+  right: 2%;
+  height: calc(100% - 70px);
+  aspect-ratio: 49 / 73;
+  z-index: 0;
+  color: var(--red);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.pixel-flower-inner, .pixel-flower svg { width: 100%; height: 100%; display: block; }
+
+@media (max-width: 1000px) {
+  .pixel-flower {
+    top: auto; bottom: 30px; right: 50%;
+    height: 640px; transform: translateX(50%);
+    opacity: 0.35;
+  }
+}
