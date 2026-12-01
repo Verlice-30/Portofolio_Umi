@@ -162,7 +162,7 @@ export default function Home() {
           <h2>Let's create<br /><span>something together.</span></h2>
           <p>Punya ide atau ingin berkolaborasi? Mari kita buat sesuatu yang menarik.</p>
           <motion.a href="mailto:Bublupblup@gmail.com" className="btn primary-btn"
-            animate={{ boxShadow: ["0 0 0 0 rgba(229,37,42,.5)", "0 0 0 18px rgba(229,37,42,0)"] }}
+            animate={{ boxShadow: ["0 0 0 0 rgba(37,229,224,.4)", "0 0 0 18px rgba(37,229,224,0)"] }}
             transition={{ repeat: Infinity, duration: 1.8 }}>
             Let's Talk ↗
           </motion.a>
