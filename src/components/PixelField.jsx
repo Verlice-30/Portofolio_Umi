@@ -31,8 +31,8 @@ const layer = (count, margin, hMin, hMax, opacity, z) =>
   });
 
 const FLOWERS = [
-  ...layer(10, 8, 20, 72, 0.45, 0),   // lapis belakang (lebih samar)
-  ...layer(11, 3, 26, 88, 1, 1),      // lapis depan
+  ...layer(10, 8, 3, 20, 0.45, 0),   // lapis belakang (lebih samar)
+  ...layer(11, 3, 5, 26, 1, 1),      // lapis depan
 ];
 
 export default function PixelField() {
