@@ -98,3 +98,10 @@ h2 { font-weight: 600; }
     opacity: 0.35;
   }
 }
+
+/*tombol*/
+.contact p:not(.eyebrow) {
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
