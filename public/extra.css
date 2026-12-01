@@ -105,3 +105,12 @@ h2 { font-weight: 600; }
   line-height: 1.8;
   margin-bottom: 30px;
 }
+
+.contact .primary-btn {
+  background: #25e5e0;
+  color: #090909;
+}
+.contact .primary-btn:hover {
+  background: var(--red);
+  color: #fff;
+}
