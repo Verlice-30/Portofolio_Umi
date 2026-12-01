@@ -50,28 +50,24 @@ h2 { font-weight: 600; }
 }
 
 /* =====================================
-   PIXEL FLOWER (hiasan hero)
+   PIXEL FIELD (ladang bunga di hero)
 ===================================== */
 .hero { position: relative; overflow: clip; }
 .hero-content, .hero-visual { position: relative; z-index: 1; }
 
-.pixel-flower {
-  position: absolute;
-  top: 70px;
-  right: 2%;
-  height: calc(100% - 70px);
-  aspect-ratio: 49 / 73;
-  z-index: 0;
-  color: var(--red);
-  opacity: 0.8;
+.pixel-field {
+  position: absolute; inset: 0;
+  z-index: 0; color: var(--red);
+  opacity: 0.6;                 /* makin kecil = makin samar */
   pointer-events: none;
 }
-.pixel-flower-inner, .pixel-flower svg { width: 100%; height: 100%; display: block; }
+.pf-flower {
+  position: absolute; bottom: -1%;
+  aspect-ratio: 49 / 73;
+  transform: translateX(-36%);  /* batang bunga tepat di titik "left" */
+}
+.pf-inner, .pf-flower svg { width: 100%; height: 100%; display: block; }
 
 @media (max-width: 1000px) {
-  .pixel-flower {
-    top: auto; bottom: 30px; right: 50%;
-    height: 640px; transform: translateX(50%);
-    opacity: 0.35;
-  }
+  .pixel-field { top: auto; height: 640px; opacity: 0.35; }
 }
