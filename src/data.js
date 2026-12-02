@@ -34,7 +34,6 @@ const P = (id, cat, label, tag, title, sub, cover, prefix, count, extra = {}) =>
 export const projects = [
   P("math-survival-camp", "boardgame", "BOARD GAME", "BOARD GAME", "Math Survival Camp", "Board Game Design", "project-math-survival-camp.png", "math-survival-camp", 10),
   P("eiyo-skin", "design", "DESIGN", "DESIGN", "Design Mascot Eiyo Skin", "Character / Branding Design", "project-eiyo-skin.jpg", "eiyo-skin", 4, { role: "Graphic Designer" }),
-  P("font-modular", "design", "DESIGN", "TYPOGRAPHY", "Font Modular", "Modular Typography", "project-font-modular.jpg", "font-modular", 8),
   P("graphic-standar-manual", "design", "DESIGN", "BRANDING", "Graphic Standar Manual", "Brand Identity Guideline", "project-graphic-standar-manual.jpg", "graphic-standar-manual", 19, { role: "Graphic Designer" }),
   P("nirmana-digital", "design", "DESIGN", "DIGITAL ART", "Nirmana Digital", "Digital Composition", "project-nirmana-digital.jpg", "nirmana-digital", 14),
   P("typography-siger", "design", "DESIGN", "TYPOGRAPHY", "Typography Siger", "Typography Design", "project-typography-siger.jpg", "typography-siger", 14),
@@ -43,6 +42,5 @@ export const projects = [
   P("ilustrasi-01", "ilustrasi", "ILLUSTRATION", "ILLUSTRATION", "Cerita Gambar", "Illustration Project", "project-cergam.jpg", "cergam", 8, { role: "Illustrator" }),
   P("ilustrasi-02", "ilustrasi", "ILLUSTRATION", "ILLUSTRATION", "Ilustrasi", "Illustration Project", "project-ilustrasi-02.jpg", "ilustrasi-02", 11, { role: "Illustrator" }),
   P("komik-01", "komik", "COMIC", "COMIC", "Webtoon", "Comic Project", "project-komik-01.jpg", "webtoon", 6, { role: "Comic Artist" }),
-  P("komik-02", "komik", "COMIC", "COMIC", "Komik 02", "Comic Project", "project-komik-02.jpg", "komik-02", 1, { role: "Comic Artist" }),
   P("tradisional", "tradisional", "TRADITIONAL ART", "TRADITIONAL ART", "Traditional Artwork", "27 Artwork Collections", "project-tradisional.jpg", "tradisional", 27, { role: "Artist", type: "Traditional Illustration", desc: "A collection of 27 traditional artworks." }),
 ];
