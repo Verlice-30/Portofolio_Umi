@@ -46,6 +46,14 @@ export default function Home() {
             <span>{en ? "BASED IN BANDUNG, INDONESIA" : "BERDOMISILI DI BANDUNG, INDONESIA"}</span>
             <span>{en ? "AVAILABLE FOR CREATIVE COLLABORATION" : "TERBUKA UNTUK KOLABORASI KREATIF"}</span>
           </motion.div>
+          <motion.p variants={item} className="spider-hint">
+            <span className="hint-desk">{en ? "Psst, there's a spider here. Press Delete or " : "Psst, ada laba-laba di sini. Tekan tombol Delete atau "}</span>
+            <span className="hint-mob">{en ? "Psst, there's a spider here. " : "Psst, ada laba-laba di sini. "}</span>
+            <button type="button" onClick={() => window.dispatchEvent(new Event("spider:clear"))}>
+              {en ? "clear the webs" : "hapus benangnya"}
+            </button>
+            <span className="hint-desk">{en ? "." : "."}</span>
+          </motion.p>
         </motion.div>
 
         <motion.div className="hero-visual"

@@ -220,7 +220,8 @@ function drawWeb(now){
 }
 function clearWeb(){ strands = []; anchors = []; last = null; }
 const kd = e => { if (e.key === 'Delete' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) clearWeb(); };
-addEventListener('keydown', kd); offs.push(() => removeEventListener('keydown', kd));
+addEventListener('keydown', kd); addEventListener('spider:clear', clearWeb);
+offs.push(() => { removeEventListener('keydown', kd); removeEventListener('spider:clear', clearWeb); });
 
 /* ---------- lalat ---------- */
 const fly = { x: pointer.x + 120, y: pointer.y - 60, vx: 60, vy: -30, t: Math.random() * 100 };
