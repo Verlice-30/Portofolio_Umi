@@ -161,15 +161,15 @@ export default function Home() {
           <p className="eyebrow">04 / GET IN TOUCH</p>
           <h2>Let's create<br /><span>something together.</span></h2>
           <p>Punya ide atau ingin berkolaborasi? Mari kita buat sesuatu yang menarik.</p>
-          <motion.a href="mailto:Bublupblup@gmail.com" className="btn primary-btn"
+          <motion.a href="https://wa.me/6281539864547?text=Halo%20Umi%2C%20saya%20lihat%20portofolio%20kamu%20dan%20ingin%20ngobrol%20soal%20kolaborasi."
+            target="_blank" rel="noopener noreferrer" className="btn primary-btn"
             animate={{ boxShadow: ["0 0 0 0 rgba(37,229,224,.4)", "0 0 0 18px rgba(37,229,224,0)"] }}
             transition={{ repeat: Infinity, duration: 1.8 }}>
             Let's Talk ↗
           </motion.a>
           <div className="contact-info">
             <a href="mailto:Bublupblup@gmail.com">Bublupblup@gmail.com</a>
-            <a href="tel:081539864547">081539864547</a>
-            <span>IG : Bubicart</span>
+            <a href="https://www.instagram.com/bubicart/" target="_blank" rel="noopener noreferrer">IG : Bubicart</a>
           </div>
         </Reveal>
       </section>
