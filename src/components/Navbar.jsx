@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useLang, LangSwitch } from "../i18n.jsx";
 
-const links = ["home", "about", "skills", "experience"];
+const links = [
+  ["home", { en: "Home", id: "Beranda" }],
+  ["about", { en: "About", id: "Tentang" }],
+  ["skills", { en: "Skills", id: "Keahlian" }],
+  ["experience", { en: "Experience", id: "Pengalaman" }],
+];
 
 export default function Navbar() {
   const { pathname } = useLocation();
+  const { lang, t } = useLang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState("home");
@@ -43,23 +50,27 @@ export default function Navbar() {
       </Link>
 
       {isDetail ? (
-        <Link to="/projects" className="back-link" style={{ margin: 0 }}>← BACK TO PROJECTS</Link>
+        <div className="nav-detail-right">
+          <LangSwitch />
+          <Link to="/projects" className="back-link" style={{ margin: 0 }}>{lang === "en" ? "← BACK TO PROJECTS" : "← KEMBALI KE PROYEK"}</Link>
+        </div>
       ) : (
         <>
+          <LangSwitch />
           <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={open}
             onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
 
           <nav className={`nav-links ${open ? "active" : ""}`}>
-            {links.map((l) => (
+            {links.map(([l, label]) => (
               <Link key={l} to={`/#${l}`} onClick={close}
                 className={isHome && current === l ? "active" : ""}>
-                {l[0].toUpperCase() + l.slice(1)}
+                {t(label)}
               </Link>
             ))}
             <Link to="/projects" onClick={close} className={`project-link ${pathname === "/projects" ? "active" : ""}`}>
-              Projects ↗
+              {lang === "en" ? "Projects" : "Proyek"} ↗
             </Link>
-            <Link to="/#contact" onClick={close}>Contact</Link>
+            <Link to="/#contact" onClick={close}>{lang === "en" ? "Contact" : "Kontak"}</Link>
           </nav>
         </>
       )}

@@ -6,6 +6,7 @@ import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
 import Projects from "./pages/Projects.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
+import { useLang } from "./i18n.jsx";
 
 const ease = [0.76, 0, 0.24, 1];
 
@@ -39,6 +40,7 @@ function Page({ children }) {
 
 export default function App() {
   const location = useLocation();
+  const { lang } = useLang();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
@@ -61,7 +63,9 @@ export default function App() {
           <Route path="/projects/:id" element={<Page><ProjectDetail /></Page>} />
         </Routes>
       </AnimatePresence>
-      <Footer right={location.pathname === "/" ? "WEBSITE DEVELOPED BY VERLICE." : "CREATIVE PORTFOLIO."} />
+      <Footer right={location.pathname === "/"
+        ? (lang === "en" ? "WEBSITE DEVELOPED BY VERLICE." : "WEBSITE DIKEMBANGKAN OLEH VERLICE.")
+        : (lang === "en" ? "CREATIVE PORTFOLIO." : "PORTOFOLIO KREATIF.")} />
     </>
   );
 }

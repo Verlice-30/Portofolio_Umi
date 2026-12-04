@@ -1,33 +1,63 @@
+// Teks dua bahasa ditulis sebagai { en: "...", id: "..." }.
 export const skills = [
-  ["Illustration", "Mengembangkan ilustrasi dengan berbagai art style."],
-  ["Comic Art", "Membuat cerita, sketsa, storyboard, dan komik."],
-  ["Graphic Design", "Logo, branding, layout, katalog, dan desain publikasi."],
-  ["Character Design", "Riset referensi, sketsa, revisi, dan finishing karakter."],
+  ["Illustration", { en: "Developing illustrations across a wide range of art styles.", id: "Mengembangkan ilustrasi dengan berbagai art style." }],
+  ["Comic Art", { en: "Creating stories, sketches, storyboards, and comics.", id: "Membuat cerita, sketsa, storyboard, dan komik." }],
+  ["Graphic Design", { en: "Logos, branding, layouts, catalogs, and publication design.", id: "Logo, branding, layout, katalog, dan desain publikasi." }],
+  ["Character Design", { en: "Reference research, sketching, revisions, and character finishing.", id: "Riset referensi, sketsa, revisi, dan finishing karakter." }],
 ];
 
-export const softSkills = ["Creative", "Teamwork", "Time Management", "Discipline", "Adaptability"];
+export const softSkills = [
+  { en: "Creative", id: "Kreatif" },
+  { en: "Teamwork", id: "Kerja Tim" },
+  { en: "Time Management", id: "Manajemen Waktu" },
+  { en: "Discipline", id: "Disiplin" },
+  { en: "Adaptability", id: "Adaptif" },
+];
 
 export const experience = [
-  ["2026", "Graphics Designer", "ShoePolice", "Membuat postingan feeds Instagram di akun shoepolice_, femme_police, nspproject."],
-  ["2025 — 2026", "Lineart Assistant", "Webtoon Official", "Melakukan lineart dari sketsa kasar, merapikan lineart, serta menambahkan atau memperbaiki aset gambar."],
-  ["2025 — 2026", "Comic Artist, Illustrator & Graphic Designer", "Mizan Publishing — Internship", "Membuat komik strip untuk feed Instagram KKPK, komik buku KKPK, ilustrasi wallpaper, dan menyusun katalog buku Mizan."],
-  ["2024 — 2025", "Author – Please Take Me!", "Webtoon Canvas", "Membuat cerita, sketsa, aset, lineart, coloring, dan finishing."],
-  ["2025", "Character Design", "Poppy Peach Studio", "Riset referensi karakter, sketsa, revisi, finishing, dan pembuatan aset rintangan."],
-  ["2025", "Rebranding Projects Nanas Pemalang", "Poppy Peach Studio & Kiwari Studio", "Rebranding Koperasi Nanas Pemalang, termasuk logo, GSM, supergraphic, dan desain kemasan."],
-  ["2025", "Rebranding Projects Jn Crepes", "Poppy Peach Studio & Kiwari Studio", "Rebranding Koperasi JN Crepes, termasuk logo, GSM, supergraphic, dan desain kemasan."],
-  ["2024", "Cergam Remaja", "Kolaborasi Siar Sirah", "Membuat cerita, storyboard, desain karakter, dan layout buku."],
-  ["2020 — 2021", "Graphic Design Internship", "Sky Line Printing", "Mendesain banner, spanduk, pamflet, brosur, undangan, dan kartu nama."],
+  ["2026", "Graphic Designer", "ShoePolice",
+    { en: "Created Instagram feed posts for the shoepolice_, femme_police, and nspproject accounts.",
+      id: "Membuat postingan feeds Instagram di akun shoepolice_, femme_police, nspproject." }],
+  ["2025 — 2026", "Lineart Assistant", "Webtoon Official",
+    { en: "Turned rough sketches into clean lineart, refined lines, and added or fixed image assets.",
+      id: "Melakukan lineart dari sketsa kasar, merapikan lineart, serta menambahkan atau memperbaiki aset gambar." }],
+  ["2025 — 2026", "Comic Artist, Illustrator & Graphic Designer", "Mizan Publishing — Internship",
+    { en: "Created comic strips for the KKPK Instagram feed, KKPK comic books, and wallpaper illustrations, and compiled Mizan's book catalog.",
+      id: "Membuat komik strip untuk feed Instagram KKPK, komik buku KKPK, ilustrasi wallpaper, dan menyusun katalog buku Mizan." }],
+  ["2024 — 2025", "Author – Please Take Me!", "Webtoon Canvas",
+    { en: "Wrote the story and handled the sketches, assets, lineart, coloring, and finishing.",
+      id: "Membuat cerita, sketsa, aset, lineart, coloring, dan finishing." }],
+  ["2025", "Character Design", "Poppy Peach Studio",
+    { en: "Researched character references, sketched, revised, finished characters, and created obstacle assets.",
+      id: "Riset referensi karakter, sketsa, revisi, finishing, dan pembuatan aset rintangan." }],
+  ["2025", { en: "Rebranding Project – Nanas Pemalang", id: "Rebranding Projects Nanas Pemalang" }, "Poppy Peach Studio & Kiwari Studio",
+    { en: "Rebranded the Nanas Pemalang cooperative, including the logo, GSM, supergraphics, and packaging design.",
+      id: "Rebranding Koperasi Nanas Pemalang, termasuk logo, GSM, supergraphic, dan desain kemasan." }],
+  ["2025", { en: "Rebranding Project – JN Crepes", id: "Rebranding Projects Jn Crepes" }, "Poppy Peach Studio & Kiwari Studio",
+    { en: "Rebranded the JN Crepes cooperative, including the logo, GSM, supergraphics, and packaging design.",
+      id: "Rebranding Koperasi JN Crepes, termasuk logo, GSM, supergraphic, dan desain kemasan." }],
+  ["2024", { en: "Teen Picture Comic (Cergam Remaja)", id: "Cergam Remaja" }, { en: "Siar Sirah Collaboration", id: "Kolaborasi Siar Sirah" },
+    { en: "Wrote the story and created the storyboard, character designs, and book layout.",
+      id: "Membuat cerita, storyboard, desain karakter, dan layout buku." }],
+  ["2020 — 2021", "Graphic Design Internship", "Sky Line Printing",
+    { en: "Designed banners, posters, pamphlets, brochures, invitations, and business cards.",
+      id: "Mendesain banner, spanduk, pamflet, brosur, undangan, dan kartu nama." }],
 ];
 
 export const categories = [
-  ["all", "All Works"], ["boardgame", "Board Game"], ["design", "Design"],
-  ["game", "Game"], ["ilustrasi", "Ilustrasi"], ["komik", "Komik"], ["tradisional", "Tradisional"],
+  ["all", { en: "All Works", id: "Semua Karya" }],
+  ["boardgame", "Board Game"],
+  ["design", { en: "Design", id: "Desain" }],
+  ["game", "Game"],
+  ["ilustrasi", { en: "Illustration", id: "Ilustrasi" }],
+  ["komik", { en: "Comics", id: "Komik" }],
+  ["tradisional", { en: "Traditional", id: "Tradisional" }],
 ];
 
 // id = dipakai di URL (/projects/:id). cover = gambar kartu. prefix+count = gambar galeri detail.
 const P = (id, cat, label, tag, title, sub, cover, prefix, count, extra = {}) => ({
   id, cat, label, tag, title, sub, cover, prefix, count,
-  desc: extra.desc ?? `${sub}.`, type: extra.type ?? sub,
+  desc: extra.desc, type: extra.type ?? sub,
   year: "2025", role: extra.role ?? "Designer", video: extra.video,
 });
 

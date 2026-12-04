@@ -143,3 +143,35 @@ h2 { font-weight: 600; }
   color: var(--red); border: 1px solid var(--red); border-radius: 999px;
   padding: 2px 10px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
 }
+
+/* Tombol ganti bahasa EN | ID */
+.navbar .logo { order: 0; }
+.navbar .nav-links { order: 1; margin-left: auto; }
+.navbar .lang-switch { order: 2; margin-left: 28px; }
+.navbar .menu-toggle { order: 3; }
+.lang-switch {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px;
+  flex-shrink: 0;
+}
+.lang-switch button {
+  background: transparent; border: 0; color: var(--gray); cursor: pointer;
+  font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  padding: 5px 10px; border-radius: 999px; transition: background .25s, color .25s;
+}
+.lang-switch button:hover { color: #fff; }
+.lang-switch button.active { background: var(--red); color: #fff; }
+.nav-detail-right { display: flex; align-items: center; gap: 20px; }
+.nav-detail-right .lang-switch { margin-left: 0; }
+@media (max-width: 650px) {
+  .navbar .lang-switch { margin-left: auto; margin-right: 14px; }
+  .nav-detail-right { gap: 12px; }
+  .nav-detail-right .lang-switch { margin-right: 0; }
+  .nav-detail-right .back-link { font-size: 11px; }
+}
+@media (max-width: 650px) {
+  .navbar .logo { font-size: 18px; letter-spacing: 1px; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .navbar .logo { font-size: 16px; letter-spacing: .5px; }
+  .lang-switch button { padding: 4px 8px; }
+}
