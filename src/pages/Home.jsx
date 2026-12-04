@@ -147,9 +147,12 @@ export default function Home() {
           <div className="education-box">
             <p className="eyebrow">EDUCATION</p>
             <h3>Universitas Pendidikan Indonesia</h3>
+            <p className="edu-major">S1 Desain Komunikasi Visual</p>
             <p>2022 — 2026</p>
+            <p className="edu-gpa">IPK 3,87 <span>Cumlaude</span></p>
             <div className="education-divider" />
             <h3>SMK Negeri 03 Bengkulu Utara</h3>
+            <p className="edu-major">Multimedia</p>
             <p>2020 — 2021</p>
           </div>
         </Reveal>
