@@ -5,6 +5,7 @@ import Reveal from "../components/Reveal.jsx";
 import PixelField from "../components/PixelField.jsx";
 import { skills, softSkills, experience } from "../data.js";
 import { useLang } from "../i18n.jsx";
+import SpiderWeb from "../components/SpiderWeb.jsx";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } };
 const item = {
@@ -25,12 +26,13 @@ export default function Home() {
 
   return (
     <main>
+      <SpiderWeb />
       {/* HERO */}
       <section className="hero section" id="home">
         <PixelField /> 
         <motion.div className="hero-content" variants={container} initial="hidden" animate="show">
-          <motion.p variants={item} className="eyebrow">GRAPHIC DESIGNER / ILLUSTRATOR / COMIC ARTIST</motion.p>
-          <motion.h1 variants={item}>{en ? "Creating" : "Menciptakan"}<br /><span>{en ? "Visual Stories." : "Cerita Visual."}</span></motion.h1>
+          <motion.p variants={item} className="eyebrow">{en ? "PORTFOLIO · GRAPHIC DESIGNER / ILLUSTRATOR / COMIC ARTIST" : "PORTOFOLIO · DESAINER GRAFIS / ILUSTRATOR / KOMIKUS"}</motion.p>
+          <motion.h1 variants={item}>{en ? "Graphic Design" : "Desain Grafis"}<br /><span>{en ? "& Illustration." : "& Ilustrasi."}</span></motion.h1>
           <motion.p variants={item} className="hero-description">
             {en
               ? "Hi! I'm Umi Nur Jannahtillah, an illustrator, comic artist, and graphic designer who loves exploring creativity through visuals and a wide range of art styles."
