@@ -202,3 +202,21 @@ h2 { font-weight: 600; }
 .spider-hint .hint-mob { display: none; }
 @media (hover: none) { .spider-hint .hint-desk { display: none; } .spider-hint .hint-mob { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .spider-hint { display: none; } }
+
+/* Visual Archive: galeri karya bergaya masonry */
+.archive-intro { color: var(--gray); max-width: 60ch; margin-top: 14px; }
+.archive-grid { display: grid; gap: 16px; align-items: start; }
+.archive-col { display: flex; flex-direction: column; gap: 16px; }
+.archive-item { display: block; width: 100%; margin: 0; padding: 0; border: 1px solid var(--border);
+  background: #151515; border-radius: 6px; overflow: hidden; position: relative; cursor: zoom-in; }
+.archive-item img { display: block; width: 100%; height: auto; transition: transform .5s ease, filter .5s ease; }
+.archive-item:hover img, .archive-item:focus-visible img { transform: scale(1.04); filter: brightness(.75); }
+.archive-item:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.archive-tag { position: absolute; left: 10px; bottom: 10px; background: rgba(10,10,10,.82); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 10px;
+  border-left: 2px solid var(--red); opacity: 0; transform: translateY(6px); transition: .3s; }
+.archive-item:hover .archive-tag, .archive-item:focus-visible .archive-tag { opacity: 1; transform: none; }
+@media (hover: none) { .archive-tag { opacity: 1; transform: none; } }
+button.secondary-btn { background: transparent; font-family: inherit; cursor: pointer; }
+.archive-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+@media (max-width: 650px) { .archive-grid, .archive-col { gap: 10px; } .archive-tag { font-size: 9px; padding: 4px 7px; left: 6px; bottom: 6px; } }

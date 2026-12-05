@@ -74,3 +74,36 @@ export const projects = [
   P("komik-01", "komik", "COMIC", "COMIC", "Webtoon", "Comic Project", "project-komik-01.jpg", "webtoon", 6, { role: "Comic Artist" }),
   P("tradisional", "tradisional", "TRADITIONAL ART", "TRADITIONAL ART", "Traditional Artwork", "27 Artwork Collections", "project-tradisional.jpg", "tradisional", 27, { role: "Artist", type: "Traditional Illustration", desc: "A collection of 27 traditional artworks." }),
 ];
+
+// Galeri "Visual Archive" di halaman utama. [nama file, kategori EN, kategori ID, lebar, tinggi thumbnail]
+// File ada di public/images/archive/: <nama>-thumb.jpg (kecil) dan <nama>.jpg (besar, untuk lightbox).
+export const archive = [
+  ["ilustrasi-02-7", "Illustration", "Ilustrasi", 640, 905],
+  ["cergam-3", "Picture Book", "Cerita Bergambar", 640, 453],
+  ["tradisional-20", "Traditional", "Tradisional", 640, 480],
+  ["typography-siger-11", "Typography", "Tipografi", 640, 360],
+  ["ilustrasi-02-1", "Illustration", "Ilustrasi", 640, 800],
+  ["math-survival-camp-1", "Board Game", "Board Game", 640, 640],
+  ["ilustrasi-02-10", "Illustration", "Ilustrasi", 640, 905],
+  ["webtoon-6", "Comic", "Komik", 640, 1138],
+  ["graphic-standar-manual-14", "Branding", "Branding", 640, 360],
+  ["ilustrasi-02-4", "Illustration", "Ilustrasi", 640, 412],
+  ["cergam-1", "Picture Book", "Cerita Bergambar", 640, 453],
+  ["ilustrasi-02-8", "Illustration", "Ilustrasi", 640, 905],
+  ["tradisional-21", "Traditional", "Tradisional", 640, 853],
+  ["font-modular-2", "Typography", "Tipografi", 640, 360],
+  ["ilustrasi-02-5", "Illustration", "Ilustrasi", 640, 905],
+  ["eiyo-skin-2", "Mascot Design", "Desain Maskot", 640, 360],
+  ["ilustrasi-02-11", "Illustration", "Ilustrasi", 640, 1011],
+  ["nirmana-digital-5", "Digital Art", "Seni Digital", 640, 360],
+  ["ilustrasi-02-6", "Illustration", "Ilustrasi", 640, 1138],
+  ["cergam-4", "Picture Book", "Cerita Bergambar", 640, 453],
+  ["math-survival-camp-3", "Character Design", "Desain Karakter", 640, 452],
+  ["ilustrasi-02-3", "Illustration", "Ilustrasi", 640, 905],
+  ["typography-siger-10", "Packaging", "Kemasan", 640, 360],
+  ["tradisional-27", "Traditional", "Tradisional", 640, 853],
+  ["ilustrasi-02-2", "Illustration", "Ilustrasi", 640, 800],
+  ["graphic-standar-manual-16", "Branding", "Branding", 640, 360],
+  ["ilustrasi-02-9", "Illustration", "Ilustrasi", 640, 853],
+  ["tradisional-8", "Traditional", "Tradisional", 640, 480],
+];
