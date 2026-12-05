@@ -220,3 +220,23 @@ h2 { font-weight: 600; }
 button.secondary-btn { background: transparent; font-family: inherit; cursor: pointer; }
 .archive-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
 @media (max-width: 650px) { .archive-grid, .archive-col { gap: 10px; } .archive-tag { font-size: 9px; padding: 4px 7px; left: 6px; bottom: 6px; } }
+
+/* Software: kartu miring yang bergerak saat di-scroll */
+.software { overflow: hidden; }
+.sw-heading { text-align: center; }
+.sw-heading h2 { font-size: clamp(40px, 6.5vw, 80px); line-height: 1.02; }
+.sw-intro { color: var(--gray); max-width: 52ch; margin: 14px auto 0; }
+.sw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 70px 0; max-width: 1100px; margin: 30px auto 0; padding: 40px 10px 60px; }
+.sw-card { position: relative; margin: 0 -10px; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 90% at 50% 20%, #241416, #0c0909 70%);
+  box-shadow: 0 24px 50px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12); will-change: transform; }
+.sw-card:nth-child(4n+2) { z-index: 2; } .sw-card:nth-child(4n+3) { z-index: 1; } .sw-card:nth-child(4n+4) { z-index: 3; }
+.sw-top { aspect-ratio: 1 / .92; display: grid; place-items: center; padding: 14% 16% 10%; }
+.sw-art { width: 100%; height: 100%; display: block; transition: transform .6s ease; }
+.sw-card:hover .sw-art { transform: rotate(-8deg) scale(1.05); }
+.sw-label { background: linear-gradient(110deg, var(--from), var(--to)); padding: 16px 18px 18px; text-align: center; min-height: 92px;
+  display: flex; flex-direction: column; justify-content: center; }
+.sw-label h3 { margin: 0; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.15; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.sw-label p { margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,.88); text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.sw-card:nth-child(3) .sw-label h3, .sw-card:nth-child(3) .sw-label p { color: #111; text-shadow: none; }
+@media (max-width: 900px) { .sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 0; padding-inline: 18px; } .sw-card { margin: 0 6px; } }
+@media (max-width: 480px) { .sw-label { min-height: 80px; padding: 12px 10px 14px; } .sw-label p { font-size: 11px; } .sw-card { border-radius: 16px; } }

@@ -7,6 +7,7 @@ import { skills, softSkills, experience } from "../data.js";
 import { useLang } from "../i18n.jsx";
 import SpiderWeb from "../components/SpiderWeb.jsx";
 import VisualArchive from "../components/VisualArchive.jsx";
+import SoftwareCards from "../components/SoftwareCards.jsx";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } };
 const item = {
@@ -136,13 +137,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SOFTWARE */}
+      <SoftwareCards />
+
       {/* VISUAL ARCHIVE */}
       <VisualArchive />
 
       {/* EXPERIENCE */}
       <section className="section experience" id="experience">
         <Reveal className="section-heading">
-          <p className="eyebrow">04 / {en ? "MY JOURNEY" : "PERJALANAN SAYA"}</p>
+          <p className="eyebrow">05 / {en ? "MY JOURNEY" : "PERJALANAN SAYA"}</p>
           <h2>{en ? "Experience & " : "Pengalaman & "}<span>{en ? "Education." : "Pendidikan."}</span></h2>
         </Reveal>
         <div className="timeline">
@@ -179,7 +183,7 @@ export default function Home() {
       {/* CONTACT */}
       <section className="section contact" id="contact">
         <Reveal>
-          <p className="eyebrow">05 / {en ? "GET IN TOUCH" : "HUBUNGI SAYA"}</p>
+          <p className="eyebrow">06 / {en ? "GET IN TOUCH" : "HUBUNGI SAYA"}</p>
           <h2>{en ? "Let's create" : "Mari berkarya"}<br /><span>{en ? "something together." : "bersama."}</span></h2>
           <p>{en ? "Have an idea or want to collaborate? Let's make something great together." : "Punya ide atau ingin berkolaborasi? Mari kita buat sesuatu yang menarik."}</p>
           <motion.a href={`https://wa.me/6281539864547?text=${encodeURIComponent(en ? "Hi Umi, I saw your portfolio and would love to talk about a collaboration." : "Halo Umi, saya lihat portofolio kamu dan ingin ngobrol soal kolaborasi.")}`}

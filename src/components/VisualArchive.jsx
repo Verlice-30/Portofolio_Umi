@@ -35,7 +35,7 @@ export default function VisualArchive() {
   return (
     <section className="section archive" id="archive">
       <div className="section-heading">
-        <p className="eyebrow">03 / {en ? "VISUAL ARCHIVE" : "ARSIP VISUAL"}</p>
+        <p className="eyebrow">04 / {en ? "VISUAL ARCHIVE" : "ARSIP VISUAL"}</p>
         <h2>{en ? "Visual " : "Arsip "}<span>{en ? "Archive." : "Visual."}</span></h2>
         <p className="archive-intro">
           {en ? "A glimpse of the illustrations, comics, and designs I've made. Click any piece to see it larger."
