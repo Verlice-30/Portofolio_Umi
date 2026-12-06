@@ -73,7 +73,7 @@ function updateSpider(dt, now){
   }
   const idle = (now - lastMove) / 1000;
   const dx = pointer.x - sp.x, dy = pointer.y - sp.y, d = Math.hypot(dx, dy);
-  const want = d > 8 ? Math.min(d * 3, 330 * s) : 0;
+  const want = d > 8 ? Math.min(d * 3, 330 * s + d * 0.7, 1500) : 0;   // makin jauh tertinggal, makin cepat mengejar
   const tvx = d > 0 ? dx / d * want : 0, tvy = d > 0 ? dy / d * want : 0;
   const k = 1 - Math.exp(-dt * 7);
   sp.vx += (tvx - sp.vx) * k; sp.vy += (tvy - sp.vy) * k;
@@ -304,14 +304,14 @@ function drawZ(){
 }
 
 /* ---------- loop ---------- */
-let prev = performance.now(), prevZ = null;
+let prev = performance.now(), prevSX = scrollX, prevSY = scrollY;
 function frame(now){
   const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
   // ikut geser saat halaman di-scroll, supaya laba-laba tetap di wilayahnya
   const z = zr();
-  if (prevZ) { const dx = z.l - prevZ.l, dy = z.t - prevZ.t;
-    if (dx || dy) { for (const o of [sp, pointer, fly, ...legs.map(l => l.foot), ...legs.filter(l => l.t < 1).flatMap(l => [l.from, l.to]), ...zs, ...rings, { get x(){return jump.fx}, set x(v){jump.fx=v;jump.tx+=dx}, get y(){return jump.fy}, set y(v){jump.fy=v;jump.ty+=dy} }]) { o.x += dx; o.y += dy; } } }
-  prevZ = z;
+  // laba-laba menempel di halaman: saat di-scroll dia tertinggal di tempatnya, lalu mengejar kursor
+  { const dx = prevSX - scrollX, dy = prevSY - scrollY; prevSX = scrollX; prevSY = scrollY;
+    if (dx || dy) { for (const o of [sp, fly, ...legs.map(l => l.foot), ...legs.filter(l => l.t < 1).flatMap(l => [l.from, l.to]), ...zs, ...rings, { get x(){return jump.fx}, set x(v){jump.fx=v;jump.tx+=dx}, get y(){return jump.fy}, set y(v){jump.fy=v;jump.ty+=dy} }]) { o.x += dx; o.y += dy; } } }
   pointer.x = Math.max(z.l + 30, Math.min(z.r - 30, pointer.x)); pointer.y = Math.max(z.t + 30, Math.min(z.b - 30, pointer.y));
   updateSpider(dt, now); updateFly(dt); updateZ(dt);
   cx.clearRect(0, 0, W, H);
