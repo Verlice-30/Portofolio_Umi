@@ -22,9 +22,8 @@ addEventListener('resize', resize); resize();
 const offs = [() => removeEventListener('resize', resize)];
 // wilayah laba-laba: dari hero (#home) sampai akhir section About (#about)
 const homeEl = document.getElementById('home'), aboutEl = document.getElementById('about');
-const zr = () => { const a = homeEl.getBoundingClientRect(), b = aboutEl.getBoundingClientRect();
-  return { l: 16, t: Math.max(a.top, 80), r: W - 16, b: b.bottom - 16 }; };
-const inZone = (x, y) => { const z = zr(); return x > z.l && x < z.r && y > z.t && y < z.b; };
+const zr = () => ({ l: 0, t: 0, r: W, b: H });   // tanpa batas wilayah: seluruh layar
+const inZone = () => true;
 
 const S = () => (W < 700 ? 0.7 : 0.85);   // ±4 cm dari ujung kaki ke ujung kaki           // skala laba-laba
 const hr0 = homeEl.getBoundingClientRect(); const pointer = { x: W * 0.55, y: hr0.top + hr0.height * 0.6 };
@@ -313,11 +312,11 @@ function frame(now){
   if (prevZ) { const dx = z.l - prevZ.l, dy = z.t - prevZ.t;
     if (dx || dy) { for (const o of [sp, pointer, fly, ...legs.map(l => l.foot), ...legs.filter(l => l.t < 1).flatMap(l => [l.from, l.to]), ...zs, ...rings, { get x(){return jump.fx}, set x(v){jump.fx=v;jump.tx+=dx}, get y(){return jump.fy}, set y(v){jump.fy=v;jump.ty+=dy} }]) { o.x += dx; o.y += dy; } } }
   prevZ = z;
-  pointer.x = Math.max(z.l + 60, Math.min(z.r - 60, pointer.x)); pointer.y = Math.max(z.t + 60, Math.min(z.b - 60, pointer.y));
+  pointer.x = Math.max(z.l + 30, Math.min(z.r - 30, pointer.x)); pointer.y = Math.max(z.t + 30, Math.min(z.b - 30, pointer.y));
   updateSpider(dt, now); updateFly(dt); updateZ(dt);
   cx.clearRect(0, 0, W, H);
   if (z.b - z.t > 20) {
-    cx.save(); cx.beginPath(); cx.rect(z.l - 10, z.t, z.r - z.l + 20, z.b - z.t + 10); cx.clip();
+    cx.save(); cx.beginPath(); cx.rect(0, 0, W, H); cx.clip();
     drawRings(dt); drawFly(now); drawSpider(now); drawZ();
     cx.restore();
   }

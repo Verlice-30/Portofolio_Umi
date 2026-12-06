@@ -6,6 +6,7 @@ import PixelField from "../components/PixelField.jsx";
 import { skills, softSkills, experience } from "../data.js";
 import { useLang } from "../i18n.jsx";
 import SpiderWeb from "../components/SpiderWeb.jsx";
+import Cobwebs from "../components/Cobwebs.jsx";
 import VisualArchive from "../components/VisualArchive.jsx";
 import SoftwareCards from "../components/SoftwareCards.jsx";
 
@@ -31,6 +32,7 @@ export default function Home() {
       <SpiderWeb />
       {/* HERO */}
       <section className="hero section" id="home">
+        <Cobwebs />
         <PixelField /> 
         <motion.div className="hero-content" variants={container} initial="hidden" animate="show">
           <motion.p variants={item} className="eyebrow">{en ? "GRAPHIC DESIGNER / ILLUSTRATOR / COMIC ARTIST" : "DESAINER GRAFIS / ILUSTRATOR / KOMIKUS"}</motion.p>
