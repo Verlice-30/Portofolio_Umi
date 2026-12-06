@@ -241,10 +241,6 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 @media (max-width: 900px) { .sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 0; padding-inline: 18px; } .sw-card { margin: 0 6px; } }
 @media (max-width: 480px) { .sw-label { min-height: 80px; padding: 12px 10px 14px; } .sw-label p { font-size: 11px; } .sw-card { border-radius: 16px; } }
 
-/* ---- sarang laba-laba di sudut atas hero ---- */
-.cobwebs { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-.cobweb { position: absolute; top: 74px; opacity: .9; filter: drop-shadow(0 0 6px rgba(229,38,46,.25)); }
-.cobweb-left { left: 0; }
-.cobweb-right { right: 0; }
-.cobweb-right { transform: scaleX(-1); }
-@media (max-width: 700px) { .cobweb { top: 64px; width: 150px; height: 150px; opacity: .75; } }
+/* ---- sarang laba-laba (canvas, simulasi angin) di bagian atas hero ---- */
+.cobweb-canvas { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; z-index: 2;
+  filter: drop-shadow(0 0 5px rgba(229,38,46,.28)); }
