@@ -246,8 +246,6 @@ function drawWeb(now){
 }
 function clearWeb(){ strands = []; anchors = []; last = null; }
 const kd = e => { if (e.key === 'Delete' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) clearWeb(); };
-addEventListener('keydown', kd); addEventListener('spider:clear', clearWeb);
-offs.push(() => { removeEventListener('keydown', kd); removeEventListener('spider:clear', clearWeb); });
 
 /* ---------- lalat ---------- */
 const fly = { x: pointer.x + 120, y: pointer.y - 60, vx: 60, vy: -30, t: Math.random() * 100 };
@@ -316,11 +314,11 @@ function frame(now){
     if (dx || dy) { for (const o of [sp, pointer, fly, ...legs.map(l => l.foot), ...legs.filter(l => l.t < 1).flatMap(l => [l.from, l.to]), ...zs, ...rings, { get x(){return jump.fx}, set x(v){jump.fx=v;jump.tx+=dx}, get y(){return jump.fy}, set y(v){jump.fy=v;jump.ty+=dy} }]) { o.x += dx; o.y += dy; } } }
   prevZ = z;
   pointer.x = Math.max(z.l + 60, Math.min(z.r - 60, pointer.x)); pointer.y = Math.max(z.t + 60, Math.min(z.b - 60, pointer.y));
-  updateSpider(dt, now); updateWeb(); updateFly(dt); updateZ(dt);
+  updateSpider(dt, now); updateFly(dt); updateZ(dt);
   cx.clearRect(0, 0, W, H);
   if (z.b - z.t > 20) {
     cx.save(); cx.beginPath(); cx.rect(z.l - 10, z.t, z.r - z.l + 20, z.b - z.t + 10); cx.clip();
-    drawWeb(now); drawRings(dt); drawFly(now); drawSpider(now); drawZ();
+    drawRings(dt); drawFly(now); drawSpider(now); drawZ();
     cx.restore();
   }
   raf = requestAnimationFrame(frame);
