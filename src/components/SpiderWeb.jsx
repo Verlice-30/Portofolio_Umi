@@ -31,14 +31,25 @@ const hr0 = homeEl.getBoundingClientRect(); const pointer = { x: W * 0.55, y: hr
 let lastMove = performance.now();
 const onMove = (x, y) => { if (!inZone(x, y)) return; pointer.x = x; pointer.y = y; lastMove = performance.now(); };
 const pm = e => onMove(e.clientX, e.clientY), tm = e => { const t = e.touches[0]; if (t) onMove(t.clientX, t.clientY); };
-addEventListener('pointermove', pm, { passive: true }); addEventListener('touchmove', tm, { passive: true }); addEventListener('pointerdown', pm, { passive: true });
-offs.push(() => { removeEventListener('pointermove', pm); removeEventListener('touchmove', tm); removeEventListener('pointerdown', pm); });
+const pd = e => { pm(e); if (e.button > 0 || !inZone(e.clientX, e.clientY)) return; startJump(e.clientX, e.clientY); };
+addEventListener('pointermove', pm, { passive: true }); addEventListener('touchmove', tm, { passive: true }); addEventListener('pointerdown', pd, { passive: true });
+offs.push(() => { removeEventListener('pointermove', pm); removeEventListener('touchmove', tm); removeEventListener('pointerdown', pd); });
 
 /* ---------- laba-laba ---------- */
 const sp = { x: pointer.x, y: pointer.y, vx: 0, vy: 0, ang: -Math.PI/2, sleep: 0, blink: 0 };
 // posisi pangkal kaki & posisi kaki saat diam (koordinat badan: x ke depan, y ke samping)
 const BASE = [[9,4],[5,6],[1,6],[-3,5]];
 const REST = [[64,54],[26,74],[-22,72],[-60,54]];
+/* ---------- lompat saat diklik ---------- */
+const jump = { t: 1, fx: 0, fy: 0, tx: 0, ty: 0, dur: .4 }; let squash = 0, rings = [];
+function startJump(x, y){
+  if (jump.t < 1) return;                       // lagi di udara, abaikan klik berikutnya
+  const s = S(), dx = x - sp.x, dy = y - sp.y, d = Math.hypot(dx, dy);
+  if (d < 14) return;
+  const dist = Math.min(d, 320 * s);           // lompatan maksimal ±8 cm, sisanya lari
+  jump.fx = sp.x; jump.fy = sp.y; jump.tx = sp.x + dx / d * dist; jump.ty = sp.y + dy / d * dist;
+  jump.dur = .3 + dist / 1400; jump.t = 0; sp.ang = Math.atan2(dy, dx); sp.sleep = 0; lastMove = performance.now();
+}
 const legs = [];
 for (const side of [-1, 1]) for (let i = 0; i < 4; i++) legs.push({ side, i,
   group: (i + (side > 0 ? 1 : 0)) % 2, foot: { x: sp.x, y: sp.y }, from: null, to: null, t: 1 });
@@ -49,6 +60,18 @@ legs.forEach(l => { const p = restWorld(l, 1); l.foot = p; });
 
 function updateSpider(dt, now){
   const s = S();
+  if (squash > 0) squash = Math.max(0, squash - dt * 7);
+  if (jump.t < 1) {
+    jump.t = Math.min(1, jump.t + dt / jump.dur);
+    const e = jump.t < .5 ? 2*jump.t*jump.t : 1 - (-2*jump.t+2)**2/2, h = Math.sin(jump.t * Math.PI);
+    sp.x = jump.fx + (jump.tx - jump.fx) * e; sp.y = jump.fy + (jump.ty - jump.fy) * e;
+    const a = Math.atan2(jump.ty - jump.fy, jump.tx - jump.fx);
+    sp.vx = Math.cos(a) * 120 * s; sp.vy = Math.sin(a) * 120 * s; sp.sleep = 0; lastMove = now;
+    for (const l of legs) { const p = restWorld(l, 1 + h * .3); l.foot.x = p.x; l.foot.y = p.y; l.t = 1; l.lift = 0; }
+    if (jump.t >= 1) { squash = 1; sp.vx *= .2; sp.vy *= .2; rings.push({ x: sp.x, y: sp.y, life: 0 });
+      for (const l of legs) { const p = restWorld(l, .9); l.foot.x = p.x; l.foot.y = p.y; } }
+    return;
+  }
   const idle = (now - lastMove) / 1000;
   const dx = pointer.x - sp.x, dy = pointer.y - sp.y, d = Math.hypot(dx, dy);
   const want = d > 8 ? Math.min(d * 3, 330 * s) : 0;
@@ -130,8 +153,11 @@ function drawSpider(now){
   const s = S();
   cx.save();
   // bayangan
-  cx.fillStyle = 'rgba(229,38,46,.07)'; cx.beginPath();
-  cx.ellipse(sp.x - Math.cos(sp.ang) * 22*s + 6*s, sp.y - Math.sin(sp.ang) * 22*s + 10*s, 34*s, 26*s, sp.ang, 0, 7); cx.fill();
+  const jhs = jump.t < 1 ? Math.sin(jump.t * Math.PI) : 0;
+  cx.fillStyle = `rgba(229,38,46,${.07 + jhs * .05})`; cx.beginPath();
+  cx.ellipse(sp.x - Math.cos(sp.ang) * 22*s + 6*s, sp.y - Math.sin(sp.ang) * 22*s + 10*s, 34*s*(1 - jhs*.25), 26*s*(1 - jhs*.25), sp.ang, 0, 7); cx.fill();
+  const jh = jump.t < 1 ? Math.sin(jump.t * Math.PI) : 0, k = 1 + jh * .32 - squash * .1;
+  cx.translate(sp.x, sp.y - jh * 30 * s); cx.scale(k, k); cx.translate(-sp.x, -sp.y);
   legs.forEach(drawLeg);
   cx.translate(sp.x, sp.y); cx.rotate(sp.ang);
   const breathe = 1 + Math.sin(now / (sp.sleep > .5 ? 700 : 260)) * 0.025;
@@ -260,6 +286,13 @@ function drawFly(now){ // kepik
   cx.restore();
 }
 
+function drawRings(dt){
+  for (const r of rings) { r.life += dt; const p = r.life / .45;
+    cx.strokeStyle = `rgba(255,255,255,${.5 * (1 - p)})`; cx.lineWidth = 1.2;
+    cx.beginPath(); cx.ellipse(r.x, r.y + 6, (14 + p * 36) * S(), (6 + p * 14) * S(), 0, 0, 7); cx.stroke(); }
+  rings = rings.filter(r => r.life < .45);
+}
+
 /* ---------- zzz ---------- */
 let zs = [], zTimer = 0;
 function updateZ(dt){
@@ -280,14 +313,14 @@ function frame(now){
   // ikut geser saat halaman di-scroll, supaya laba-laba tetap di wilayahnya
   const z = zr();
   if (prevZ) { const dx = z.l - prevZ.l, dy = z.t - prevZ.t;
-    if (dx || dy) { for (const o of [sp, pointer, fly, ...legs.map(l => l.foot), ...legs.filter(l => l.t < 1).flatMap(l => [l.from, l.to]), ...zs]) { o.x += dx; o.y += dy; } } }
+    if (dx || dy) { for (const o of [sp, pointer, fly, ...legs.map(l => l.foot), ...legs.filter(l => l.t < 1).flatMap(l => [l.from, l.to]), ...zs, ...rings, { get x(){return jump.fx}, set x(v){jump.fx=v;jump.tx+=dx}, get y(){return jump.fy}, set y(v){jump.fy=v;jump.ty+=dy} }]) { o.x += dx; o.y += dy; } } }
   prevZ = z;
   pointer.x = Math.max(z.l + 60, Math.min(z.r - 60, pointer.x)); pointer.y = Math.max(z.t + 60, Math.min(z.b - 60, pointer.y));
   updateSpider(dt, now); updateWeb(); updateFly(dt); updateZ(dt);
   cx.clearRect(0, 0, W, H);
   if (z.b - z.t > 20) {
     cx.save(); cx.beginPath(); cx.rect(z.l - 10, z.t, z.r - z.l + 20, z.b - z.t + 10); cx.clip();
-    drawWeb(now); drawFly(now); drawSpider(now); drawZ();
+    drawWeb(now); drawRings(dt); drawFly(now); drawSpider(now); drawZ();
     cx.restore();
   }
   raf = requestAnimationFrame(frame);
