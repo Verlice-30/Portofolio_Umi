@@ -63,7 +63,7 @@ function Card({ tool, i, progress }) {
   const rotate = useTransform(progress, [0, 0.5, 1], [baseRot * 1.6, baseRot, baseRot * -0.4]);
   return (
     <motion.div className="sw-card" style={{ y, rotate, "--from": tool.from, "--to": tool.to }}>
-      <div className="sw-top"><CardArt tool={tool} i={i} /></div>
+      <div className="sw-top">{tool.logo ? <img className="sw-logo" src={tool.logo} alt="" loading="lazy" /> : <CardArt tool={tool} i={i} />}</div>
       <div className="sw-label">
         <h3>{tool.name}</h3>
         <p>{t(tool.use)}</p>
