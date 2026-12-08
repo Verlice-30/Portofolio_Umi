@@ -9,6 +9,7 @@ import SpiderWeb from "../components/SpiderWeb.jsx";
 import Cobwebs from "../components/Cobwebs.jsx";
 import VisualArchive from "../components/VisualArchive.jsx";
 import SoftwareCards from "../components/SoftwareCards.jsx";
+import SkillStamps from "../components/SkillStamps.jsx";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } };
 const item = {
@@ -108,17 +109,7 @@ export default function Home() {
           <p className="eyebrow">02 / {en ? "WHAT I DO" : "KEAHLIAN"}</p>
           <h2>{en ? "Creative " : "Keahlian "}<span>{en ? "Expertise." : "Kreatif."}</span></h2>
         </Reveal>
-        <div className="skills-grid">
-          {skills.map(([title, desc], i) => (
-            <Reveal key={title} delay={i * 0.1}>
-              <div className="skill-card">
-                <span className="skill-number">0{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{t(desc)}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <SkillStamps skills={skills} />
         <div className="soft-skills">
           {softSkills.map((s, i) => (
             <motion.span key={s.en}

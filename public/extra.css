@@ -248,3 +248,45 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 /* ---- sarang laba-laba (canvas, simulasi angin) di bagian atas hero ---- */
 .cobweb-canvas { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; z-index: 2;
   filter: drop-shadow(0 0 5px rgba(229,38,46,.28)); }
+
+/* ---------- Skills: perangko beludru merah digantung di tali ---------- */
+.stamp-row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 6px 14px; align-items: start; padding-top: 6px; }
+.stamp-cell { position: relative; padding-bottom: 10px; }
+.stamp-string { position: absolute; top: 0; height: 60px; overflow: visible; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,.55)); }
+.stamp-string path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.stamp-string .rope { stroke: #e5262e; stroke-width: 2.4; }
+.stamp-string .rope-twist { stroke: rgba(0,0,0,.38); stroke-width: 2.4; stroke-dasharray: 1.6 3.2; }
+.stamp-hang { position: relative; filter: drop-shadow(0 14px 12px rgba(0,0,0,.55)); }
+.stamp-swing { position: relative; transform-origin: 50% 0; transform: rotate(var(--r, 0deg)); animation: stampSwing 5.2s ease-in-out infinite alternate; }
+@keyframes stampSwing { from { transform: rotate(calc(var(--r, 0deg) - 1.6deg)); } to { transform: rotate(calc(var(--r, 0deg) + 1.6deg)); } }
+.stamp-pin { position: absolute; z-index: 3; top: -16px; left: 50%; width: 15px; height: 36px; margin-left: -7.5px; border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #1c1c1c, #5a5a5a 42%, #222 60%, #141414); box-shadow: 0 2px 4px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2); }
+.stamp-pin::before { content: ""; position: absolute; left: 50%; top: 14px; bottom: 2px; width: 1px; background: rgba(0,0,0,.75); }
+.stamp-pin::after { content: ""; position: absolute; left: 50%; top: 9px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #aaa, #333); }
+.stamp {
+  position: relative; padding: 14px; color: #fff; transition: transform .35s ease;
+  background: linear-gradient(160deg, rgba(255,60,70,.10), rgba(0,0,0,.22)), url("/images/stamp-velvet.jpg") var(--bx, 0%) var(--by, 0%) / 380px auto, #7a0016;
+  /* tepi bergerigi: lubang bulat di keliling, bagian dalam penuh */
+  -webkit-mask-image: radial-gradient(circle at center, transparent 0 4.3px, #000 4.9px), linear-gradient(#000, #000);
+  mask-image: radial-gradient(circle at center, transparent 0 4.3px, #000 4.9px), linear-gradient(#000, #000);
+  -webkit-mask-size: 14px 14px, calc(100% - 14px) calc(100% - 14px);
+  mask-size: 14px 14px, calc(100% - 14px) calc(100% - 14px);
+  -webkit-mask-position: -7px -7px, 7px 7px; mask-position: -7px -7px, 7px 7px;
+  -webkit-mask-repeat: round, no-repeat; mask-repeat: round, no-repeat;
+}
+.stamp-swing:hover .stamp { transform: translateY(5px); }
+.stamp-frame { min-height: 214px; padding: 18px 16px 20px; border: 1px solid rgba(255,228,205,.4); display: flex; flex-direction: column;
+  box-shadow: inset 0 0 22px rgba(0,0,0,.22); }
+.stamp-top { display: flex; justify-content: space-between; align-items: baseline; }
+.stamp-no { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: 34px; line-height: 1; color: #ffe3c8; text-shadow: 0 2px 6px rgba(0,0,0,.45); }
+.stamp-tag { font-size: 8.5px; letter-spacing: 2px; color: rgba(255,228,205,.7); font-weight: 700; }
+.stamp-frame h3 { margin: auto 0 8px; padding-top: 28px; font-size: 18px; line-height: 1.15; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.stamp-frame p { margin: 0; font-size: 12px; line-height: 1.7; color: rgba(255,240,230,.82); }
+@media (max-width: 650px) {
+  .stamp-row { gap: 4px 10px; }
+  .stamp { padding: 11px; }
+  .stamp-frame { min-height: 196px; padding: 12px 10px 14px; }
+  .stamp-no { font-size: 26px; } .stamp-tag { font-size: 7px; letter-spacing: 1.2px; }
+  .stamp-frame h3 { font-size: 15px; padding-top: 18px; } .stamp-frame p { font-size: 11px; line-height: 1.6; }
+}
+@media (prefers-reduced-motion: reduce) { .stamp-swing { animation: none; } }
