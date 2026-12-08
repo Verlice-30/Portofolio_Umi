@@ -232,9 +232,9 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 .sw-card { position: relative; margin: 0 -2px; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 90% at 50% 20%, #241416, #0c0909 70%);
   box-shadow: 0 24px 50px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12); will-change: transform; }
 .sw-card:nth-child(4n+2) { z-index: 2; } .sw-card:nth-child(4n+3) { z-index: 1; } .sw-card:nth-child(4n+4) { z-index: 3; }
-.sw-top { aspect-ratio: 1 / .86; position: relative; }
-.sw-logo { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; display: block; transition: transform .6s ease; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
-.sw-card:hover .sw-logo { transform: rotate(-8deg) scale(1.05); }
+.sw-top { aspect-ratio: 1 / .96; position: relative; overflow: hidden; }
+.sw-logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.sw-card:hover .sw-logo { transform: scale(1.08); }
 .sw-art { position: absolute; inset: 6%; width: 88%; height: 88%; display: block; transition: transform .6s ease; }
 .sw-card:hover .sw-art { transform: rotate(-8deg) scale(1.05); }
 .sw-label { background: linear-gradient(110deg, var(--from), var(--to)); padding: 10px 6px 12px; text-align: center; min-height: 56px;
