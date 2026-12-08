@@ -2,17 +2,17 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useLang } from "../i18n.jsx";
 
-// Software yang dipakai Umi (dari CV). Gambar di kartu dibuat sendiri (bukan logo resmi aplikasi).
+// Software yang dipakai Umi (dari CV). Logo aplikasi = file yang dikirim Umi sendiri (public/images/software); glyph hanya cadangan.
 // glyph = simbol di tengah kartu, from/to = warna gradasi.
 const TOOLS = [
-  { name: "Adobe Illustrator", use: { en: "Vector & logo design", id: "Vektor & desain logo" }, glyph: "pen", from: "#ff9a00", to: "#e5262e" },
-  { name: "Adobe Photoshop", use: { en: "Photo editing & compositing", id: "Edit & olah foto" }, glyph: "layers", from: "#22b8ff", to: "#2a4bff" },
-  { name: "Clip Studio Paint", use: { en: "Comics & lineart", id: "Komik & lineart" }, glyph: "frames", from: "#ffffff", to: "#9aa0a6" },
-  { name: "Procreate", use: { en: "Digital painting", id: "Lukis digital" }, glyph: "brush", from: "#ff5fd2", to: "#7a2cff" },
-  { name: "ibis Paint", use: { en: "Mobile illustration", id: "Ilustrasi di HP" }, glyph: "drop", from: "#2be0c8", to: "#1b7fff" },
-  { name: "Adobe Lightroom", use: { en: "Color grading", id: "Koreksi warna foto" }, glyph: "sliders", from: "#5ad1ff", to: "#0a62c9" },
-  { name: "Canva", use: { en: "Layouts & social media", id: "Layout & media sosial" }, glyph: "grid", from: "#3ee0e6", to: "#8a3cff" },
-  { name: "CapCut", use: { en: "Video editing", id: "Edit video" }, glyph: "play", from: "#ff3b3b", to: "#7a0f14" },
+  { name: "Adobe Illustrator", logo: "/images/software/illustrator.png", use: { en: "Vector & logo design", id: "Vektor & desain logo" }, glyph: "pen", from: "#ff9a00", to: "#e5262e" },
+  { name: "Adobe Photoshop", logo: "/images/software/photoshop.png", use: { en: "Photo editing & compositing", id: "Edit & olah foto" }, glyph: "layers", from: "#22b8ff", to: "#2a4bff" },
+  { name: "Clip Studio Paint", logo: "/images/software/clipstudio.png", use: { en: "Comics & lineart", id: "Komik & lineart" }, glyph: "frames", from: "#ffffff", to: "#9aa0a6" },
+  { name: "Procreate", logo: "/images/software/procreate.png", use: { en: "Digital painting", id: "Lukis digital" }, glyph: "brush", from: "#ff5fd2", to: "#7a2cff" },
+  { name: "ibis Paint", logo: "/images/software/ibispaint.png", use: { en: "Mobile illustration", id: "Ilustrasi di HP" }, glyph: "drop", from: "#2be0c8", to: "#1b7fff" },
+  { name: "Adobe Lightroom", logo: "/images/software/lightroom.png", use: { en: "Color grading", id: "Koreksi warna foto" }, glyph: "sliders", from: "#5ad1ff", to: "#0a62c9" },
+  { name: "Canva", logo: "/images/software/canva.png", use: { en: "Layouts & social media", id: "Layout & media sosial" }, glyph: "grid", from: "#3ee0e6", to: "#8a3cff" },
+  { name: "CapCut", logo: "/images/software/capcut.png", use: { en: "Video editing", id: "Edit video" }, glyph: "play", from: "#ff3b3b", to: "#7a0f14" },
 ];
 
 function Glyph({ type }) {
