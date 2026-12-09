@@ -250,13 +250,12 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
   filter: drop-shadow(0 0 5px rgba(229,38,46,.28)); }
 
 /* ---------- Skills: perangko beludru merah digantung di tali ---------- */
-.stamp-row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 6px 14px; align-items: start; padding-top: 6px; }
-.stamp-cell { position: relative; padding-bottom: 10px; }
-.stamp-string { position: absolute; top: 0; height: 60px; overflow: visible; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,.55)); }
-.stamp-string path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.stamp-string .rope { stroke: #e5262e; stroke-width: 2.4; }
-.stamp-string .rope-twist { stroke: rgba(0,0,0,.38); stroke-width: 2.4; stroke-dasharray: 1.6 3.2; }
+.stamp-row { padding-top: 6px; }
+.stamp-line { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 6px 14px; align-items: start; }
+.stamp-rope { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; }
+.stamp-cell { position: relative; z-index: 1; padding-bottom: 66px; }
 .stamp-hang { position: relative; filter: drop-shadow(0 14px 12px rgba(0,0,0,.55)); }
+.stamp-slide { will-change: transform; transform: translateY(30px); }
 .stamp-swing { position: relative; transform-origin: 50% 0; transform: rotate(var(--r, 0deg)); animation: stampSwing 5.2s ease-in-out infinite alternate; }
 @keyframes stampSwing { from { transform: rotate(calc(var(--r, 0deg) - 1.6deg)); } to { transform: rotate(calc(var(--r, 0deg) + 1.6deg)); } }
 .stamp-pin { position: absolute; z-index: 3; top: -16px; left: 50%; width: 15px; height: 36px; margin-left: -7.5px; border-radius: 3px 3px 2px 2px;
@@ -283,7 +282,7 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 .stamp-frame h3 { margin: auto 0 8px; padding-top: 28px; font-size: 18px; line-height: 1.15; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
 .stamp-frame p { margin: 0; font-size: 12px; line-height: 1.7; color: rgba(255,240,230,.82); }
 @media (max-width: 650px) {
-  .stamp-row { gap: 4px 10px; }
+  .stamp-line { gap: 4px 10px; }
   .stamp { padding: 11px; }
   .stamp-frame { min-height: 196px; padding: 12px 10px 14px; }
   .stamp-no { font-size: 26px; } .stamp-tag { font-size: 7px; letter-spacing: 1.2px; }

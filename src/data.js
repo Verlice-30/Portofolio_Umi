@@ -3,7 +3,7 @@ export const skills = [
   ["Illustration", { en: "Developing illustrations across a wide range of art styles.", id: "Mengembangkan ilustrasi dengan berbagai art style." }],
   ["Comic Art", { en: "Creating stories, sketches, storyboards, and comics.", id: "Membuat cerita, sketsa, storyboard, dan komik." }],
   ["Graphic Design", { en: "Logos, branding, layouts, catalogs, and publication design.", id: "Logo, branding, layout, katalog, dan desain publikasi." }],
-  ["Character Design", { en: "Reference research, sketching, revisions, and character finishing.", id: "Riset referensi, sketsa, revisi, dan finishing karakter." }],
+  ["Rebranding", { en: "Refreshing a brand's look: logo, colors, typography, and visual identity.", id: "Menyegarkan tampilan brand: logo, warna, tipografi, dan identitas visual." }],
 ];
 
 export const softSkills = [
