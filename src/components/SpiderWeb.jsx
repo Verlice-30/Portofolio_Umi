@@ -42,7 +42,7 @@ const REST = [[64,54],[26,74],[-22,72],[-60,54]];
 /* ---------- lompat saat diklik ---------- */
 const jump = { t: 1, fx: 0, fy: 0, tx: 0, ty: 0, dur: .4 }; let squash = 0, rings = [];
 function startJump(x, y){
-  if (jump.t < 1) return;                       // lagi di udara, abaikan klik berikutnya
+  if (jump.t < 1 || (intro && !intro.cut)) return;   // lagi di udara / masih turun dari jaring, abaikan klik
   const s = S(), dx = x - sp.x, dy = y - sp.y, d = Math.hypot(dx, dy);
   if (d < 14) return;
   const dist = Math.min(d, 320 * s);           // lompatan maksimal ±8 cm, sisanya lari
@@ -57,8 +57,62 @@ const restWorld = (l, k) => { const s = S(); const [rx, ry] = REST[l.i];
   const [wx, wy] = rot(rx*s*k, ry*s*l.side*k, sp.ang); return { x: sp.x + wx, y: sp.y + wy }; };
 legs.forEach(l => { const p = restWorld(l, 1); l.foot = p; });
 
+/* ---------- turun dari jaring di awal (muncul dari pusat jaring kanan atas) ---------- */
+let intro = null;
+{
+  const sc = Math.max(0.5, Math.min(1, hr0.width / 1366));
+  const ax = hr0.left + hr0.width - 150 * sc, ay = hr0.top + 72 + 110 * sc;   // pusat jaring kanan (lihat Cobwebs.jsx)
+  if (ay > 0 && ay < H * 0.7) {
+    intro = { t: -0.8, a: { x: ax, y: ay }, Ld: Math.min(H * 0.42, 380), cut: null, alpha: 0 };
+    sp.x = ax; sp.y = ay; sp.ang = Math.PI / 2;
+    legs.forEach(l => { const p = restWorld(l, 1); l.foot = p; });
+  }
+}
+// panjang benang menurut waktu: turun, berhenti sebentar, turun lagi, menggantung
+function introLen(t, L, s){
+  const ease = u => u < .5 ? 2*u*u : 1 - (-2*u + 2)**2 / 2;
+  if (t < .5) return 0;
+  if (t < 1.6) { const u = (t - .5) / 1.1; return .55 * L * (1 - (1 - u) ** 3); }
+  if (t < 2.0) return .55 * L + Math.sin((t - 1.6) / .4 * Math.PI * 2) * 5 * s;
+  if (t < 3.1) return .55 * L + .45 * L * ease((t - 2.0) / 1.1);
+  return L + Math.sin((t - 3.1) * 7) * 6 * s * Math.exp(-(t - 3.1) * 1.2);
+}
+function runIntro(dt, now){
+  const s = S();
+  if (intro.cut) { intro.cut.t += dt / .8; if (intro.cut.t >= 1) intro = null; return false; }
+  intro.t += dt; const t = intro.t;
+  intro.alpha = Math.max(0, Math.min(1, t / .5));
+  const len = introLen(t, intro.Ld, s), grow = Math.min(1, len / 40);
+  const sway = Math.sin(t * 2.1) * 9 * s * grow;
+  sp.x = intro.a.x + sway; sp.y = intro.a.y + len + 58 * s * Math.max(0, Math.min(1, t / .6));
+  sp.ang = Math.PI / 2 + Math.cos(t * 2.1) * .07 * grow;
+  sp.vx = 0; sp.vy = 0; sp.sleep = 0; lastMove = now;
+  for (const l of legs) { const p = restWorld(l, 1 + .1 * Math.sin(now / 170 + l.i * 1.3 + l.side)); l.foot.x = p.x; l.foot.y = p.y; l.t = 1; l.lift = 0; }
+  if (t >= 3.9) {                                 // lepas benang: jatuh, mendarat, lalu jalan sendiri
+    const sn = spinneret();
+    intro.cut = { t: 0, e: { x: sn.x, y: sn.y } };
+    squash = 1; rings.push({ x: sp.x, y: sp.y, life: 0 }); sp.vy = 130 * s;
+    for (const l of legs) { const p = restWorld(l, .9); l.foot.x = p.x; l.foot.y = p.y; }
+    return false;
+  }
+  return true;
+}
+function drawIntroThread(){
+  if (!intro) return;
+  let end, a = 1;
+  if (!intro.cut) end = spinneret();
+  else { const u = intro.cut.t, e = u * u; end = { x: intro.cut.e.x + (intro.a.x - intro.cut.e.x) * e, y: intro.cut.e.y + (intro.a.y - intro.cut.e.y) * e }; a = 1 - u; }
+  const mx = (intro.a.x + end.x) / 2 + (intro.cut ? 6 * (1 - a) : 0), my = (intro.a.y + end.y) / 2;
+  cx.save(); cx.lineCap = 'round';
+  const path = () => { cx.beginPath(); cx.moveTo(intro.a.x, intro.a.y); cx.quadraticCurveTo(mx, my, end.x, end.y); };
+  cx.strokeStyle = `rgba(0,0,0,${.55 * a})`; cx.lineWidth = 4; path(); cx.stroke();          // garis gelap di bawahnya biar kelihatan di atas foto
+  cx.strokeStyle = `rgba(255,255,255,${.95 * a})`; cx.lineWidth = 1.8; cx.shadowColor = 'rgba(255,255,255,.7)'; cx.shadowBlur = 5; path(); cx.stroke();
+  cx.restore();
+}
+
 function updateSpider(dt, now){
   const s = S();
+  if (intro && runIntro(dt, now)) return;
   if (squash > 0) squash = Math.max(0, squash - dt * 7);
   if (jump.t < 1) {
     jump.t = Math.min(1, jump.t + dt / jump.dur);
@@ -151,6 +205,7 @@ function drawLeg(l){
 function drawSpider(now){
   const s = S();
   cx.save();
+  if (intro) cx.globalAlpha = intro.alpha;
   // bayangan
   const jhs = jump.t < 1 ? Math.sin(jump.t * Math.PI) : 0;
   cx.fillStyle = `rgba(229,38,46,${.07 + jhs * .05})`; cx.beginPath();
@@ -311,13 +366,13 @@ function frame(now){
   const z = zr();
   // laba-laba menempel di halaman: saat di-scroll dia tertinggal di tempatnya, lalu mengejar kursor
   { const dx = prevSX - scrollX, dy = prevSY - scrollY; prevSX = scrollX; prevSY = scrollY;
-    if (dx || dy) { for (const o of [sp, fly, ...legs.map(l => l.foot), ...legs.filter(l => l.t < 1).flatMap(l => [l.from, l.to]), ...zs, ...rings, { get x(){return jump.fx}, set x(v){jump.fx=v;jump.tx+=dx}, get y(){return jump.fy}, set y(v){jump.fy=v;jump.ty+=dy} }]) { o.x += dx; o.y += dy; } } }
+    if (dx || dy) { for (const o of [sp, fly, ...(intro ? [intro.a, ...(intro.cut ? [intro.cut.e] : [])] : []), ...legs.map(l => l.foot), ...legs.filter(l => l.t < 1).flatMap(l => [l.from, l.to]), ...zs, ...rings, { get x(){return jump.fx}, set x(v){jump.fx=v;jump.tx+=dx}, get y(){return jump.fy}, set y(v){jump.fy=v;jump.ty+=dy} }]) { o.x += dx; o.y += dy; } } }
   pointer.x = Math.max(z.l + 30, Math.min(z.r - 30, pointer.x)); pointer.y = Math.max(z.t + 30, Math.min(z.b - 30, pointer.y));
   updateSpider(dt, now); updateFly(dt); updateZ(dt);
   cx.clearRect(0, 0, W, H);
   if (z.b - z.t > 20) {
     cx.save(); cx.beginPath(); cx.rect(0, 0, W, H); cx.clip();
-    drawRings(dt); drawFly(now); drawSpider(now); drawZ();
+    drawRings(dt); drawFly(now); drawIntroThread(); drawSpider(now); drawZ();
     cx.restore();
   }
   raf = requestAnimationFrame(frame);
