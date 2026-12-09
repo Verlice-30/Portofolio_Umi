@@ -115,67 +115,152 @@ function simulate(box, cv, cols, line) {
 
   function layoutSlides() { slides.forEach((el, i) => { el.style.transform = `translateY(${(ropeY(pins[i]) + 4).toFixed(2)}px)`; }); }
 
-  /* ----- jaring kecil yang ditenun (menggantung dari tali) ----- */
-  function makeWeb(ax, wd, offset) {
-    const K = 6, d = wd * 1.45, R = 5, rings = [.2, .38, .56, .74, .93];
-    // titik pada koordinat relatif: (px, py) di mana py diukur dari tinggi tali di ax (frame bawah) — ujung kiri/kanan menempel ke tali
-    const E = k => { const th = Math.PI * k / K; return { x: ax + wd * Math.cos(th), s: Math.sin(th), top: k === 0 || k === K }; };
-    const P = (k, f) => {          // titik di jari-jari k pada pecahan f dari hub ke bingkai
-      const e = E(k), hub = { x: ax, yy: d * .42 };
-      const ex = e.x, ey = e.top ? ropeY(e.x) : ropeY(ax) + d * e.s;
-      const hy = ropeY(ax) + hub.yy;
-      return { x: hub.x + (ex - hub.x) * f, y: hy + (ey - hy) * f };
-    };
-    const segs = [];
-    const add = (a, b, dur, draw = true) => segs.push({ a, b, dur, draw });
-    for (let k = 0; k < K; k++) add(() => P(k, 1), () => P(k + 1, 1), .5);                       // bingkai lengkung
-    for (let k = 0; k <= K; k++) { add(() => P(k, 0), () => P(k, 1), .5); }                       // jari-jari
-    for (const f of rings) for (let k = 0; k < K; k++) add(() => P(k, f), () => P(k + 1, f), .3);  // spiral
-    // sisipkan perjalanan tanpa menggambar
-    const seq = [];
-    for (const s of segs) {
-      const last = seq[seq.length - 1];
-      if (last) { const a = last.b(), b = s.a(); if (Math.hypot(a.x - b.x, a.y - b.y) > 2) seq.push({ a: last.b, b: s.a, dur: .22, draw: false }); }
-      seq.push(s);
-    }
-    return { ax, wd, d, seq, T: -offset * .9 - 0.5, total: seq.reduce((q, s) => q + s.dur, 0), hold: 6, fade: 2 };
-  }
-  function webState(w) {
-    let acc = 0;
-    const done = [];
-    for (let i = 0; i < w.seq.length; i++) {
-      const s = w.seq[i];
-      if (w.T >= acc + s.dur) { if (s.draw) done.push([s, 1]); acc += s.dur; continue; }
-      const p = Math.max(0, (w.T - acc) / s.dur);
-      return { done, cur: [s, p], tip: lerp(s.a(), s.b(), ease(p)) };
-    }
-    const end = w.seq[w.seq.length - 1]; return { done, cur: null, tip: { x: w.ax, y: ropeY(w.ax) + w.d * .42 }, finished: true };
-  }
+  /* ----- jaring kecil yang ditenun: laba-laba turun dari tali, jaringnya lentur dan ringan ----- */
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-  const ease = t => t * t * (3 - 2 * t);
+  const sstep = t => t * t * (3 - 2 * t);
+  const angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+  const BACK = 6.4;                                  // jarak ujung benang (pemintal) ke pusat badan, dalam satuan laba-laba
+  const windAt = t => {                               // angin: hembusan pelan yang datang dan pergi
+    const gust = .5 + .5 * Math.sin(t / 3100) * Math.sin(t / 1700 + 1);
+    return { x: (Math.sin(t / 1100 + .7) * .55 + Math.sin(t / 470) * .2) * (.3 + .9 * gust), y: Math.sin(t / 900 + 2) * .25 * (.3 + gust) };
+  };
 
-  function drawWeb(w, now) {
-    if (w.T < 0) return;
-    const st = webState(w);
-    let alpha = 1;
-    if (st.finished) { const q = w.T - w.total; if (q > w.hold) alpha = Math.max(0, 1 - (q - w.hold) / w.fade); }
-    cx.save(); cx.lineCap = "round"; cx.globalAlpha = alpha;
-    cx.strokeStyle = "rgba(238,238,248,.72)"; cx.lineWidth = .9; cx.shadowColor = "rgba(255,255,255,.35)"; cx.shadowBlur = 2;
-    const seg = (s, p) => {
-      const a = s.a(), b = s.b(), e = lerp(a, b, p);
-      cx.beginPath(); cx.moveTo(a.x, a.y);
-      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, hub = { x: w.ax, y: ropeY(w.ax) + w.d * .42 };
-      const sag = s.curve ? 0 : 0.06;
-      cx.quadraticCurveTo(mx + (hub.x - mx) * sag, my + (hub.y - my) * sag + 1.5, e.x, e.y); cx.stroke();
+  function makeWeb(ax, wd, offset) {
+    const K = 6, d = wd * 1.45, rings = [.28, .5, .72, .92], sc = clamp(wd / 58, .45, 1);
+    const kS = 1.1 + sc * 1.5, speed = wd * 1.7;
+    const nodes = {}, list = [];
+    const hubRel = d * .42;
+    const E = k => { const th = Math.PI * k / K; return { x: ax + wd * Math.cos(th), rel: d * Math.sin(th), top: k === 0 || k === K }; };
+    const tgt = (k, f) => {                          // titik "ideal" (tanpa goyangan)
+      const e = E(k), r0 = ropeY(ax), ey = e.top ? ropeY(e.x) : r0 + e.rel, hy = r0 + hubRel;
+      return { x: ax + (e.x - ax) * f, y: hy + (ey - hy) * f };
     };
-    for (const [s] of st.done) seg(s, 1);
-    if (st.cur && st.cur[0].draw) seg(st.cur[0], ease(st.cur[1]));
+    const mk = (k, f, depth, pinned) => { const n = { k, f, depth, pinned, ox: 0, oy: 0, vx: 0, vy: 0, nb: [] }; nodes[k + ":" + f] = n; list.push(n); return n; };
+    const hub = mk(-1, 0, hubRel / d, false);
+    for (const f of [...rings, 1]) for (let k = 0; k <= K; k++) {
+      const e = E(k), rel = e.top ? 0 : e.rel, depth = (hubRel + (rel - hubRel) * f) / d;
+      mk(k, f, Math.max(0, depth), f === 1 && (k === 0 || k === K));
+    }
+    const fAll = [0, ...rings, 1];
+    const N = (k, f) => (f === 0 ? hub : nodes[k + ":" + f]);
+    for (const n of list) {                          // tetangga: sepanjang cincin dan sepanjang jari-jari
+      if (n === hub) { for (let k = 0; k <= K; k++) n.nb.push(N(k, rings[0])); continue; }
+      const fi = fAll.indexOf(n.f);
+      n.nb.push(N(n.k, fAll[fi - 1]));
+      if (fi < fAll.length - 1) n.nb.push(N(n.k, fAll[fi + 1]));
+      if (n.k > 0) n.nb.push(N(n.k - 1, n.f));
+      if (n.k < K) n.nb.push(N(n.k + 1, n.f));
+    }
+    const hubPos = () => ({ x: ax + hub.ox + (tgt(0, 0).x - ax), y: tgt(0, 0).y + hub.oy });
+    const pos = (k, f) => { if (f === 0) return hubPos(); const n = N(k, f), t = tgt(k, f); return { x: t.x + n.ox, y: t.y + n.oy }; };
+
+    // urutan kerja laba-laba: jari-jari pertama ke tepi, bingkai, jari-jari lain, lalu spiral dari tengah ke luar
+    const raw = [];
+    const add = (a, b, draw = true, curve = 0) => raw.push({ a, b, draw, curve });
+    add(hubPos, () => pos(0, 1));
+    for (let k = 0; k < K; k++) add(() => pos(k, 1), () => pos(k + 1, 1));
+    add(() => pos(K, 1), hubPos);
+    for (let k = 1; k < K; k++) { add(hubPos, () => pos(k, 1)); add(() => pos(k, 1), hubPos, false); }
+    let dirn = 1;
+    for (const f of rings) {
+      const dd = dirn, k0 = dd > 0 ? 0 : K;
+      for (let i = 0; i < K; i++) { const k = k0 + dd * i; add(() => pos(k, f), () => pos(k + dd, f), true, .12); }
+      dirn = -dirn;
+    }
+    const seq = [];
+    for (const s of raw) {
+      const last = seq[seq.length - 1];
+      if (last) { const pa = last.b(), pb = s.a(); if (Math.hypot(pa.x - pb.x, pa.y - pb.y) > 2) seq.push({ a: last.b, b: s.a, draw: false, curve: 0, travel: true }); }
+      seq.push({ ...s });
+    }
+    let acc = 0;
+    for (const s of seq) {
+      const A = s.a(), B = s.b(), len = Math.hypot(B.x - A.x, B.y - A.y);
+      s.dur = Math.max(.18, len / (speed * (s.travel ? 1.5 : 1)) * (.85 + Math.random() * .35));
+      s.pause = s.travel ? 0 : (Math.random() < .3 ? .25 + Math.random() * .35 : .04 + Math.random() * .1);
+      s.t0 = acc; acc += s.dur + s.pause;
+    }
+    const DROP = 2.2;
+    return { ax, wd, d, K, sc, kS, seq, nodes: list, hub, hubPos, pos, tgt, DROP, build: acc,
+      REST: 3, CLIMB: 1.4, FADE: 2.5, GAP: 1.2, T: -offset * .9 - .5, ang: Math.PI / 2, ph: 0, lay: 0, last: null, view: null, phase: Math.random() * 1000 };
+  }
+
+  function supportEnd(w) { return { x: w.ax, y: ropeY(w.ax) }; }
+
+  function updateWeb(w, dt, now) {
+    w.T += dt;
+    const cycle = w.DROP + w.build + w.REST + w.CLIMB + w.FADE + w.GAP;
+    if (w.T > cycle) { w.T = -.2; for (const n of w.nodes) { n.ox = n.oy = n.vx = n.vy = 0; } w.last = null; w.ang = Math.PI / 2; }
+    if (w.T < 0) { w.view = null; return; }
+    const t = w.T, A = supportEnd(w), H = w.hubPos(), kS = w.kS;
+    let tip, body, ang = w.ang, moving = false, alpha = 1, sup = 1, curIdx = -1, curP = 0, lay = 0;
+    if (t < w.DROP) {                                  // 1) turun dari tali menggantung di benang
+      const keys = [[0, 0], [.5, .4], [.75, .4], [1.25, .72], [1.5, .72], [2.0, 1], [2.2, 1]];
+      let s = 1; for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const u = (t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]); s = keys[i - 1][1] + (keys[i][1] - keys[i - 1][1]) * sstep(u); break; }
+      const sway = Math.sin(t * 3.4) * 2.4 * kS / 2 * (1 - s * .5), endY = A.y + (H.y - BACK * kS - A.y) * s;
+      tip = { x: A.x + sway, y: endY }; ang = Math.PI / 2 + Math.cos(t * 3.4) * .08;
+      body = { x: tip.x, y: tip.y + BACK * kS };
+      moving = Math.abs(s - (w.lastS ?? 0)) > 1e-4 || t < .1; w.lastS = s; lay = 1; sup = (endY - A.y) / Math.max(1, H.y - A.y);
+    } else if (t < w.DROP + w.build) {                 // 2) menenun
+      const tb = t - w.DROP; let i = 0;
+      while (i < w.seq.length - 1 && tb >= w.seq[i].t0 + w.seq[i].dur + w.seq[i].pause) i++;
+      const sg = w.seq[i], u = clamp((tb - sg.t0) / sg.dur, 0, 1), p = sstep(u);
+      curIdx = i; curP = p;
+      const a = sg.a(), b = sg.b(); tip = lerp(a, b, p);
+      const dx = b.x - a.x, dy = b.y - a.y;
+      if (tb - sg.t0 < sg.dur && Math.hypot(dx, dy) > 1) { ang = w.ang + angDiff(w.ang, Math.atan2(dy, dx)) * Math.min(1, dt * 9); moving = u > 0 && u < 1; }
+      lay = sg.draw ? 1 : 0;
+      w.layS = (w.layS ?? 1) + (lay - (w.layS ?? 1)) * Math.min(1, dt * 8);
+      body = { x: tip.x + Math.cos(ang) * BACK * kS * w.layS, y: tip.y + Math.sin(ang) * BACK * kS * w.layS };
+    } else if (t < w.DROP + w.build + w.REST) {         // 3) istirahat di tengah
+      tip = { x: H.x, y: H.y }; body = { ...H }; ang = w.ang + angDiff(w.ang, Math.PI / 2) * Math.min(1, dt * 3);
+      curIdx = w.seq.length;
+    } else if (t < w.DROP + w.build + w.REST + w.CLIMB) { // 4) memanjat benang kembali ke tali
+      const u = sstep((t - w.DROP - w.build - w.REST) / w.CLIMB);
+      body = lerp(H, { x: A.x, y: A.y + 3 * kS }, u); tip = body; ang = w.ang + angDiff(w.ang, -Math.PI / 2) * Math.min(1, dt * 8); moving = true;
+      curIdx = w.seq.length; if (u > .97) body = null;
+    } else {                                           // 5) jaring memudar tertiup angin
+      curIdx = w.seq.length; body = null; tip = H;
+      alpha = clamp(1 - (t - (w.DROP + w.build + w.REST + w.CLIMB)) / w.FADE, 0, 1);
+    }
+    if (w.last && body) { const d = Math.hypot(body.x - w.last.x, body.y - w.last.y); w.ph += d / kS * 1.25; }
+    w.last = body ? { ...body } : w.last;
+    w.ang = ang;
+    w.view = { tip, body, ang, moving, alpha, sup, curIdx, curP, idle: now / 260 };
+
+    // goyangan: simpul-simpul jaring mengikuti angin dengan pegas, saling tarik dengan tetangganya
+    const wd = windAt(now + w.phase), amp = 10 * w.sc, h = Math.min(dt, .03);
+    const press = body && curIdx >= 0 ? body : null;
+    for (const n of w.nodes) {
+      if (n.pinned) continue;
+      let tx = wd.x * amp * (.25 + .75 * n.depth), ty = Math.abs(wd.x) * amp * .25 * n.depth + wd.y * amp * .3 * n.depth;
+      if (press) { const p = n === w.hub ? H : w.pos(n.k, n.f), dd = (p.x - press.x) ** 2 + (p.y - press.y) ** 2; ty += 3 * w.sc * Math.exp(-dd / (2 * (14 * w.sc) ** 2)); }
+      let ax2 = 0, ay2 = 0; for (const m of n.nb) { ax2 += m.ox; ay2 += m.oy; } ax2 = ax2 / n.nb.length - n.ox; ay2 = ay2 / n.nb.length - n.oy;
+      n.vx += (16 * (tx - n.ox) - 2.4 * n.vx + 22 * ax2) * h; n.vy += (16 * (ty - n.oy) - 2.4 * n.vy + 22 * ay2) * h;
+    }
+    for (const n of w.nodes) if (!n.pinned) { n.ox += n.vx * h; n.oy += n.vy * h; }
+  }
+
+  function drawWeb(w) {
+    const v = w.view; if (!v) return;
+    const H = w.hubPos(), A = supportEnd(w);
+    cx.save(); cx.lineCap = "round"; cx.globalAlpha = v.alpha;
+    cx.strokeStyle = "rgba(236,236,248,.62)"; cx.lineWidth = .75; cx.shadowColor = "rgba(255,255,255,.3)"; cx.shadowBlur = 1.5;
+    // benang penopang (tempat laba-laba turun)
+    const tipSup = v.sup < 1 && v.tip ? { x: v.tip.x, y: v.tip.y } : H;
+    cx.beginPath(); cx.moveTo(A.x, A.y); cx.quadraticCurveTo((A.x + tipSup.x) / 2 + (H.x - A.x) * .0, (A.y + tipSup.y) / 2, tipSup.x, tipSup.y); cx.stroke();
+    const seg = (s, p) => {
+      const a = s.a(), b = s.b(), e = lerp(a, b, p), hub = H;
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, L = Math.hypot(b.x - a.x, b.y - a.y);
+      const pull = s.curve * p, sag = (s.curve ? .1 : .05) * L * p;   // melengkung ke tengah + sedikit turun karena berat
+      cx.beginPath(); cx.moveTo(a.x, a.y);
+      cx.quadraticCurveTo(a.x + (mx - a.x) * p + (hub.x - mx) * pull, a.y + (my - a.y) * p + (hub.y - my) * pull + sag, e.x, e.y); cx.stroke();
+    };
+    if (v.curIdx >= 0) for (let i = 0; i < Math.min(v.curIdx, w.seq.length); i++) if (w.seq[i].draw) seg(w.seq[i], 1);
+    if (v.curIdx >= 0 && v.curIdx < w.seq.length && w.seq[v.curIdx].draw) seg(w.seq[v.curIdx], v.curP);
     cx.restore();
-    // laba-laba penenun
-    const ang = st.cur ? Math.atan2(st.cur[0].b().y - st.cur[0].a().y, st.cur[0].b().x - st.cur[0].a().x) : Math.PI / 2;
-    cx.save(); cx.globalAlpha = alpha;
-    drawMini(st.tip.x, st.tip.y, ang, 2.6, now / 90, !st.finished);
-    cx.restore();
+    if (v.body) { cx.save(); cx.globalAlpha = 1; drawMini(v.body.x, v.body.y, v.ang, w.kS, v.moving ? w.ph : v.idle, v.moving); cx.restore(); }
   }
 
   /* ----- laba-laba kecil (tampak atas, menghadap +x) ----- */
@@ -184,7 +269,7 @@ function simulate(box, cv, cols, line) {
     const DX = [2.5, 1.3, -1.2, -2.6], BX = [1, .4, -.4, -1.1];
     cx.lineCap = "round"; cx.lineJoin = "round";
     for (const side of [-1, 1]) for (let i = 0; i < 4; i++) {
-      const sw = moving ? Math.sin(ph + i * 1.6 + (side > 0 ? Math.PI : 0)) : 0;
+      const sw = moving ? Math.sin(ph + i * 1.6 + (side > 0 ? Math.PI : 0)) : Math.sin(ph * .5 + i * 2.1 + side) * .22;
       const lift = moving ? Math.max(0, sw) : 0;
       const fx = BX[i] + DX[i] + sw * 1.0, fy = side * (5.4 + lift * .8);
       const kx = BX[i] + DX[i] * .35 + sw * .4, ky = side * (3.1 + lift * .6);
@@ -247,11 +332,11 @@ function simulate(box, cv, cols, line) {
         if (w.x < 10) { w.x = 10; w.dir = 1; } else if (w.x > W - 10) { w.x = W - 10; w.dir = -1; }
       }
     }
-    for (const b of builders) { b.T += dt; if (b.T > b.total + b.hold + b.fade) b.T = -1.2; }
+    for (const b of builders) updateWeb(b, dt, now);
     stepRope(dt, now);
     layoutSlides();
     cx.clearRect(0, 0, W, HC);
-    for (const b of builders) drawWeb(b, now);
+    for (const b of builders) drawWeb(b);
     drawRope();
     for (const w of walkers) {
       const sl = slope(w.x), ang = Math.atan2(sl, 1) + (w.dir < 0 ? Math.PI : 0), k = w.k;
@@ -265,8 +350,8 @@ function simulate(box, cv, cols, line) {
 
   build();
   if (reduce) {            // tanpa gerak: tali + jaring jadi saja
-    for (const b of builders) { b.T = b.total; }
-    cx.clearRect(0, 0, W, HC); for (const b of builders) drawWeb(b, 0); drawRope();
+    for (const b of builders) { b.T = b.DROP + b.build + .5; updateWeb(b, 0, 0); b.view.body = null; }
+    cx.clearRect(0, 0, W, HC); for (const b of builders) drawWeb(b); drawRope();
   }
   const io = new IntersectionObserver(es => { es.forEach(e => (e.isIntersecting ? start() : stop())); }, { rootMargin: "120px" });
   io.observe(box);

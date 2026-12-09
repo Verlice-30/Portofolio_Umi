@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 // Laba-laba interaktif (redback) yang ngikutin kursor dan menenun jaring putih.
 // Wilayahnya dibatasi dari hero sampai akhir section About. Tombol Delete = bersihin jaring.
@@ -9,7 +10,8 @@ export default function SpiderWeb() {
     if (!document.getElementById("home") || !document.getElementById("about")) return;
     return start(ref.current);
   }, []);
-  return <canvas ref={ref} className="spider-web" aria-hidden="true" />;
+  // lewat portal ke <body>: kalau tidak, transform animasi halaman membuat canvas "fixed" ikut melar setinggi halaman
+  return createPortal(<canvas ref={ref} className="spider-web" aria-hidden="true" />, document.body);
 }
 
 function start(cv) {
@@ -57,38 +59,43 @@ const restWorld = (l, k) => { const s = S(); const [rx, ry] = REST[l.i];
   const [wx, wy] = rot(rx*s*k, ry*s*l.side*k, sp.ang); return { x: sp.x + wx, y: sp.y + wy }; };
 legs.forEach(l => { const p = restWorld(l, 1); l.foot = p; });
 
-/* ---------- turun dari jaring di awal (muncul dari pusat jaring kanan atas) ---------- */
+/* ---------- turun dari atas layar di awal: benang dari tepi atas, tepat di tengah, turun sambil melompat kecil ---------- */
 let intro = null;
-{
-  const sc = Math.max(0.5, Math.min(1, hr0.width / 1366));
-  const ax = hr0.left + hr0.width - 150 * sc, ay = hr0.top + 72 + 110 * sc;   // pusat jaring kanan (lihat Cobwebs.jsx)
-  if (ay > 0 && ay < H * 0.7) {
-    intro = { t: -0.8, a: { x: ax, y: ay }, Ld: Math.min(H * 0.42, 380), cut: null, alpha: 0 };
-    sp.x = ax; sp.y = ay; sp.ang = Math.PI / 2;
-    legs.forEach(l => { const p = restWorld(l, 1); l.foot = p; });
-  }
+const HOPS = 6, HOP_T = .30, HOP_GAP = .14, HOP_PER = HOP_T + HOP_GAP;
+if (hr0.top > -40) {                              // kalau halaman sudah di-scroll jauh, lewati
+  intro = { t: 0, a: { x: W / 2, y: -10 }, Ld: Math.min(H * 0.44, 400), cut: null, alpha: 1, kick: 0, hop: 0 };
+  cv.style.zIndex = 3100;                          // tampil di atas tirai merah saat transisi
+  sp.x = W / 2; sp.y = -140; sp.ang = Math.PI / 2;
+  legs.forEach(l => { const p = restWorld(l, 1); l.foot = p; });
 }
-// panjang benang menurut waktu: turun, berhenti sebentar, turun lagi, menggantung
+const easeOutBack = u => { const c1 = 2.0, c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2; };
+// panjang benang menurut waktu: enam lompatan kecil dari luar layar sampai tengah, lalu menggantung
 function introLen(t, L, s){
-  const ease = u => u < .5 ? 2*u*u : 1 - (-2*u + 2)**2 / 2;
-  if (t < .5) return 0;
-  if (t < 1.6) { const u = (t - .5) / 1.1; return .55 * L * (1 - (1 - u) ** 3); }
-  if (t < 2.0) return .55 * L + Math.sin((t - 1.6) / .4 * Math.PI * 2) * 5 * s;
-  if (t < 3.1) return .55 * L + .45 * L * ease((t - 2.0) / 1.1);
-  return L + Math.sin((t - 3.1) * 7) * 6 * s * Math.exp(-(t - 3.1) * 1.2);
+  const start = -(58 * s + 50), total = HOPS * HOP_PER;
+  if (t < total) {
+    const i = Math.floor(t / HOP_PER), u = (t - i * HOP_PER) / HOP_T;
+    const a = start + (L - start) * i / HOPS, b = start + (L - start) * (i + 1) / HOPS;
+    return u < 1 ? a + (b - a) * easeOutBack(Math.max(0, u)) : b;
+  }
+  return L + Math.sin((t - total) * 7) * 6 * s * Math.exp(-(t - total) * 1.2);
 }
 function runIntro(dt, now){
   const s = S();
-  if (intro.cut) { intro.cut.t += dt / .8; if (intro.cut.t >= 1) intro = null; return false; }
-  intro.t += dt; const t = intro.t;
-  intro.alpha = Math.max(0, Math.min(1, t / .5));
-  const len = introLen(t, intro.Ld, s), grow = Math.min(1, len / 40);
-  const sway = Math.sin(t * 2.1) * 9 * s * grow;
-  sp.x = intro.a.x + sway; sp.y = intro.a.y + len + 58 * s * Math.max(0, Math.min(1, t / .6));
-  sp.ang = Math.PI / 2 + Math.cos(t * 2.1) * .07 * grow;
+  if (intro.cut) { intro.cut.t += dt / .8; if (intro.cut.t >= 1) { intro = null; cv.style.zIndex = ''; } return false; }
+  intro.t += dt; const t = intro.t, total = HOPS * HOP_PER;
+  const len = introLen(t, intro.Ld, s);
+  // setiap mendarat dari satu lompatan: badan sedikit mengempis dan benang bergetar
+  const hi = Math.floor(t / HOP_PER), ph = t - hi * HOP_PER;
+  if (t < total && ph >= HOP_T && intro.hop !== hi + 1) { intro.hop = hi + 1; intro.kick = 1; }
+  intro.kick *= Math.exp(-dt * 4);
+  squash = (t < total && ph >= HOP_T) ? Math.max(0, 1 - (ph - HOP_T) / .12) : 0;
+  const grow = Math.max(0, Math.min(1, (len + 40) / 80));
+  const sway = (Math.sin(t * 2.1) * 6 * grow + intro.kick * Math.sin(t * 14) * 6) * s;
+  sp.x = intro.a.x + sway; sp.y = intro.a.y + len + 58 * s;
+  sp.ang = Math.PI / 2 + (Math.cos(t * 2.1) * .05 * grow + intro.kick * Math.sin(t * 14) * .08);
   sp.vx = 0; sp.vy = 0; sp.sleep = 0; lastMove = now;
-  for (const l of legs) { const p = restWorld(l, 1 + .1 * Math.sin(now / 170 + l.i * 1.3 + l.side)); l.foot.x = p.x; l.foot.y = p.y; l.t = 1; l.lift = 0; }
-  if (t >= 3.9) {                                 // lepas benang: jatuh, mendarat, lalu jalan sendiri
+  for (const l of legs) { const p = restWorld(l, 1 + .1 * Math.sin(now / 170 + l.i * 1.3 + l.side) + intro.kick * .12); l.foot.x = p.x; l.foot.y = p.y; l.t = 1; l.lift = 0; }
+  if (t >= total + 1.0) {                         // lepas benang: jatuh, mendarat, lalu jalan sendiri
     const sn = spinneret();
     intro.cut = { t: 0, e: { x: sn.x, y: sn.y } };
     squash = 1; rings.push({ x: sp.x, y: sp.y, life: 0 }); sp.vy = 130 * s;
