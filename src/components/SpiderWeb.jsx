@@ -61,45 +61,40 @@ legs.forEach(l => { const p = restWorld(l, 1); l.foot = p; });
 
 /* ---------- turun dari atas layar di awal: benang dari tepi atas, tepat di tengah, turun sambil melompat kecil ---------- */
 let intro = null;
-const HOPS = 6, HOP_T = .30, HOP_GAP = .14, HOP_PER = HOP_T + HOP_GAP;
+const DESC = 3.4, HANG = 1.1;                      // lama turun (detik) dan lama menggantung sebelum benang dilepas
 if (hr0.top > -40) {                              // kalau halaman sudah di-scroll jauh, lewati
-  intro = { t: 0, a: { x: W / 2, y: -10 }, Ld: Math.min(H * 0.44, 400), cut: null, alpha: 1, kick: 0, hop: 0 };
+  intro = { t: 0, a: { x: W / 2, y: -10 }, Ld: Math.min(H * 0.44, 400), cut: null, alpha: 1, len: 0, lv: 0 };
+  intro.len = -(58 * S() + 14);                    // mulai tepat di batas atas layar
   cv.style.zIndex = 3100;                          // tampil di atas tirai merah saat transisi
-  sp.x = W / 2; sp.y = -140; sp.ang = Math.PI / 2;
+  sp.x = W / 2; sp.y = -24; sp.ang = Math.PI / 2;
   legs.forEach(l => { const p = restWorld(l, 1); l.foot = p; });
 }
-const easeOutBack = u => { const c1 = 2.0, c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2; };
-// panjang benang menurut waktu: enam lompatan kecil dari luar layar sampai tengah, lalu menggantung
-function introLen(t, L, s){
-  const start = -(58 * s + 50), total = HOPS * HOP_PER;
-  if (t < total) {
-    const i = Math.floor(t / HOP_PER), u = (t - i * HOP_PER) / HOP_T;
-    const a = start + (L - start) * i / HOPS, b = start + (L - start) * (i + 1) / HOPS;
-    return u < 1 ? a + (b - a) * easeOutBack(Math.max(0, u)) : b;
-  }
-  return L + Math.sin((t - total) * 7) * 6 * s * Math.exp(-(t - total) * 1.2);
-}
+// Turun mulus: panjang benang target naik dengan easing lembut, laba-laba mengikutinya lewat pegas teredam,
+// jadi ada pantulan kecil yang halus (seperti menggantung di benang), bukan berhenti-jalan.
 function runIntro(dt, now){
   const s = S();
-  if (intro.cut) { intro.cut.t += dt / .8; if (intro.cut.t >= 1) { intro = null; cv.style.zIndex = ''; } return false; }
-  intro.t += dt; const t = intro.t, total = HOPS * HOP_PER;
-  const len = introLen(t, intro.Ld, s);
-  // setiap mendarat dari satu lompatan: badan sedikit mengempis dan benang bergetar
-  const hi = Math.floor(t / HOP_PER), ph = t - hi * HOP_PER;
-  if (t < total && ph >= HOP_T && intro.hop !== hi + 1) { intro.hop = hi + 1; intro.kick = 1; }
-  intro.kick *= Math.exp(-dt * 4);
-  squash = (t < total && ph >= HOP_T) ? Math.max(0, 1 - (ph - HOP_T) / .12) : 0;
-  const grow = Math.max(0, Math.min(1, (len + 40) / 80));
-  const sway = (Math.sin(t * 2.1) * 6 * grow + intro.kick * Math.sin(t * 14) * 6) * s;
+  if (intro.cut) { intro.cut.t += dt / .9; if (intro.cut.t >= 1) { intro = null; cv.style.zIndex = ''; } return false; }
+  const h = Math.min(dt, .033);
+  intro.t += h; const t = intro.t;
+  const start = -(58 * s + 14), u = Math.min(1, t / DESC);
+  const ease = 1 - (1 - u) ** 2.4;                                           // langsung meluncur turun, melambat halus mendekati tengah
+  const bob = Math.sin(t * 8.2) * 7 * s * Math.sin(Math.PI * u) ** 2;        // lompatan kecil yang halus selama turun
+  const target = start + (intro.Ld - start) * ease + bob;
+  // pegas teredam (sedikit underdamped): K=46, c=7.5
+  const sub = 3, hh = h / sub;
+  for (let i = 0; i < sub; i++) { intro.lv += (46 * (target - intro.len) - 7.5 * intro.lv) * hh; intro.len += intro.lv * hh; }
+  const len = intro.len, grow = Math.max(0, Math.min(1, (len + 40) / 80));
+  const sway = Math.sin(t * 1.9) * 7 * grow * s;
   sp.x = intro.a.x + sway; sp.y = intro.a.y + len + 58 * s;
-  sp.ang = Math.PI / 2 + (Math.cos(t * 2.1) * .05 * grow + intro.kick * Math.sin(t * 14) * .08);
+  sp.ang = Math.PI / 2 + Math.cos(t * 1.9) * .06 * grow;
+  squash = 0;
   sp.vx = 0; sp.vy = 0; sp.sleep = 0; lastMove = now;
-  for (const l of legs) { const p = restWorld(l, 1 + .1 * Math.sin(now / 170 + l.i * 1.3 + l.side) + intro.kick * .12); l.foot.x = p.x; l.foot.y = p.y; l.t = 1; l.lift = 0; }
-  if (t >= total + 1.0) {                         // lepas benang: jatuh, mendarat, lalu jalan sendiri
+  const spd = Math.min(1, Math.abs(intro.lv) / 250);                          // kaki bergerak lebih aktif saat meluncur
+  for (const l of legs) { const p = restWorld(l, 1 + (.08 + .14 * spd) * Math.sin(now / 150 + l.i * 1.3 + l.side)); l.foot.x += (p.x - l.foot.x) * Math.min(1, h * 18); l.foot.y += (p.y - l.foot.y) * Math.min(1, h * 18); l.t = 1; l.lift = 0; }
+  if (t >= DESC + HANG) {                         // lepas benang pelan, jatuh sedikit, lalu jalan sendiri
     const sn = spinneret();
     intro.cut = { t: 0, e: { x: sn.x, y: sn.y } };
-    squash = 1; rings.push({ x: sp.x, y: sp.y, life: 0 }); sp.vy = 130 * s;
-    for (const l of legs) { const p = restWorld(l, .9); l.foot.x = p.x; l.foot.y = p.y; }
+    squash = .5; rings.push({ x: sp.x, y: sp.y, life: 0 }); sp.vy = 90 * s;
     return false;
   }
   return true;
