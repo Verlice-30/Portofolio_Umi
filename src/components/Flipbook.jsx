@@ -13,6 +13,20 @@ function useNarrow() {
   return m;
 }
 
+// Satu sisi halaman dipecah jadi N potongan bersarang; saat dibalik tiap potongan menekuk sedikit sehingga kertas melengkung.
+const N = 10;
+const seg = (src, j) => ({ backgroundImage: src ? `url("${src}")` : "none", backgroundSize: `${N * 100}% 100%`,
+  backgroundPosition: `${(j / (N - 1)) * 100}% 0` });
+function Strip({ i, front, back }) {
+  return (
+    <div className={`fb2-strip${i === 0 ? " root" : ""}`}>
+      <div className="fb2-face fb2-front" style={seg(front, i)}><span className="fb2-shade" /></div>
+      <div className="fb2-face fb2-back" style={seg(back, N - 1 - i)}><span className="fb2-shade" /></div>
+      {i < N - 1 && <Strip i={i + 1} front={front} back={back} />}
+    </div>
+  );
+}
+
 // Layar lebar: buku terbuka dua halaman (sampul di tengah saat tertutup). Layar sempit: satu halaman per lembar.
 export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
   const narrow = useNarrow();
@@ -95,18 +109,25 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
               <div className="fb2-sheets">
                 {Array.from({ length: S }, (_, k) => {
                   const turned = k < cur;
-                  const near = k >= cur - 3 && k <= cur + 3;
                   const z = flip === k ? 1000 : turned ? k + 1 : S - k;
+                  const live = Math.abs(k - cur) <= 1 || k === cur - 1;   // dekat halaman aktif: kertas bisa melengkung
+                  const near = k >= cur - 3 && k <= cur + 3;
+                  const anim = flip === k ? (turned ? " bend-f" : " bend-b") : "";
+                  const f = pages[2 * k], bk = pages[2 * k + 1];
                   return (
-                    <div key={k} className={`fb2-sheet${turned ? " turned" : ""}${k === 0 ? " cover" : ""}`} style={{ zIndex: z }}>
-                      <div className="fb2-face fb2-front">
-                        {near && pages[2 * k] && <img src={pages[2 * k]} alt={`${title} — ${en ? "page" : "halaman"} ${2 * k + 1}`} draggable={false} decoding="async" />}
-                        <span className="fb2-shade" />
-                      </div>
-                      <div className="fb2-face fb2-back">
-                        {near && pages[2 * k + 1] && <img src={pages[2 * k + 1]} alt={`${title} — ${en ? "page" : "halaman"} ${2 * k + 2}`} draggable={false} decoding="async" />}
-                        <span className="fb2-shade" />
-                      </div>
+                    <div key={k} className={`fb2-sheet${turned ? " turned" : ""}${k === 0 ? " cover" : ""}${anim}`} style={{ zIndex: z }}>
+                      {live && near ? <Strip i={0} front={f} back={bk} /> : (
+                        <>
+                          <div className="fb2-face fb2-front">
+                            {near && f && <img src={f} alt={`${title} — ${en ? "page" : "halaman"} ${2 * k + 1}`} draggable={false} decoding="async" />}
+                            <span className="fb2-shade" />
+                          </div>
+                          <div className="fb2-face fb2-back">
+                            {near && bk && <img src={bk} alt={`${title} — ${en ? "page" : "halaman"} ${2 * k + 2}`} draggable={false} decoding="async" />}
+                            <span className="fb2-shade" />
+                          </div>
+                        </>
+                      )}
                     </div>
                   );
                 })}

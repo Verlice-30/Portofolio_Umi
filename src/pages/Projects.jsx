@@ -33,8 +33,12 @@ function Folder({ node, trail, en }) {
   const [lb, setLb] = useState(null);
   const all = node ? node.kids : ROOT;
   // folder berisi buku (GSM, Book, booklet) langsung tampil sebagai buku di folder induknya, tanpa masuk lagi
-  const bookKids = all.filter((k) => k.content?.book && !k.kids.length);
-  const kids = all.filter((k) => !bookKids.includes(k));
+  // folder pembungkus yang isinya hanya satu folder buku ikut dilebur: yang muncul langsung bukunya
+  const bookOf = (k) => (k.content?.book && !k.kids.length ? { name: k.name, slug: k.slug, book: k.content.book }
+    : !k.content && k.kids.length === 1 && k.kids[0].content?.book && !k.kids[0].kids.length
+      ? { name: k.kids[0].name === "Book" ? k.name : k.kids[0].name, slug: k.slug, book: k.kids[0].content.book } : null);
+  const bookKids = all.map(bookOf).filter(Boolean);
+  const kids = all.filter((k) => !bookOf(k));
   const c = node?.content;
   const title = node ? clean(node.name) : en ? "Works." : "Karya.";
   const urlOf = (slugsArr) => `/projects/${slugsArr.join("/")}`;
@@ -90,7 +94,7 @@ function Folder({ node, trail, en }) {
 
         {bookKids.map((k) => (
           <div className="folder-block" key={k.slug}>
-            <Flipbook pages={k.content.book.pages} title={clean(k.name)} ratio={k.content.book.ratio} />
+            <Flipbook pages={k.book.pages} title={clean(k.name)} ratio={k.book.ratio} />
           </div>
         ))}
 
