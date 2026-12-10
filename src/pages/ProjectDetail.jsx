@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import Reveal from "../components/Reveal.jsx";
 import Lightbox from "../components/Lightbox.jsx";
+import Flipbook from "../components/Flipbook.jsx";
 import { projects } from "../data.js";
 import { useLang, useProjectText } from "../i18n.jsx";
 
@@ -73,6 +74,17 @@ function Detail({ p }) {
         </section>
       )}
 
+      {p.books.map((b) => (
+        <section className="detail-book-section" key={b.title}>
+          <Reveal className="detail-gallery-heading">
+            <h2>{en ? "FLIP THROUGH THE BOOK" : "BUKA BUKUNYA"}</h2>
+            <p>{en ? "Turn the pages one sheet at a time." : "Buka halamannya satu per satu."}</p>
+          </Reveal>
+          <Flipbook pages={b.pages} title={b.title} ratio={b.ratio} />
+        </section>
+      ))}
+
+      {p.count > 0 && (
       <section className="detail-gallery-section">
         <Reveal className="detail-gallery-heading">
           <h2>{en ? "PROJECT GALLERY" : "GALERI PROYEK"}</h2>
@@ -94,6 +106,7 @@ function Detail({ p }) {
           )}
         </div>
       </section>
+      )}
 
       <Lightbox images={images} index={lightbox} setIndex={setLightbox} title={p.title} />
     </main>

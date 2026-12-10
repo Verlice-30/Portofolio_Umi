@@ -55,18 +55,35 @@ export const categories = [
 ];
 
 // id = dipakai di URL (/projects/:id). cover = gambar kartu. prefix+count = gambar galeri detail.
+// Buku yang bisa dibuka per lembar (komponen Flipbook). Folder mengikuti struktur folder di Google Drive "Porto".
+const book = (title, dir, count, ratio = 16 / 9) =>
+  ({ title, ratio, pages: Array.from({ length: count }, (_, i) => encodeURI(`${dir}/${String(i + 1).padStart(2, "0")}.webp`)) });
+const DB = "/portfolio/Desain Branding";
+
 const P = (id, cat, label, tag, title, sub, cover, prefix, count, extra = {}) => ({
-  id, cat, label, tag, title, sub, cover, prefix, count,
+  id, cat, label, tag, title, sub, cover, prefix, count, books: extra.books ?? [],
   desc: extra.desc, type: extra.type ?? sub,
   year: "2025", role: extra.role ?? "Designer", video: extra.video,
 });
 
 export const projects = [
-  P("math-survival-camp", "boardgame", "BOARD GAME", "BOARD GAME", "Math Survival Camp", "Board Game Design", "project-math-survival-camp.png", "math-survival-camp", 10),
+  P("math-survival-camp", "boardgame", "BOARD GAME", "BOARD GAME", "Math Survival Camp", "Board Game Design", "project-math-survival-camp.png", "math-survival-camp", 10,
+    { books: [book("Booklet", "/portfolio/Game/Game/Board Game Math Survival camp/booklet", 18, 2481 / 1749)] }),
   P("eiyo-skin", "design", "DESIGN", "DESIGN", "Design Mascot Eiyo Skin", "Character / Branding Design", "project-eiyo-skin.jpg", "eiyo-skin", 4, { role: "Graphic Designer" }),
-  P("graphic-standar-manual", "design", "DESIGN", "BRANDING", "Graphic Standar Manual", "Brand Identity Guideline", "project-graphic-standar-manual.jpg", "graphic-standar-manual", 19, { role: "Graphic Designer" }),
+  P("graphic-standar-manual", "design", "DESIGN", "BRANDING", "Graphic Standar Manual", "Brand Identity Guideline", "project-graphic-standar-manual.jpg", "graphic-standar-manual", 0,
+    { role: "Graphic Designer", books: [{ title: "GSM RELOGO FPSD", ratio: 16 / 9,
+      pages: Array.from({ length: 19 }, (_, i) => `/images/graphic-standar-manual-${i + 1}.jpg`) }] }),
+  P("gsm-jn-crepes", "design", "DESIGN", "REBRANDING", "GSM JN Crepes", "Brand Identity Guideline", "project-gsm-jn-crepes.jpg", "", 0,
+    { role: "Graphic Designer", books: [book("GSM JN Crepes", `${DB}/Rebranding/Rebranding JN creps/GSM JN Crepes`, 27)] }),
+  P("gsm-koperasi-nanas", "design", "DESIGN", "REBRANDING", "GSM Koperasi Nanas Nadulang Pemalang", "Brand Identity Guideline", "project-gsm-koperasi-nanas.jpg", "", 0,
+    { role: "Graphic Designer", books: [book("GSM Koperasi Nanas Nadulang Pemalang", `${DB}/Rebranding/Rebranding Koperasi Nanas Nadulang Pemalang/GSM Koperasi Nanas Nadulang Pemalang`, 21)] }),
+  P("gsm-reventive", "design", "DESIGN", "REBRANDING", "GSM Katalog Reventive", "Revisual Catalog", "project-gsm-reventive.jpg", "", 0,
+    { role: "Graphic Designer", books: [book("GSM Katalog Reventive", `${DB}/Rebranding/Revisual Reventive/GSM Katalog Reventive`, 12)] }),
+  P("fonto-typography", "design", "DESIGN", "TYPOGRAPHY", "Typography Fonto", "Typography Design", "project-fonto-typography.jpg", "", 0,
+    { books: [book("Book Fonto", `${DB}/Thypography/Fonto font/Book`, 8)] }),
   P("nirmana-digital", "design", "DESIGN", "DIGITAL ART", "Nirmana Digital", "Digital Composition", "project-nirmana-digital.jpg", "nirmana-digital", 14),
-  P("typography-siger", "design", "DESIGN", "TYPOGRAPHY", "Typography Siger", "Typography Design", "project-typography-siger.jpg", "typography-siger", 14),
+  P("typography-siger", "design", "DESIGN", "TYPOGRAPHY", "Typography Siger", "Typography Design", "project-typography-siger.jpg", "typography-siger", 0,
+    { books: [book("Book Siger", `${DB}/Thypography/Siger font/Book`, 14)] }),
   P("label-strip", "design", "DESIGN", "PACKAGING", "Nanas Pemalang", "Label Design", "project-label-strip.jpg", "label-strip", 1, { role: "Graphic Designer" }),
   P("expedition-quest", "game", "GAME", "GAME DESIGN", "Expedition Quest", "Game Design Project", "project-expedition-quest.jpg", "expedition-quest", 1, { video: "/videos/Gameplay.mp4" }),
   P("ilustrasi-01", "ilustrasi", "ILLUSTRATION", "ILLUSTRATION", "Cerita Gambar", "Illustration Project", "project-cergam.jpg", "cergam", 8, { role: "Illustrator" }),

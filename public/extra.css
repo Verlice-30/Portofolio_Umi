@@ -289,3 +289,58 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
   .stamp-frame h3 { font-size: 15px; padding-top: 18px; } .stamp-frame p { font-size: 11px; line-height: 1.6; }
 }
 @media (prefers-reduced-motion: reduce) { .stamp-swing { animation: none; } }
+
+/* =====================================
+   FLIPBOOK — buku yang dibuka per lembar
+===================================== */
+.fb { width: min(100%, 1000px, calc((100vh - 230px) * var(--fb-ratio))); min-width: min(100%, 320px); margin: 0 auto; outline: none; }
+.fb-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.fb-title { flex: 1; min-width: 0; font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-count { font-size: 13px; color: var(--gray); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fb-icon, .fb-btn { background: var(--card); color: var(--white); border: 1px solid var(--border); cursor: pointer;
+  transition: border-color .25s, background .25s, opacity .25s; font-family: var(--font-body); }
+.fb-icon { width: 36px; height: 36px; border-radius: 50%; font-size: 16px; line-height: 1; }
+.fb-icon:hover, .fb-btn:hover:not(:disabled) { border-color: var(--red); background: #201010; }
+.fb-btn { width: 44px; height: 44px; border-radius: 50%; font-size: 15px; flex: none; }
+.fb-btn:disabled { opacity: .3; cursor: default; }
+
+.fb-stage { perspective: 2200px; padding: 0 0 0 10px; }
+.fb-book { position: relative; width: 100%; aspect-ratio: var(--fb-ratio); touch-action: pan-y; user-select: none; cursor: pointer;
+  background: #1a1a1a; border-radius: 3px 8px 8px 3px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 3px 3px 0 -1px #cfc9bd, 6px 6px 0 -2px #a8a296, 9px 9px 0 -3px #8d877c; }
+.fb-book::before { content: ""; position: absolute; left: -10px; top: 0; bottom: 0; width: 10px; z-index: 0;
+  background: linear-gradient(90deg, #5a0b0f, var(--red-dark) 60%, #3a0709); border-radius: 4px 0 0 4px; }
+.fb-sheet { position: absolute; inset: 0; transform-origin: left center; background: #fff; border-radius: 0 8px 8px 0; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform .9s cubic-bezier(.645,.045,.355,1), opacity .2s linear 0s; }
+.fb-sheet img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.fb-sheet.turned { transform: rotateY(-100deg); opacity: 0; pointer-events: none;
+  transition: transform .9s cubic-bezier(.645,.045,.355,1), opacity .25s linear .65s; }
+.fb-shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 7%); }
+.fb-sheet.turned .fb-shade { background: linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,0) 80%); }
+
+.fb-nav { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.fb-nav input[type="range"] { flex: 1; min-width: 0; height: 28px; background: transparent; accent-color: var(--red); cursor: pointer; }
+.fb-hint { text-align: center; font-size: 12px; color: var(--gray); margin-top: 10px; letter-spacing: .3px; }
+
+/* layar penuh */
+.fb.fb-full { position: fixed; inset: 0; z-index: 4000; width: auto; margin: 0; padding: 18px 20px 14px;
+  background: #060606; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fb-full .fb-bar { width: min(100%, 1400px); }
+.fb-full .fb-stage { width: min(calc(100vw - 60px), calc((100vh - 190px) * var(--fb-ratio))); }
+.fb-full .fb-nav { width: min(100%, 700px); }
+
+@media (max-width: 600px) {
+  .fb-stage { padding-left: 6px; }
+  .fb-book::before { left: -6px; width: 6px; }
+  .fb-btn { width: 40px; height: 40px; }
+  .fb-hint { font-size: 11px; }
+  .fb.fb-full { padding: 12px 10px; }
+  .fb-full .fb-stage { width: calc(100vw - 28px); }
+}
+@media (prefers-reduced-motion: reduce) { .fb-sheet, .fb-sheet.turned { transition-duration: .01s; transition-delay: 0s; } }
+
+.detail-book-section { padding: 40px 6% 10px; }
+.detail-book-section + .detail-book-section { padding-top: 60px; }
