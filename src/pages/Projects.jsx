@@ -1,85 +1,121 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { projects, categories } from "../data.js";
+import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ROOT, find } from "../folders.js";
+import Flipbook from "../components/Flipbook.jsx";
+import Lightbox from "../components/Lightbox.jsx";
 import PixelFlower from "../components/PixelFlower.jsx";
-import { useLang, useProjectText } from "../i18n.jsx";
+import { useLang } from "../i18n.jsx";
 
+// Penelusur folder: tampilannya hanya folder yang disusun di Drive; masuk ke folder untuk melihat isi/sub-folder.
 export default function Projects() {
-  const [cat, setCat] = useState("all");
-  const { lang, t } = useLang();
-  const tp = useProjectText();
+  const slugs = (useParams()["*"] || "").split("/").filter(Boolean);
+  const { lang } = useLang();
   const en = lang === "en";
-  const list = cat === "all" ? projects : projects.filter((p) => p.cat === cat);
-  const indexInCat = (p) => projects.filter((x) => x.cat === p.cat).indexOf(p) + 1;
+  const hit = slugs.length ? find(slugs) : { node: null, trail: [] };
+
+  if (!hit) {
+    return (
+      <main className="project-page">
+        <section className="project-hero">
+          <h1>{en ? "Folder not found" : "Folder tidak ditemukan"}</h1>
+          <Link to="/projects" className="back-link">{en ? "← Back to Projects" : "← Kembali ke Proyek"}</Link>
+        </section>
+      </main>
+    );
+  }
+  return <Folder key={slugs.join("/")} node={hit.node} trail={hit.trail} en={en} />;
+}
+
+const clean = (s) => s.replace(/,/g, " &");
+
+function Folder({ node, trail, en }) {
+  const [lb, setLb] = useState(null);
+  const kids = node ? node.kids : ROOT;
+  const c = node?.content;
+  const title = node ? clean(node.name) : en ? "Works." : "Karya.";
+  const urlOf = (slugsArr) => `/projects/${slugsArr.join("/")}`;
+  const here = trail.map((t) => t.slug);
+  const lbImages = (c?.gallery ?? []).map((src) => ({ src }));
+  const empty = node && !kids.length && !c;
 
   return (
     <main className="project-page">
       <PixelFlower />
-      <section className="project-hero">
-        <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+      <section className="project-hero folder-hero">
+        <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <p className="eyebrow">{en ? "MY CREATIVE ARCHIVE" : "ARSIP KREATIF SAYA"} / 2020 — 2026</p>
-          <h1>{en ? "Selected" : "Karya"}<br /><span>{en ? "Works." : "Pilihan."}</span></h1>
-          <p>{en ? "A collection of my creative works, experiments, illustrations, and designs." : "Kumpulan karya kreatif, eksperimen, ilustrasi, dan desain saya."}</p>
-          <Link to="/" className="back-link">{en ? "← Back to Main Website" : "← Kembali ke Halaman Utama"}</Link>
+          <nav className="crumbs" aria-label="breadcrumb">
+            <Link to="/projects">{en ? "Projects" : "Proyek"}</Link>
+            {trail.map((t, i) => (
+              <span key={t.slug}>
+                <i>/</i>
+                {i === trail.length - 1 ? <b>{clean(t.name)}</b> : <Link to={urlOf(here.slice(0, i + 1))}>{clean(t.name)}</Link>}
+              </span>
+            ))}
+          </nav>
+          <h1>{node ? title : <>{en ? "Selected" : "Karya"}<br /><span>{en ? "Works." : "Pilihan."}</span></>}</h1>
+          {!node && <p>{en ? "Pick a folder to explore." : "Pilih folder untuk menjelajah."}</p>}
+          {node && (
+            <Link to={trail.length > 1 ? urlOf(here.slice(0, -1)) : "/projects"} className="back-link">
+              {en ? "← Back" : "← Kembali"}
+            </Link>
+          )}
         </motion.div>
       </section>
 
-      <section className="project-gallery">
-        <div className="category-header">
-          <div>
-            <p className="eyebrow">{en ? "EXPLORE MY WORKS" : "JELAJAHI KARYA SAYA"}</p>
-            <h2>{en ? "Project " : "Kategori "}<span>{en ? "Categories." : "Proyek."}</span></h2>
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.p key={list.length} className="project-count"
-              initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.2 }}>
-              {list.length} {en ? (list.length === 1 ? "PROJECT" : "PROJECTS") : "PROYEK"}
-            </motion.p>
-          </AnimatePresence>
-        </div>
-
-        <div className="category-tabs">
-          {categories.map(([key, label]) => (
-            <motion.button key={key} whileTap={{ scale: 0.95 }}
-              className={`category-btn ${cat === key ? "active" : ""}`}
-              onClick={() => setCat(key)}>
-              {t(label)}
-            </motion.button>
-          ))}
-        </div>
-
-        <motion.div layout className="project-gallery-grid">
-          <AnimatePresence mode="popLayout">
-            {list.map((p) => (
-              <motion.div key={p.id} layout
-                initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.35 }}>
-                <Link to={`/projects/${p.id}`} className="gallery-card">
-                  <div className="gallery-image">
-                    <img src={`/images/${p.cover}`} alt={p.title} />
-                    <span className="gallery-overlay">{String(indexInCat(p)).padStart(2, "0")} / {tp(p.label)}</span>
+      <section className="project-gallery folder-body">
+        {kids.length > 0 && (
+          <div className="folder-grid">
+            {kids.map((k, i) => (
+              <motion.div key={k.slug} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.45, delay: (i % 3) * 0.07 }}>
+                <Link to={urlOf([...here, k.slug])} className="folder-card">
+                  <div className="folder-cover">
+                    {k.cover ? <img src={k.cover} alt="" loading="lazy" /> : <span className="folder-empty">▢</span>}
+                    <span className="folder-tab">{k.kids.length ? `${k.kids.length} ${en ? "folders" : "folder"}` : en ? "folder" : "folder"}</span>
                   </div>
-                  <div className="gallery-info">
-                    <p>{tp(p.tag)}</p>
-                    <h3>{tp(p.title)}</h3>
-                    <span>{tp(p.sub)}</span>
+                  <div className="folder-info">
+                    <h3>{clean(k.name)}</h3>
+                    <span>{k.total} {en ? "files" : "file"}</span>
                   </div>
                 </Link>
               </motion.div>
             ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {list.length === 0 && (
-          <motion.div className="empty-state" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <motion.span animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
-              style={{ display: "inline-block" }}>✳</motion.span>
-            <h3>{en ? "Coming Soon." : "Segera Hadir."}</h3>
-            <p>{en ? "Works for this category will be added soon." : "Karya untuk kategori ini akan segera ditambahkan."}</p>
-          </motion.div>
+          </div>
         )}
+
+        {c?.video && (
+          <div className="folder-block">
+            <h2>{en ? "GAMEPLAY VIDEO" : "VIDEO GAMEPLAY"}</h2>
+            <div className="detail-video-container"><video src={c.video} controls playsInline preload="metadata" /></div>
+          </div>
+        )}
+
+        {c?.book && (
+          <div className="folder-block">
+            <Flipbook pages={c.book.pages} title={clean(node.name)} ratio={c.book.ratio} />
+          </div>
+        )}
+
+        {c?.gallery && (
+          <div className="folder-block">
+            <h2>{en ? "FILES" : "ISI FOLDER"}</h2>
+            <div className="detail-gallery">
+              {c.gallery.map((src, i) => (
+                <div key={src} className="detail-image" onClick={() => setLb(i)}>
+                  <img src={src} alt={`${clean(node.name)} ${i + 1}`} loading="lazy" />
+                </div>
+              ))}
+            </div>
+            <Lightbox images={lbImages} index={lb} setIndex={setLb} title={clean(node.name)} />
+          </div>
+        )}
+
+        {node && node.files > 0 && !c && (
+          <p className="folder-note">{node.files} {en ? "files in this folder will be added soon." : "file di folder ini segera ditambahkan."}</p>
+        )}
+        {empty && node.files === 0 && <p className="folder-note">{en ? "This folder is empty for now." : "Folder ini masih kosong."}</p>}
       </section>
     </main>
   );

@@ -17,7 +17,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState("home");
   const isHome = pathname === "/";
-  const isDetail = pathname.startsWith("/projects/");
+  const isDetail = pathname.startsWith("/projects/") && pathname.length > 10;
 
   useEffect(() => setOpen(false), [pathname]);
 

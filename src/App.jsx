@@ -5,7 +5,6 @@ import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
 import Projects from "./pages/Projects.jsx";
-import ProjectDetail from "./pages/ProjectDetail.jsx";
 import { useLang } from "./i18n.jsx";
 
 const ease = [0.76, 0, 0.24, 1];
@@ -59,8 +58,7 @@ export default function App() {
       >
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Home /></Page>} />
-          <Route path="/projects" element={<Page><Projects /></Page>} />
-          <Route path="/projects/:id" element={<Page><ProjectDetail /></Page>} />
+          <Route path="/projects/*" element={<Page><Projects /></Page>} />
         </Routes>
       </AnimatePresence>
       <Footer right={location.pathname === "/"

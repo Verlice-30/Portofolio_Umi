@@ -344,3 +344,33 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 
 .detail-book-section { padding: 40px 6% 10px; }
 .detail-book-section + .detail-book-section { padding-top: 60px; }
+
+/* =====================================
+   PENELUSUR FOLDER (struktur sama dengan Drive)
+===================================== */
+.folder-hero { min-height: 0; padding-bottom: 20px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 18px; font-size: 14px; color: var(--gray); }
+.crumbs a { color: var(--gray); text-decoration: none; transition: color .2s; }
+.crumbs a:hover { color: var(--red); }
+.crumbs i { font-style: normal; margin-right: 6px; opacity: .5; }
+.crumbs b { color: var(--white); font-weight: 600; }
+.folder-hero h1 { font-size: clamp(34px, 6vw, 64px); }
+.folder-body { padding-top: 10px; }
+.folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; }
+.folder-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+  text-decoration: none; color: inherit; transition: border-color .3s, transform .3s; }
+.folder-card:hover { border-color: var(--red); transform: translateY(-4px); }
+.folder-cover { position: relative; aspect-ratio: 16 / 10; background: #101010; overflow: hidden; }
+.folder-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.folder-card:hover .folder-cover img { transform: scale(1.05); }
+.folder-empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: 44px; color: #333; }
+.folder-tab { position: absolute; left: 0; bottom: 0; background: var(--red); color: #fff; font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; padding: 6px 12px; }
+.folder-info { padding: 16px 18px 20px; }
+.folder-info h3 { font-family: var(--font-body); font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+.folder-info span { font-size: 13px; color: var(--gray); }
+.folder-block { margin-top: 56px; }
+.folder-block > h2 { font-size: 15px; letter-spacing: 3px; font-family: var(--font-body); margin-bottom: 20px; }
+.folder-grid + .folder-block { margin-top: 70px; }
+.folder-note { margin-top: 36px; color: var(--gray); font-size: 15px; }
+@media (max-width: 600px) { .folder-grid { grid-template-columns: 1fr 1fr; gap: 14px; } .folder-info h3 { font-size: 15px; } .folder-tab { font-size: 9px; padding: 4px 8px; } }
