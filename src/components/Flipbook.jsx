@@ -3,21 +3,43 @@ import { useLang } from "../i18n.jsx";
 
 // Buku yang dibuka per lembar: tiap halaman berputar pada tulang punggung (kiri) seperti membalik kertas.
 // pages = array URL gambar; ratio = lebar / tinggi halaman.
+function useNarrow() {
+  const q = "(max-width: 700px)";
+  const [m, setM] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(q); const on = () => setM(mq.matches);
+    mq.addEventListener("change", on); return () => mq.removeEventListener("change", on);
+  }, []);
+  return m;
+}
+
+// Layar lebar: buku terbuka dua halaman (sampul di tengah saat tertutup). Layar sempit: satu halaman per lembar.
 export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
+  const narrow = useNarrow();
   const { lang } = useLang();
   const en = lang === "en";
   const n = pages.length;
-  const [cur, setCur] = useState(0);        // jumlah lembar yang sudah dibalik = halaman aktif (0-based)
+  const S = Math.ceil(n / 2);               // jumlah lembar kertas (depan + belakang)
+  const spread = !narrow;
+  const last = spread ? S : n - 1;
+  const [cur, setCur] = useState(0);        // spread: jumlah lembar yang sudah dibalik; single: halaman aktif (0-based)
+  const [flip, setFlip] = useState(-1);     // lembar yang sedang berputar (dipakai untuk z-index)
   const [full, setFull] = useState(false);
   const root = useRef(null);
   const drag = useRef(null);
 
-  const go = useCallback((to) => setCur((c) => Math.max(0, Math.min(n - 1, typeof to === "function" ? to(c) : to))), [n]);
+  const go = useCallback((to) => setCur((c) => {
+    const v = Math.max(0, Math.min(last, typeof to === "function" ? to(c) : to));
+    if (spread && v !== c) { const k = v > c ? c : c - 1; setFlip(k); setTimeout(() => setFlip((f) => (f === k ? -1 : f)), 950); }
+    return v;
+  }), [last, spread]);
+  useEffect(() => { setCur(0); }, [spread]);
 
   // muat dulu 2 halaman berikutnya supaya balikan terasa mulus
   useEffect(() => {
-    [cur + 1, cur + 2].forEach((i) => { if (pages[i]) { const im = new Image(); im.src = pages[i]; } });
-  }, [cur, pages]);
+    const at = spread ? cur * 2 : cur;
+    [at + 1, at + 2, at + 3, at + 4].forEach((i) => { if (pages[i]) { const im = new Image(); im.src = pages[i]; } });
+  }, [cur, pages, spread]);
 
   useEffect(() => {
     if (!full) return;
@@ -31,7 +53,7 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go((c) => c + 1); }
     if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go((c) => c - 1); }
     if (e.key === "Home") go(0);
-    if (e.key === "End") go(n - 1);
+    if (e.key === "End") go(last);
   };
 
   const onDown = (e) => { drag.current = { x: e.clientX, t: Date.now() }; };
@@ -40,18 +62,24 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
     if (!d) return;
     const dx = e.clientX - d.x;
     if (Math.abs(dx) > 40) { go((c) => c + (dx < 0 ? 1 : -1)); return; }
-    if (Math.abs(dx) < 8) {                     // ketukan: sisi kiri = mundur, selain itu maju
+    if (Math.abs(dx) < 8) {                     // ketukan: sisi kiri = mundur, sisi kanan = maju
       const r = e.currentTarget.getBoundingClientRect();
-      go((c) => c + (e.clientX - r.left < r.width * 0.3 ? -1 : 1));
+      if (spread) {
+        const mid = r.left + r.width / 2;       // sampul/sampul belakang berdiri sendiri di tengah
+        go((c) => (c === 0 ? 1 : c === S ? S - 1 : c + (e.clientX < mid ? -1 : 1)));
+      } else go((c) => c + (e.clientX - r.left < r.width * 0.3 ? -1 : 1));
     }
   };
 
+  const label = !spread ? cur + 1 : cur === 0 ? 1 : cur >= S ? n : `${2 * cur}–${Math.min(n, 2 * cur + 1)}`;
+  const ratioBook = spread ? ratio * 2 : ratio;
+
   return (
-    <div ref={root} className={`fb${full ? " fb-full" : ""}`} tabIndex={0} onKeyDown={onKeyDown}
-      style={{ "--fb-ratio": ratio }} aria-label={title}>
+    <div ref={root} className={`fb${spread ? " fb-spread" : ""}${full ? " fb-full" : ""}`} tabIndex={0} onKeyDown={onKeyDown}
+      style={{ "--fb-ratio": ratioBook, "--fb-page": ratio }} aria-label={title}>
       <div className="fb-bar">
         <span className="fb-title">{title}</span>
-        <span className="fb-count">{en ? "Page" : "Halaman"} {cur + 1} / {n}</span>
+        <span className="fb-count">{en ? "Page" : "Halaman"} {label} / {n}</span>
         <button type="button" className="fb-icon" onClick={() => setFull((f) => !f)}
           aria-label={full ? (en ? "Close full screen" : "Tutup layar penuh") : (en ? "Full screen" : "Layar penuh")}>
           {full ? "✕" : "⤢"}
@@ -59,6 +87,33 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
       </div>
 
       <div className="fb-stage">
+        {spread ? (
+          <div className="fb2" onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { drag.current = null; }}>
+            <div className={`fb2-book${cur === 0 ? " is-closed-front" : cur >= S ? " is-closed-back" : ""}`}>
+              <span className="fb2-base fb2-base-l" style={{ opacity: cur > 0 ? 1 : 0 }} />
+              <span className="fb2-base fb2-base-r" style={{ opacity: cur < S ? 1 : 0 }} />
+              <div className="fb2-sheets">
+                {Array.from({ length: S }, (_, k) => {
+                  const turned = k < cur;
+                  const near = k >= cur - 3 && k <= cur + 3;
+                  const z = flip === k ? 1000 : turned ? k + 1 : S - k;
+                  return (
+                    <div key={k} className={`fb2-sheet${turned ? " turned" : ""}${k === 0 ? " cover" : ""}`} style={{ zIndex: z }}>
+                      <div className="fb2-face fb2-front">
+                        {near && pages[2 * k] && <img src={pages[2 * k]} alt={`${title} — ${en ? "page" : "halaman"} ${2 * k + 1}`} draggable={false} decoding="async" />}
+                        <span className="fb2-shade" />
+                      </div>
+                      <div className="fb2-face fb2-back">
+                        {near && pages[2 * k + 1] && <img src={pages[2 * k + 1]} alt={`${title} — ${en ? "page" : "halaman"} ${2 * k + 2}`} draggable={false} decoding="async" />}
+                        <span className="fb2-shade" />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        ) : (
         <div className="fb-book" onPointerDown={onDown} onPointerUp={onUp}
           onPointerCancel={() => { drag.current = null; }}>
           {pages.map((src, i) => {
@@ -72,14 +127,15 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
             );
           })}
         </div>
+        )}
       </div>
 
       <div className="fb-nav">
         <button type="button" className="fb-btn" onClick={() => go(cur - 1)} disabled={cur === 0}
           aria-label={en ? "Previous page" : "Halaman sebelumnya"}>&#10094;</button>
-        <input type="range" min="0" max={n - 1} value={cur} onChange={(e) => go(+e.target.value)}
+        <input type="range" min="0" max={last} value={cur} onChange={(e) => go(+e.target.value)}
           aria-label={en ? "Go to page" : "Ke halaman"} />
-        <button type="button" className="fb-btn" onClick={() => go(cur + 1)} disabled={cur === n - 1}
+        <button type="button" className="fb-btn" onClick={() => go(cur + 1)} disabled={cur === last}
           aria-label={en ? "Next page" : "Halaman berikutnya"}>&#10095;</button>
       </div>
       <p className="fb-hint">{en ? "Tap, swipe, or use ← → to turn the page." : "Ketuk, geser, atau pakai ← → untuk membalik halaman."}</p>

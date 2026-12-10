@@ -31,13 +31,16 @@ const clean = (s) => s.replace(/,/g, " &");
 
 function Folder({ node, trail, en }) {
   const [lb, setLb] = useState(null);
-  const kids = node ? node.kids : ROOT;
+  const all = node ? node.kids : ROOT;
+  // folder berisi buku (GSM, Book, booklet) langsung tampil sebagai buku di folder induknya, tanpa masuk lagi
+  const bookKids = all.filter((k) => k.content?.book && !k.kids.length);
+  const kids = all.filter((k) => !bookKids.includes(k));
   const c = node?.content;
   const title = node ? clean(node.name) : en ? "Works." : "Karya.";
   const urlOf = (slugsArr) => `/projects/${slugsArr.join("/")}`;
   const here = trail.map((t) => t.slug);
   const lbImages = (c?.gallery ?? []).map((src) => ({ src }));
-  const empty = node && !kids.length && !c;
+  const empty = node && !kids.length && !c && !bookKids.length;
 
   return (
     <main className="project-page">
@@ -85,6 +88,12 @@ function Folder({ node, trail, en }) {
           </div>
         )}
 
+        {bookKids.map((k) => (
+          <div className="folder-block" key={k.slug}>
+            <Flipbook pages={k.content.book.pages} title={clean(k.name)} ratio={k.content.book.ratio} />
+          </div>
+        ))}
+
         {c?.video && (
           <div className="folder-block">
             <h2>{en ? "GAMEPLAY VIDEO" : "VIDEO GAMEPLAY"}</h2>
@@ -112,7 +121,7 @@ function Folder({ node, trail, en }) {
           </div>
         )}
 
-        {node && node.files > 0 && !c && (
+        {node && node.files > 0 && !c && !bookKids.length && (
           <p className="folder-note">{node.files} {en ? "files in this folder will be added soon." : "file di folder ini segera ditambahkan."}</p>
         )}
         {empty && node.files === 0 && <p className="folder-note">{en ? "This folder is empty for now." : "Folder ini masih kosong."}</p>}
