@@ -128,7 +128,15 @@ function Folder({ node, trail, en }) {
           </div>
         )}
 
-        {node && node.files > 0 && !c && !bookKids.length && (
+        {node?.drive && (
+          <p className="folder-note">
+            <a className="drive-link" href={node.drive} target="_blank" rel="noopener noreferrer">
+              {en ? "View original full-quality files on Google Drive ↗" : "Lihat file asli kualitas penuh di Google Drive ↗"}
+            </a>
+          </p>
+        )}
+
+        {node && node.files > 0 && !node.drive && !c && !bookKids.length && (
           <p className="folder-note">{node.files} {en ? "files in this folder will be added soon." : "file di folder ini segera ditambahkan."}</p>
         )}
         {empty && node.files === 0 && <p className="folder-note">{en ? "This folder is empty for now." : "Folder ini masih kosong."}</p>}

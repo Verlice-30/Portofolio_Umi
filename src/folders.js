@@ -37,16 +37,29 @@ for (const [k, v] of Object.entries(PORTO)) {
   CONTENT[k] = { ...(cur ?? {}), gallery: v.images.map(enc) };
 }
 
+// Link folder Drive asli (kualitas penuh) untuk folder yang file-nya belum/tidak semuanya dimuat di web. Sub-folder ikut link induknya.
+const D = (id) => `https://drive.google.com/drive/folders/${id}`;
+export const DRIVE = {
+  "Game/Game/Board Game Math Survival camp": D("1IX2LfsS2d7cFr8eyheBG6C8JKsJ3K8Jw"),
+  "Game/Game/Board Game Math Survival camp/Card/gold card": D("1Nil3neCIQ0lOlVd5NAoHcD0eGrC_nxlU"),
+  "Game/Game/Board Game Math Survival camp/Card/silver card": D("1iHazrII4btyl-8OjpdNHq2CH0eggzxA1"),
+  "Game/Game/Board Game Math Survival camp/sticker": D("1XUYPAvZDYdZ38ZiDLPUPM1DFymd27eOY"),
+  "Game/Game/expedition Quest": D("1_GjpJSPI8ofJhhGdfEaMQVScemCnZKjU"),
+  "Ilustrasi, Komik/Buku cerita remaja": D("10FN3BO2ZEoUzp2Pwj3RQD4-rxpqklExI"),
+  "Ilustrasi, Komik/Ilustrasi": D("1jRIGCl72dA-WfrPdrwNa0h4RnyvLebW9"),
+};
+
 export const slug = (s) => s.toLowerCase().replace(/&/g, "dan").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Susun pohon: tiap node punya path (nama), slug, content, dan cover (diambil dari isi atau turunannya).
-function build(list, parent = []) {
+function build(list, parent = [], pDrive = null) {
   return list.map((t) => {
     const path = [...parent, t.n];
     const content = CONTENT[path.join("/")] ?? null;
-    const kids = build(t.c, path);
+    const drive = DRIVE[path.join("/")] ?? pDrive;
+    const kids = build(t.c, path, drive);
     const own = content?.book?.pages[0] ?? content?.gallery?.[0] ?? null;
-    return { name: t.n, slug: slug(t.n), files: t.f, content, kids, cover: own ?? kids.map((k) => k.cover).find(Boolean) ?? null,
+    return { name: t.n, slug: slug(t.n), files: t.f, content, kids, drive, cover: own ?? kids.map((k) => k.cover).find(Boolean) ?? null,
       total: t.f + kids.reduce((a, k) => a + k.total, 0) };
   });
 }
