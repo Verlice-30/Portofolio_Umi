@@ -72,6 +72,18 @@ function Folder({ node, trail, en }) {
       </section>
 
       <section className="project-gallery folder-body">
+        {bookKids.map((k) => (
+          <div className="folder-block" key={k.slug}>
+            <Flipbook pages={k.book.pages} title={clean(k.name)} ratio={k.book.ratio} />
+          </div>
+        ))}
+
+        {c?.book && (
+          <div className="folder-block">
+            <Flipbook pages={c.book.pages} title={clean(node.name)} ratio={c.book.ratio} />
+          </div>
+        )}
+
         {kids.length > 0 && (
           <div className="folder-grid">
             {kids.map((k, i) => (
@@ -92,22 +104,10 @@ function Folder({ node, trail, en }) {
           </div>
         )}
 
-        {bookKids.map((k) => (
-          <div className="folder-block" key={k.slug}>
-            <Flipbook pages={k.book.pages} title={clean(k.name)} ratio={k.book.ratio} />
-          </div>
-        ))}
-
         {c?.video && (
           <div className="folder-block">
             <h2>{en ? "GAMEPLAY VIDEO" : "VIDEO GAMEPLAY"}</h2>
             <div className="detail-video-container"><video src={c.video} controls playsInline preload="metadata" /></div>
-          </div>
-        )}
-
-        {c?.book && (
-          <div className="folder-block">
-            <Flipbook pages={c.book.pages} title={clean(node.name)} ratio={c.book.ratio} />
           </div>
         )}
 

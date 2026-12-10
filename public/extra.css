@@ -474,3 +474,7 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 .porto-card li::before { content: "– "; color: var(--red); }
 .porto-go { margin-top: 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
 @media (max-width: 650px) { .porto-card { padding: 22px 20px; } .porto-card h3 { font-size: 22px; } }
+
+/* tanpa garis antar potongan halaman & tanpa slider */
+.fb2-sheet .fb2-strip .fb2-face, .fb2-sheet.hard .fb2-strip .fb2-face, .fb2-sheet.cover .fb2-strip .fb2-front { box-shadow: none !important; }
+.fb-nav { justify-content: center; gap: 28px; }

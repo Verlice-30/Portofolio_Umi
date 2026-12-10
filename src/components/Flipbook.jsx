@@ -113,7 +113,7 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
                 {Array.from({ length: S }, (_, k) => {
                   const turned = k < cur;
                   const z = flip === k ? 1000 : turned ? k + 1 : S - k;
-                  const live = Math.abs(k - cur) <= 1 || k === cur - 1;   // dekat halaman aktif: kertas bisa melengkung
+                  const live = flip === k;   // dekat halaman aktif: kertas bisa melengkung
                   const near = k >= cur - 3 && k <= cur + 3;
                   const anim = flip === k ? (turned ? " bend-f" : " bend-b") : "";
                   const f = pg[2 * k], bk = pg[2 * k + 1];
@@ -157,8 +157,6 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
       <div className="fb-nav">
         <button type="button" className="fb-btn" onClick={() => go(cur - 1)} disabled={cur === 0}
           aria-label={en ? "Previous page" : "Halaman sebelumnya"}>&#10094;</button>
-        <input type="range" min="0" max={last} value={cur} onChange={(e) => go(+e.target.value)}
-          aria-label={en ? "Go to page" : "Ke halaman"} />
         <button type="button" className="fb-btn" onClick={() => go(cur + 1)} disabled={cur === last}
           aria-label={en ? "Next page" : "Halaman berikutnya"}>&#10095;</button>
       </div>
