@@ -21,9 +21,10 @@ export default function VisualArchive() {
 
       <div className="porto-grid">
         {ROOT.map((f, i) => (
-          <motion.div key={f.slug} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+          <motion.div key={f.slug} className="porto-tag" style={{ "--r": `${[-2.2, 1.4, -1][i % 3]}deg` }} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.5, delay: i * 0.08 }}>
             <Link to={`/projects/${f.slug}`} className="porto-card">
+              <span className="porto-eye" aria-hidden="true" />
               <span className="porto-no">0{i + 1}</span>
               <h3>{clean(f.name)}</h3>
               <ul>

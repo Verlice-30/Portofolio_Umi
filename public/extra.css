@@ -463,19 +463,34 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 .fb2-sheet.hard .fb2-front { box-shadow: inset 0 0 0 3px rgba(255,255,255,.1); }
 .fb2-sheet.hard .fb2-face { box-shadow: 0 3px 0 #0c0c10; }
 
-/* pilihan folder portofolio di beranda */
-.porto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-.porto-card { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 28px 26px; background: var(--card);
-  border: 1px solid var(--border); border-radius: 6px; transition: border-color .3s, transform .3s; }
-.porto-card:hover { border-color: var(--red); transform: translateY(-4px); }
-.porto-no { color: var(--red); font-size: 12px; letter-spacing: .2em; font-weight: 700; }
-.porto-card h3 { font-family: "Playfair Display", serif; font-size: 26px; line-height: 1.15; }
-.porto-card ul { list-style: none; margin: 0; padding: 0; color: var(--gray); font-size: 14px; display: grid; gap: 4px; flex: 1; }
-.porto-card li::before { content: "– "; color: var(--red); }
-.porto-go { margin-top: 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
-@media (max-width: 650px) { .porto-card { padding: 22px 20px; } .porto-card h3 { font-size: 22px; } }
-
-/* tanpa garis antar potongan halaman & tanpa slider */
-.fb2-sheet .fb2-strip .fb2-face, .fb2-sheet.hard .fb2-strip .fb2-face, .fb2-sheet.cover .fb2-strip .fb2-front { box-shadow: none !important; }
-.fb-nav { justify-content: center; gap: 28px; }
-.fb2-sheet.bend-f .fb2-strip .fb2-shade, .fb2-sheet.bend-b .fb2-strip .fb2-shade { animation: none !important; filter: none !important; }
+/* pilihan folder portofolio di beranda: tag harga merah yang diikat satu tali */
+.porto-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; padding-top: 6px; }
+.porto-grid::before { content: ""; position: absolute; z-index: 5; left: -14px; right: -14px; top: 36px; height: 5px; border-radius: 3px; pointer-events: none;
+  background: repeating-linear-gradient(115deg, #e9cfc0 0 3px, #c9363c 3px 6px); box-shadow: 0 3px 4px rgba(0,0,0,.55); }
+.porto-tag { transform-origin: 50% 36px; transform: rotate(var(--r, 0deg)); filter: drop-shadow(0 14px 12px rgba(0,0,0,.55)); transition: transform .45s ease; }
+.porto-tag:hover { transform: rotate(calc(var(--r, 0deg) * -.4)) translateY(4px); }
+.porto-card { position: relative; display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 300px; padding: 74px 26px 26px; color: #fff;
+  background: linear-gradient(160deg, rgba(255,120,110,.18), rgba(0,0,0,.12)), url("/images/stamp-velvet.jpg") center / 380px auto, #e0202c;
+  background-blend-mode: normal, soft-light, normal;
+  clip-path: polygon(40px 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%, 0 40px); }
+.porto-card::after { content: ""; position: absolute; inset: 9px; pointer-events: none; border: 1px dashed rgba(255,228,205,.3);
+  clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%, 0 34px); }
+/* lubang tali (eyelet) logam */
+.porto-eye { position: absolute; z-index: 2; top: 26px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #0b0b0b 0 5px, #e0405a 6px 8px, #8c0f1f 9px 11px); box-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.porto-no { color: #ffe3c8; font-size: 12px; letter-spacing: .22em; font-weight: 700; }
+.porto-card h3 { font-family: "Playfair Display", serif; font-size: 27px; line-height: 1.15; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.porto-card ul { list-style: none; margin: 0; padding: 0; color: rgba(255,240,230,.88); font-size: 14px; display: grid; gap: 4px; flex: 1; }
+.porto-card li::before { content: "– "; color: #ffd0b8; }
+.porto-go { margin-top: 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #ffe3c8; }
+@media (max-width: 650px) {
+  /* HP: tag ditumpuk, tali vertikal lewat lubang di sisi kiri */
+  .porto-grid { grid-template-columns: 1fr; gap: 18px; padding-left: 8px; }
+  .porto-grid::before { left: 30px; right: auto; top: -10px; bottom: -10px; width: 5px; height: auto;
+    background: repeating-linear-gradient(25deg, #e9cfc0 0 3px, #c9363c 3px 6px); box-shadow: 3px 0 4px rgba(0,0,0,.55); }
+  .porto-tag { transform-origin: 30px 50%; }
+  .porto-card { min-height: 0; padding: 22px 20px 22px 74px; clip-path: polygon(0 36px, 36px 0, 100% 0, 100% 100%, 36px 100%, 0 calc(100% - 36px)); }
+  .porto-card::after { clip-path: polygon(0 30px, 30px 0, 100% 0, 100% 100%, 30px 100%, 0 calc(100% - 30px)); }
+  .porto-eye { top: 50%; left: 19px; margin: -11px 0 0 0; }
+  .porto-card h3 { font-size: 22px; }
+}
