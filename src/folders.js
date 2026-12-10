@@ -2,6 +2,8 @@
 // n = nama folder, f = jumlah file langsung di folder itu (di Drive), c = sub-folder.
 export const TREE = [{"n": "Desain, Branding", "f": 0, "c": [{"n": "Personal Project", "f": 0, "c": [{"n": "Design fashion", "f": 0, "c": []}, {"n": "Design makanan", "f": 0, "c": []}, {"n": "Design maskot eiyo skin", "f": 1, "c": []}, {"n": "Design skincare & kecantikan", "f": 0, "c": []}, {"n": "GSM RELOGO FPSD", "f": 1, "c": []}, {"n": "NIRMANA 3D", "f": 1, "c": []}]}, {"n": "Rebranding", "f": 0, "c": [{"n": "Rebranding JN creps", "f": 0, "c": [{"n": "GSM JN Crepes", "f": 27, "c": []}, {"n": "Postingan", "f": 16, "c": []}]}, {"n": "Rebranding Koperasi Nanas Nadulang Pemalang", "f": 1, "c": [{"n": "GSM Koperasi Nanas Nadulang Pemalang", "f": 21, "c": []}]}, {"n": "Revisual Reventive", "f": 0, "c": [{"n": "GSM Katalog Reventive", "f": 12, "c": []}]}]}, {"n": "Thypography", "f": 0, "c": [{"n": "Fonto font", "f": 1, "c": [{"n": "Book", "f": 8, "c": []}]}, {"n": "Siger font", "f": 2, "c": [{"n": "Book", "f": 14, "c": []}]}]}]}, {"n": "Game", "f": 0, "c": [{"n": "Game", "f": 0, "c": [{"n": "Board Game Math Survival camp", "f": 0, "c": [{"n": "booklet", "f": 18, "c": []}, {"n": "Box", "f": 0, "c": [{"n": "board", "f": 2, "c": []}, {"n": "box bagian atas/tutup", "f": 7, "c": []}, {"n": "box bagian bawah", "f": 3, "c": []}, {"n": "box revisi", "f": 8, "c": []}]}, {"n": "box revisi", "f": 0, "c": []}, {"n": "Card", "f": 0, "c": [{"n": "card tambahan", "f": 5, "c": [{"n": "belakang", "f": 1, "c": []}]}, {"n": "gold card", "f": 30, "c": [{"n": "sisi belakang", "f": 1, "c": []}]}, {"n": "silver card", "f": 30, "c": [{"n": "sisi belakang", "f": 1, "c": []}]}]}, {"n": "Logo", "f": 1, "c": []}, {"n": "papan tulis", "f": 2, "c": []}, {"n": "pickdeck", "f": 1, "c": []}, {"n": "Pion", "f": 5, "c": []}, {"n": "poster", "f": 1, "c": []}, {"n": "Rule Book", "f": 2, "c": []}, {"n": "Standee", "f": 1, "c": []}, {"n": "sticker", "f": 11, "c": []}]}, {"n": "expedition Quest", "f": 22, "c": [{"n": "Asset", "f": 15, "c": []}]}]}]}, {"n": "Ilustrasi, Komik", "f": 0, "c": [{"n": "Buku cerita remaja", "f": 45, "c": []}, {"n": "Ilustrasi", "f": 13, "c": []}, {"n": "Komik", "f": 0, "c": [{"n": "Lineart Tiba-Tiba Indigo", "f": 0, "c": []}, {"n": "Mizan Pustaka", "f": 0, "c": []}, {"n": "Please Take Me!", "f": 6, "c": []}, {"n": "Tetanggaku", "f": 5, "c": []}]}, {"n": "Tradisional", "f": 27, "c": []}]}];
 
+import PORTO from "./portoFiles.json";
+
 const enc = (s) => encodeURI(s);
 const pages = (dir, count) => Array.from({ length: count }, (_, i) => enc(`/portfolio/${dir}/${String(i + 1).padStart(2, "0")}.webp`));
 const imgs = (prefix, count) => Array.from({ length: count }, (_, i) => `/images/${prefix}-${i + 1}.jpg`);
@@ -26,6 +28,14 @@ export const CONTENT = {
   "Ilustrasi, Komik/Komik/Please Take Me!": { gallery: imgs("webtoon", 6) },
   "Ilustrasi, Komik/Tradisional": { gallery: imgs("tradisional", 27) },
 };
+
+// File hasil impor dari Drive "Porto": dipakai kalau folder belum punya buku dan jumlahnya lebih banyak dari galeri sementara.
+for (const [k, v] of Object.entries(PORTO)) {
+  const cur = CONTENT[k];
+  if (cur?.book) continue;
+  if ((cur?.gallery?.length ?? 0) >= v.images.length) continue;
+  CONTENT[k] = { ...(cur ?? {}), gallery: v.images.map(enc) };
+}
 
 export const slug = (s) => s.toLowerCase().replace(/&/g, "dan").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
