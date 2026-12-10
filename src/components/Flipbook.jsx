@@ -113,7 +113,7 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
                 {Array.from({ length: S }, (_, k) => {
                   const turned = k < cur;
                   const z = flip === k ? 1000 : turned ? k + 1 : S - k;
-                  const live = flip === k;   // dekat halaman aktif: kertas bisa melengkung
+                  const live = flip === k && k !== 0 && k !== S - 1;   // sampul keras kaku, tidak melengkung   // dekat halaman aktif: kertas bisa melengkung
                   const near = k >= cur - 3 && k <= cur + 3;
                   const anim = flip === k ? (turned ? " bend-f" : " bend-b") : "";
                   const f = pg[2 * k], bk = pg[2 * k + 1];
