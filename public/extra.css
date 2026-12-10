@@ -494,3 +494,8 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
   .porto-eye { top: 50%; left: 19px; margin: -11px 0 0 0; }
   .porto-card h3 { font-size: 22px; }
 }
+
+/* tanpa garis antar potongan halaman, tanpa slider, tanpa efek pudar */
+.fb2-sheet .fb2-strip .fb2-face, .fb2-sheet.hard .fb2-strip .fb2-face, .fb2-sheet.cover .fb2-strip .fb2-front { box-shadow: none !important; }
+.fb-nav { justify-content: center; gap: 28px; }
+.fb2-sheet.bend-f .fb2-strip .fb2-shade, .fb2-sheet.bend-b .fb2-strip .fb2-shade { animation: none !important; filter: none !important; }

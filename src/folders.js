@@ -16,7 +16,7 @@ export const CONTENT = {
   "Desain, Branding/Rebranding/Rebranding Koperasi Nanas Nadulang Pemalang": { gallery: imgs("label-strip", 1) },
   "Desain, Branding/Rebranding/Rebranding Koperasi Nanas Nadulang Pemalang/GSM Koperasi Nanas Nadulang Pemalang": { book: { pages: pages(`${DB}/Rebranding/Rebranding Koperasi Nanas Nadulang Pemalang/GSM Koperasi Nanas Nadulang Pemalang`, 21), ratio: 16 / 9 } },
   "Desain, Branding/Rebranding/Revisual Reventive/GSM Katalog Reventive": { book: { pages: pages(`${DB}/Rebranding/Revisual Reventive/GSM Katalog Reventive`, 12), ratio: 16 / 9 } },
-  "Desain, Branding/Thypography/Fonto font/Book": { book: { pages: pages(`${DB}/Thypography/Fonto font/Book`, 8), ratio: 16 / 9 } },
+  "Desain, Branding/Thypography/Fonto font/Book": { book: { pages: ((a) => [...a.slice(0, -1), a[0]])(pages(`${DB}/Thypography/Fonto font/Book`, 8)), ratio: 16 / 9 } },
   "Desain, Branding/Thypography/Siger font/Book": { book: { pages: pages(`${DB}/Thypography/Siger font/Book`, 14), ratio: 16 / 9 } },
   "Game/Game/Board Game Math Survival camp": { gallery: imgs("math-survival-camp", 10).filter((_, i) => i !== 6 && i !== 9) },
   "Game/Game/Board Game Math Survival camp/booklet": { book: { pages: pages("Game/Game/Board Game Math Survival camp/booklet", 18), ratio: 2481 / 1749 } },
