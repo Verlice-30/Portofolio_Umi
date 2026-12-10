@@ -441,3 +441,24 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 .fb2-strip .fb2-shade { background: none; }
 .fb2-strip.root > .fb2-front .fb2-shade { background: linear-gradient(90deg, rgba(0,0,0,.3), rgba(0,0,0,0)); }
 .fb2-strip.root > .fb2-back .fb2-shade { background: linear-gradient(270deg, rgba(0,0,0,.3), rgba(0,0,0,0)); }
+
+/* --- Sampul keras (halaman pertama & terakhir), buka lebih cepat dan lebih natural --- */
+.fb2 { perspective: 4200px; perspective-origin: 50% 40%; }
+.fb2-book { transition-duration: .85s; }
+.fb2-sheet { transition-duration: .85s; }
+.fb2-sheet.bend-f .fb2-strip:not(.root) { animation-duration: .85s; animation-name: fb2-bend-f2; }
+.fb2-sheet.bend-b .fb2-strip:not(.root) { animation-duration: .85s; animation-name: fb2-bend-b2; }
+@keyframes fb2-bend-f2 { 0% { transform: rotateY(0); } 30% { transform: rotateY(7deg); } 65% { transform: rotateY(3deg); } 100% { transform: rotateY(0); } }
+@keyframes fb2-bend-b2 { 0% { transform: rotateY(0); } 30% { transform: rotateY(-7deg); } 65% { transform: rotateY(-3deg); } 100% { transform: rotateY(0); } }
+.fb2-sheet.bend-f .fb2-strip .fb2-shade, .fb2-sheet.bend-b .fb2-strip .fb2-shade { animation-duration: .85s; }
+/* sampul keras: papan sedikit lebih besar dari blok halaman, tebal, dan lengkungnya lebih kecil */
+.fb2-sheet.hard .fb2-face { background-color: #1a1a20; inset: -1.8% 0 -1.8% 0; }
+.fb2-sheet.hard .fb2-strip .fb2-face { inset: -1.8% -1px -1.8% 0; }
+.fb2-sheet.hard .fb2-strip:not(:has(.fb2-strip)) > .fb2-front { right: -20%; border-radius: 0 6px 6px 0; }
+.fb2-sheet.hard .fb2-strip:not(:has(.fb2-strip)) > .fb2-back { left: -20%; border-radius: 6px 0 0 6px; }
+.fb2-sheet.hard.bend-f .fb2-strip:not(.root) { animation-name: fb2-bend-f3; }
+.fb2-sheet.hard.bend-b .fb2-strip:not(.root) { animation-name: fb2-bend-b3; }
+@keyframes fb2-bend-f3 { 0% { transform: rotateY(0); } 30% { transform: rotateY(3.5deg); } 65% { transform: rotateY(1.5deg); } 100% { transform: rotateY(0); } }
+@keyframes fb2-bend-b3 { 0% { transform: rotateY(0); } 30% { transform: rotateY(-3.5deg); } 65% { transform: rotateY(-1.5deg); } 100% { transform: rotateY(0); } }
+.fb2-sheet.hard .fb2-front { box-shadow: inset 0 0 0 3px rgba(255,255,255,.1); }
+.fb2-sheet.hard .fb2-face { box-shadow: 0 3px 0 #0c0c10; }

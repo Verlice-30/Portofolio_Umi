@@ -12,7 +12,7 @@ export const CONTENT = {
   "Desain, Branding/Personal Project/GSM RELOGO FPSD": { book: { pages: imgs("graphic-standar-manual", 19), ratio: 16 / 9 } },
   "Desain, Branding/Personal Project/Design maskot eiyo skin": { gallery: imgs("eiyo-skin", 4) },
   "Desain, Branding/Personal Project/NIRMANA 3D": { gallery: imgs("nirmana-digital", 14) },
-  "Desain, Branding/Rebranding/Rebranding JN creps/GSM JN Crepes": { book: { pages: pages(`${DB}/Rebranding/Rebranding JN creps/GSM JN Crepes`, 27), ratio: 16 / 9 } },
+  "Desain, Branding/Rebranding/Rebranding JN creps/GSM JN Crepes": { book: { pages: pages(`${DB}/Rebranding/Rebranding JN creps/GSM JN Crepes`, 26), ratio: 16 / 9 } },
   "Desain, Branding/Rebranding/Rebranding Koperasi Nanas Nadulang Pemalang": { gallery: imgs("label-strip", 1) },
   "Desain, Branding/Rebranding/Rebranding Koperasi Nanas Nadulang Pemalang/GSM Koperasi Nanas Nadulang Pemalang": { book: { pages: pages(`${DB}/Rebranding/Rebranding Koperasi Nanas Nadulang Pemalang/GSM Koperasi Nanas Nadulang Pemalang`, 21), ratio: 16 / 9 } },
   "Desain, Branding/Rebranding/Revisual Reventive/GSM Katalog Reventive": { book: { pages: pages(`${DB}/Rebranding/Revisual Reventive/GSM Katalog Reventive`, 12), ratio: 16 / 9 } },

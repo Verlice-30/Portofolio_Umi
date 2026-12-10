@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLang } from "../i18n.jsx";
 
 // Buku yang dibuka per lembar: tiap halaman berputar pada tulang punggung (kiri) seperti membalik kertas.
@@ -33,7 +33,9 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
   const { lang } = useLang();
   const en = lang === "en";
   const n = pages.length;
-  const S = Math.ceil(n / 2);               // jumlah lembar kertas (depan + belakang)
+  // jumlah halaman ganjil: sisipkan satu halaman kosong sebelum halaman terakhir supaya halaman terakhir jadi sampul belakang
+  const pg = useMemo(() => (n % 2 ? [...pages.slice(0, -1), "", pages[n - 1]] : pages), [pages, n]);
+  const S = pg.length / 2;               // jumlah lembar kertas (depan + belakang)
   const spread = !narrow;
   const last = spread ? S : n - 1;
   const [cur, setCur] = useState(0);        // spread: jumlah lembar yang sudah dibalik; single: halaman aktif (0-based)
@@ -51,9 +53,10 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
 
   // muat dulu 2 halaman berikutnya supaya balikan terasa mulus
   useEffect(() => {
+    const src = spread ? pg : pages;
     const at = spread ? cur * 2 : cur;
-    [at + 1, at + 2, at + 3, at + 4].forEach((i) => { if (pages[i]) { const im = new Image(); im.src = pages[i]; } });
-  }, [cur, pages, spread]);
+    [at + 1, at + 2, at + 3, at + 4].forEach((i) => { if (src[i]) { const im = new Image(); im.src = src[i]; } });
+  }, [cur, pages, pg, spread]);
 
   useEffect(() => {
     if (!full) return;
@@ -113,9 +116,9 @@ export default function Flipbook({ pages, title, ratio = 16 / 9 }) {
                   const live = Math.abs(k - cur) <= 1 || k === cur - 1;   // dekat halaman aktif: kertas bisa melengkung
                   const near = k >= cur - 3 && k <= cur + 3;
                   const anim = flip === k ? (turned ? " bend-f" : " bend-b") : "";
-                  const f = pages[2 * k], bk = pages[2 * k + 1];
+                  const f = pg[2 * k], bk = pg[2 * k + 1];
                   return (
-                    <div key={k} className={`fb2-sheet${turned ? " turned" : ""}${k === 0 ? " cover" : ""}${anim}`} style={{ zIndex: z }}>
+                    <div key={k} className={`fb2-sheet${turned ? " turned" : ""}${k === 0 ? " cover" : ""}${k === 0 || k === S - 1 ? " hard" : ""}${anim}`} style={{ zIndex: z }}>
                       {live && near ? <Strip i={0} front={f} back={bk} /> : (
                         <>
                           <div className="fb2-face fb2-front">
