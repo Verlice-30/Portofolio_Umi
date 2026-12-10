@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ROOT } from "../folders.js";
@@ -5,9 +6,71 @@ import { useLang } from "../i18n.jsx";
 
 const clean = (s) => s.replace(/,/g, " &");
 
+const REST = [35, 0, -35];   // sudut gantung tiap tag (derajat), saling menimpa
+
 export default function VisualArchive() {
   const { lang } = useLang();
   const en = lang === "en";
+  const fan = useRef(null);
+  const hov = useRef([false, false, false]);
+
+  // fisika sederhana: tiap tag adalah bandul yang tergantung di pin (pegas + redaman + gravitasi saat jatuh), angin pelan, dan ditarik naik saat dipilih
+  useEffect(() => {
+    const root = fan.current;
+    if (!root) return;
+    const tags = [...root.querySelectorAll(".porto-tag")];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const st = tags.map((_, i) => ({ th: 0, w: 0, y: 0, vy: 0, ph: i * 2.1 }));
+    let raf = 0, last = 0, t = 0, visible = false, kicked = false;
+    const sc = () => (window.innerWidth <= 650 ? 0.74 : 1);
+    const apply = () => tags.forEach((el, i) => {
+      const o = st[i];
+      el.style.setProperty("--th", `${REST[i] * sc() + o.th}deg`);
+      el.style.setProperty("--py", `${o.y}em`);
+      el.style.setProperty("--sy", `${Math.max(0.35, 1 + o.y / 10.7)}`);
+    });
+    const step = (now) => {
+      raf = requestAnimationFrame(step);
+      if (!visible) { last = now; return; }
+      const dt = Math.min(0.033, (now - (last || now)) / 1000); last = now; t += dt;
+      st.forEach((o, i) => {
+        // bandul: pegas ke sudut gantung + redaman + hembusan angin pelan
+        const wind = Math.sin(t * 0.9 + o.ph) * 1.6 + Math.sin(t * 0.37 + o.ph * 1.7) * 1.1;
+        o.w += (-9 * o.th - (hov.current[i] ? 3 : 0.75) * o.w + wind) * dt;
+        o.w = Math.max(-90, Math.min(90, o.w));
+        o.th = Math.max(-38, Math.min(38, o.th + o.w * dt));
+        // ditarik naik (dipilih) lalu jatuh kembali karena gravitasi, memantul sedikit
+        const target = hov.current[i] ? -2.6 : 0;
+        const k = hov.current[i] ? 80 : 42, c = hov.current[i] ? 11 : 4.2;
+        o.vy += (-k * (o.y - target) - c * o.vy) * dt;
+        o.y += o.vy * dt;
+        if (o.y > 0.35) { o.y = 0.35; o.vy *= -0.2; }   // tali tidak bisa lebih panjang dari aslinya
+      });
+      apply();
+    };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !kicked && !reduce) {   // jatuh menggantung: mulai dari ayunan besar
+        kicked = true;
+        st.forEach((o, i) => { o.th = (i % 2 ? -1 : 1) * (26 + i * 4); o.w = 0; o.y = -3.2; o.vy = 0; });
+      }
+    }, { threshold: 0.15 });
+    io.observe(root);
+    apply();
+    if (!reduce) raf = requestAnimationFrame(step);
+    const onEnter = (i) => () => { hov.current[i] = true; st[i].w += (i === 1 ? 1 : i === 0 ? -1 : 1) * 14; };
+    const onLeave = (i) => () => { hov.current[i] = false; st[i].w += (i === 1 ? -1 : i === 0 ? 1 : -1) * 10; };
+    const onMove = (i) => (e) => { st[i].w += Math.max(-10, Math.min(10, -(e.movementX || 0) * 0.35)); };
+    const hs = tags.map((el, i) => [onEnter(i), onLeave(i), onMove(i)]);
+    tags.forEach((el, i) => { el.addEventListener("pointerenter", hs[i][0]); el.addEventListener("pointerleave", hs[i][1]); el.addEventListener("pointermove", hs[i][2]); });
+    const onFocus = (i) => () => { hov.current[i] = true; };
+    const onBlur = (i) => () => { hov.current[i] = false; };
+    tags.forEach((el, i) => { el.addEventListener("focusin", onFocus(i)); el.addEventListener("focusout", onBlur(i)); });
+    return () => {
+      cancelAnimationFrame(raf); io.disconnect();
+      tags.forEach((el, i) => { el.removeEventListener("pointerenter", hs[i][0]); el.removeEventListener("pointerleave", hs[i][1]); el.removeEventListener("pointermove", hs[i][2]); });
+    };
+  }, []);
   return (
     <section className="section archive" id="archive">
       <div className="section-heading">
@@ -19,29 +82,30 @@ export default function VisualArchive() {
         </p>
       </div>
 
-      <motion.div className="porto-fan" initial={{ opacity: 0, y: -26 }} whileInView={{ opacity: 1, y: 0 }}
+      <motion.div className="porto-fan" ref={fan} initial={{ opacity: 0, y: -26 }} whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
         <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
           <defs>
-            <pattern id="rope-pat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(58)">
-              <rect width="7" height="7" fill="#b3303a" />
-              <rect width="3.6" height="7" fill="#e3b4a3" />
-              <rect x="3.6" width="1.6" height="7" fill="#8a1c26" />
-            </pattern>
             <filter id="rope-soft" x="-30%" y="-5%" width="160%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n" />
-              <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d" /><feGaussianBlur in="d" stdDeviation=".45" />
+              <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n" />
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" result="d" />
+              <feGaussianBlur in="d" stdDeviation=".35" />
             </filter>
+            <radialGradient id="pin-g" cx="36%" cy="30%" r="75%"><stop offset="0" stopColor="#ff8a8f" /><stop offset=".35" stopColor="#e0202c" /><stop offset="1" stopColor="#6d0d15" /></radialGradient>
           </defs>
         </svg>
         {ROOT.map((f, i) => (
-          <div key={f.slug} className="porto-tag" style={{ "--a": `${[35, 0, -35][i % 3]}deg`, "--i": i, "--d": `${i * -0.9}s` }}>
+          <div key={f.slug} className="porto-tag" style={{ "--th": `${REST[i % 3]}deg`, "--i": i }}>
             <Link to={`/projects/${f.slug}`} className="porto-pull">
-              <svg className="porto-string" viewBox="0 0 28 171" aria-hidden="true">
+              <svg className="porto-string" viewBox="0 0 40 171" aria-hidden="true">
                 <g filter="url(#rope-soft)" fill="none" strokeLinecap="round">
-                  <path d="M14 0 C 5 45, 23 105, 14 171" stroke="rgba(60,8,12,.55)" strokeWidth="9.4" />
-                  <path d="M14 0 C 5 45, 23 105, 14 171" stroke="url(#rope-pat)" strokeWidth="7.6" />
-                  <path d="M12.6 0 C 3.6 45, 21.6 105, 12.6 171" stroke="rgba(255,255,255,.28)" strokeWidth="1.6" />
+                  {["M20 2 C 6 40, 7 118, 20 168", "M20 2 C 34 40, 33 118, 20 168"].map((d) => (
+                    <g key={d}>
+                      <path d={d} stroke="#5e0b13" strokeWidth="4.6" />
+                      <path d={d} stroke="#c8222d" strokeWidth="3.2" />
+                      <path d={d} stroke="#ef5c63" strokeWidth=".9" strokeDasharray="2.2 2.6" transform="translate(-.5 0)" opacity=".8" />
+                    </g>
+                  ))}
                 </g>
               </svg>
               <span className="porto-card">
@@ -54,19 +118,12 @@ export default function VisualArchive() {
             </Link>
           </div>
         ))}
-        <svg className="porto-knot" viewBox="0 0 80 80" aria-hidden="true">
-          <defs>
-            <radialGradient id="knot-g" cx="38%" cy="32%" r="70%"><stop offset="0" stopColor="#f3d9c8" /><stop offset=".55" stopColor="#c9363c" /><stop offset="1" stopColor="#6e1119" /></radialGradient>
-          </defs>
-          <g filter="url(#rope-soft)">
-            <path d="M40 40 C 30 52, 20 66, 26 76" stroke="#8d1c25" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <path d="M40 40 C 52 52, 62 64, 55 77" stroke="#8d1c25" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="40" cy="40" rx="15" ry="12" fill="url(#knot-g)" />
-            <ellipse cx="33" cy="34" rx="9" ry="7" fill="url(#knot-g)" transform="rotate(-24 33 34)" />
-            <ellipse cx="47" cy="45" rx="10" ry="6.5" fill="url(#knot-g)" transform="rotate(28 47 45)" />
-            <path d="M28 40 Q 40 30 53 41" stroke="#f3d9c8" strokeWidth="1.6" fill="none" strokeDasharray="2 3" opacity=".7" />
-            <path d="M30 46 Q 41 53 52 38" stroke="#4d0a10" strokeWidth="1.4" fill="none" opacity=".6" />
-          </g>
+        <svg className="porto-knot" viewBox="0 0 60 60" aria-hidden="true">
+          <ellipse cx="32" cy="46" rx="14" ry="5" fill="rgba(0,0,0,.45)" />
+          <path d="M26 36 L30 52 L34 36 Z" fill="#9aa0a8" /><path d="M30 36 L30 52 L34 36 Z" fill="#6a7078" />
+          <circle cx="30" cy="26" r="17" fill="url(#pin-g)" />
+          <ellipse cx="24" cy="18" rx="6.5" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 24 18)" />
+          <circle cx="30" cy="26" r="17" fill="none" stroke="#5a0a11" strokeWidth="1" opacity=".6" />
         </svg>
       </motion.div>
 

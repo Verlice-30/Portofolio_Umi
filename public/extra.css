@@ -466,23 +466,19 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 /* pilihan folder portofolio di beranda: tag merah dengan tali yang menyatu di satu simpul */
 .porto-fan { position: relative; font-size: min(16px, 2.3vw); width: 100%; max-width: 46em; height: 36em; margin: 0 auto; }
 .porto-tag { position: absolute; left: 50%; top: 1.4em; width: 15em; margin-left: -7.5em; transform-origin: 50% 0; z-index: calc(var(--i) + 1);
-  transform: rotate(var(--a)); animation: portoSway 6.5s ease-in-out infinite alternate; animation-delay: var(--d);
+  transform: rotate(var(--th, 0deg)); will-change: transform;
   filter: drop-shadow(0 .7em .8em rgba(0,0,0,.5)); }
-@keyframes portoSway { from { transform: rotate(calc(var(--a) - 1.1deg)); } to { transform: rotate(calc(var(--a) + 1.1deg)); } }
-.porto-tag:hover, .porto-tag:focus-within { z-index: 20; animation-play-state: paused; }
+.porto-tag:hover, .porto-tag:focus-within { z-index: 20; }
 .porto-pull { display: block; position: relative; padding-top: 8.8em; color: #fff; outline: none; }
-.porto-string { position: absolute; z-index: 2; left: 50%; top: 0; width: 1.75em; height: 10.7em; overflow: visible; margin-left: -.875em; pointer-events: none;
-  transform-origin: 50% 0; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.porto-string { position: absolute; z-index: 2; left: 50%; top: 0; width: 2.5em; height: 10.7em; overflow: visible; margin-left: -1.25em; pointer-events: none;
+  transform-origin: 50% 0; transform: scaleY(var(--sy, 1)); }
 .porto-card { position: relative; display: flex; flex-direction: column; gap: .6em; width: 15em; min-height: 21em; padding: 3.4em 1.4em 1.4em;
   background: linear-gradient(160deg, rgba(255,120,110,.18), rgba(0,0,0,.12)), url("/images/stamp-velvet.jpg") center / 380px auto, #e0202c;
   background-blend-mode: normal, soft-light, normal; text-align: left;
   clip-path: polygon(2.2em 0, calc(100% - 2.2em) 0, 100% 2.2em, 100% 100%, 0 100%, 0 2.2em);
-  transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  transform: translateY(var(--py, 0em)); will-change: transform; }
 .porto-card::after { content: ""; position: absolute; inset: .5em; pointer-events: none; border: 1px dashed rgba(255,228,205,.28);
   clip-path: polygon(1.9em 0, calc(100% - 1.9em) 0, 100% 1.9em, 100% 100%, 0 100%, 0 1.9em); }
-/* dikibatkan: tag ditarik naik, tali jadi tegang dan memendek */
-.porto-tag:hover .porto-card, .porto-tag:focus-within .porto-card { transform: translateY(-2.4em); }
-.porto-tag:hover .porto-string, .porto-tag:focus-within .porto-string { transform: scaleY(.62); }
 .porto-eye { position: absolute; top: 1.15em; left: 50%; width: 1.5em; height: 1.5em; margin-left: -.75em; border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, #0b0b0b 0 .33em, #e0405a .4em .55em, #8c0f1f .62em .75em); box-shadow: 0 1px 2px rgba(0,0,0,.55); }
 .porto-no { color: #ffe3c8; font-size: .78em; letter-spacing: .22em; font-weight: 700; }
@@ -490,16 +486,13 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 .porto-card ul { list-style: none; margin: 0; padding: 0; color: rgba(255,240,230,.9); font-size: .86em; line-height: 1.35; display: grid; gap: .3em; flex: 1; max-width: 8.6em; }
 .porto-card li::before { content: "– "; color: #ffd0b8; }
 .porto-go { margin-top: .4em; font-size: .78em; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #ffe3c8; }
-.porto-knot { position: absolute; z-index: 30; left: 50%; top: 1.4em; width: 5.2em; height: 5.2em; margin: -2.6em 0 0 -2.6em; pointer-events: none;
+.porto-knot { position: absolute; z-index: 30; left: 50%; top: 1.4em; width: 3.4em; height: 3.4em; margin: -1.45em 0 0 -1.7em; pointer-events: none;
   filter: drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
 @media (max-width: 650px) {
   .porto-fan { font-size: 2.35vw; height: 35em; }
-  .porto-tag { transform: rotate(calc(var(--a) * .74)); animation-name: portoSwayM; }
   .porto-card h3 { font-size: 1.3em; }
   .archive { overflow-x: clip; }
 }
-@keyframes portoSwayM { from { transform: rotate(calc(var(--a) * .74 - 1.1deg)); } to { transform: rotate(calc(var(--a) * .74 + 1.1deg)); } }
-@media (prefers-reduced-motion: reduce) { .porto-tag { animation: none; } }
 
 /* tanpa garis antar potongan halaman, tanpa slider, tanpa efek pudar */
 .fb2-sheet .fb2-strip .fb2-face, .fb2-sheet.hard .fb2-strip .fb2-face, .fb2-sheet.cover .fb2-strip .fb2-front { box-shadow: none !important; }
