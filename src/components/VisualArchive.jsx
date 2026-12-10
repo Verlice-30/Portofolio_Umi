@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ROOT } from "../folders.js";
+import { ROOT, deepPath } from "../folders.js";
 import { useLang } from "../i18n.jsx";
 
 const clean = (s) => s.replace(/,/g, " &");
@@ -96,7 +96,7 @@ export default function VisualArchive() {
         </svg>
         {ROOT.map((f, i) => (
           <div key={f.slug} className="porto-tag" style={{ "--th": `${REST[i % 3]}deg`, "--i": i }}>
-            <Link to={`/projects/${f.slug}`} className="porto-pull">
+            <Link to={`/projects/${deepPath(f).join("/")}`} className="porto-pull">
               <svg className="porto-string" viewBox="0 0 40 171" aria-hidden="true">
                 <g filter="url(#rope-soft)" fill="none" strokeLinecap="round">
                   {["M20 2 C 6 40, 7 118, 20 168", "M20 2 C 34 40, 33 118, 20 168"].map((d) => (

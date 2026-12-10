@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ROOT, find } from "../folders.js";
+import { ROOT, find, isPass, deepPath } from "../folders.js";
 import Flipbook from "../components/Flipbook.jsx";
 import Lightbox from "../components/Lightbox.jsx";
 import PixelFlower from "../components/PixelFlower.jsx";
@@ -24,6 +24,7 @@ export default function Projects() {
       </main>
     );
   }
+  if (hit.node && isPass(hit.node)) return <Navigate replace to={`/projects/${[...slugs.slice(0, -1), ...deepPath(hit.node)].join("/")}`} />;
   return <Folder key={slugs.join("/")} node={hit.node} trail={hit.trail} en={en} />;
 }
 
@@ -44,6 +45,8 @@ function Folder({ node, trail, en }) {
   const urlOf = (slugsArr) => `/projects/${slugsArr.join("/")}`;
   const here = trail.map((t) => t.slug);
   const lbImages = (c?.gallery ?? []).map((src) => ({ src }));
+  const up = trail.slice(0, -1).map((t, i) => [t, i]).filter(([t]) => !isPass(t)).pop();
+  const backTo = up ? urlOf(here.slice(0, up[1] + 1)) : "/projects";
   const empty = node && !kids.length && !c && !bookKids.length;
 
   return (
@@ -54,17 +57,17 @@ function Folder({ node, trail, en }) {
           <p className="eyebrow">{en ? "MY CREATIVE ARCHIVE" : "ARSIP KREATIF SAYA"} / 2020 — 2026</p>
           <nav className="crumbs" aria-label="breadcrumb">
             <Link to="/projects">{en ? "Projects" : "Proyek"}</Link>
-            {trail.map((t, i) => (
+            {trail.map((t, i) => (isPass(t) ? null : (
               <span key={t.slug}>
                 <i>/</i>
                 {i === trail.length - 1 ? <b>{clean(t.name)}</b> : <Link to={urlOf(here.slice(0, i + 1))}>{clean(t.name)}</Link>}
               </span>
-            ))}
+            )))}
           </nav>
           <h1>{node ? title : <>{en ? "Selected" : "Karya"}<br /><span>{en ? "Works." : "Pilihan."}</span></>}</h1>
           {!node && <p>{en ? "Pick a folder to explore." : "Pilih folder untuk menjelajah."}</p>}
           {node && (
-            <Link to={trail.length > 1 ? urlOf(here.slice(0, -1)) : "/projects"} className="back-link">
+            <Link to={backTo} className="back-link">
               {en ? "← Back" : "← Kembali"}
             </Link>
           )}
@@ -89,7 +92,7 @@ function Folder({ node, trail, en }) {
             {kids.map((k, i) => (
               <motion.div key={k.slug} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.45, delay: (i % 3) * 0.07 }}>
-                <Link to={urlOf([...here, k.slug])} className="folder-card">
+                <Link to={urlOf([...here, ...deepPath(k).slice(0)])} className="folder-card">
                   <div className="folder-cover">
                     {k.cover ? <img src={k.cover} alt="" loading="lazy" /> : <span className="folder-empty">▢</span>}
                     <span className="folder-tab">{k.kids.length ? `${k.kids.length} ${en ? "folders" : "folder"}` : en ? "folder" : "folder"}</span>

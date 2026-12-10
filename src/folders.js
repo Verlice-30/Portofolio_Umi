@@ -51,3 +51,10 @@ export function find(slugs) {
   }
   return { node, trail };
 }
+
+// folder "pembungkus": tidak punya isi sendiri dan hanya berisi satu folder lagi -> dilewati, langsung ke dalamnya
+export const isPass = (n) => !n.content && !n.files && n.kids.length === 1;
+export function deepPath(node, parent = []) {
+  const path = [...parent, node.slug];
+  return isPass(node) ? deepPath(node.kids[0], path) : path;
+}
