@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ROOT, find, isPass, deepPath } from "../folders.js";
 import Flipbook from "../components/Flipbook.jsx";
+import ScatterArchive from "../components/ScatterArchive.jsx";
 import Lightbox from "../components/Lightbox.jsx";
 import PixelFlower from "../components/PixelFlower.jsx";
 import { useLang } from "../i18n.jsx";
@@ -114,7 +115,13 @@ function Folder({ node, trail, en }) {
           </div>
         )}
 
-        {c?.gallery && (
+        {c?.scatter && (
+          <div className="folder-block">
+            <ScatterArchive images={c.gallery} title={clean(node.name) + " Archives"} />
+          </div>
+        )}
+
+        {c?.gallery && !c.scatter && (
           <div className="folder-block">
             <h2>{en ? "FILES" : "ISI FOLDER"}</h2>
             <div className="detail-gallery">

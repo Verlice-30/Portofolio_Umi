@@ -24,7 +24,8 @@ export const CONTENT = {
   "Game/Game/Board Game Math Survival camp/booklet": { book: { pages: pages("Game/Game/Board Game Math Survival camp/booklet", 18), ratio: 2481 / 1749 } },
   "Game/Game/expedition Quest": { gallery: imgs("expedition-quest", 1), video: "/videos/Gameplay.mp4" },
   "Ilustrasi, Komik/Buku cerita remaja": { gallery: imgs("cergam", 8) },
-  "Ilustrasi, Komik/Ilustrasi": { gallery: imgs("ilustrasi-02", 11) },
+  // Tanpa "Green Chemistry" (interim #11); semua gambar lain dari Drive + 2 ilustrasi interim yang belum ada di Drive-import.
+  "Ilustrasi, Komik/Ilustrasi": { scatter: true, gallery: pages("Ilustrasi Komik/Ilustrasi", 10) },
   "Ilustrasi, Komik/Komik/Please Take Me!": { gallery: imgs("webtoon", 6) },
   "Ilustrasi, Komik/Tradisional": { gallery: imgs("tradisional", 27) },
 };
@@ -33,7 +34,7 @@ export const CONTENT = {
 for (const [k, v] of Object.entries(PORTO)) {
   const cur = CONTENT[k];
   if (cur?.book) continue;
-  if ((cur?.gallery?.length ?? 0) >= v.images.length) continue;
+  if (cur?.scatter || (cur?.gallery?.length ?? 0) >= v.images.length) continue;
   CONTENT[k] = { ...(cur ?? {}), gallery: v.images.map(enc) };
 }
 

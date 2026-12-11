@@ -501,3 +501,21 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 
 .drive-link { display:inline-block; padding:10px 18px; border:1px solid #e42b2b; color:#fff; border-radius:999px; text-decoration:none; font-size:.85rem; letter-spacing:.04em; transition:background .2s; }
 .drive-link:hover { background:#e42b2b; }
+
+/* ===== Illustration Archives: gambar bertebaran ===== */
+.scatter { position: relative; width: 100%; background: #f4f3ef; border-radius: 22px; overflow: hidden; --mx: 0; --my: 0; }
+.scatter-bg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; user-select: none;
+  font-family: "DM Sans", system-ui, sans-serif; font-weight: 800; line-height: .86; letter-spacing: -.04em; color: #e3e2de; text-transform: none;
+  font-size: clamp(64px, 17vw, 230px); z-index: 0; }
+@media (max-width: 700px) { .scatter-bg { font-size: 25vw; } }
+.scatter-bg span { display: block; }
+.scatter-card { position: absolute; padding: 0; border: 0; background: none; cursor: zoom-in; transform: translate3d(calc(var(--mx) * var(--d) * -34px), calc(var(--my) * var(--d) * -34px), 0) rotate(var(--r));
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .3s; will-change: transform; }
+.scatter-card .scatter-float { display: block; animation: scatter-bob 7s ease-in-out infinite; }
+.scatter-card img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.16); background: #ddd; }
+.scatter-card.far img { filter: blur(2.2px); opacity: .92; }
+.scatter-card:hover, .scatter-card:focus-visible { z-index: 5 !important; transform: translate3d(calc(var(--mx) * var(--d) * -34px), calc(var(--my) * var(--d) * -34px), 0) rotate(0deg) scale(1.05); outline: none; }
+.scatter-card:hover img, .scatter-card:focus-visible img { filter: none; opacity: 1; }
+@keyframes scatter-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .scatter-card .scatter-float { animation: none; } .scatter-card { transition: none; } }
+@media (max-width: 700px) { .scatter { border-radius: 16px; } .scatter-card img { border-radius: 10px; } }
