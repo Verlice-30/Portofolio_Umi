@@ -100,7 +100,7 @@ function Folder({ node, trail, en }) {
                   </div>
                   <div className="folder-info">
                     <h3>{clean(k.name)}</h3>
-                    <span>{k.total} {en ? "files" : "file"}</span>
+                    <span>{k.shown > 0 && k.shown < k.total ? `${k.shown} ${en ? "of" : "dari"} ${k.total}` : k.total} {en ? "files" : "file"}</span>
                   </div>
                 </Link>
               </motion.div>

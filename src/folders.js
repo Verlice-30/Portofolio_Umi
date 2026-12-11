@@ -61,7 +61,8 @@ function build(list, parent = [], pDrive = null) {
     const kids = build(t.c, path, drive);
     const own = content?.book?.pages[0] ?? content?.gallery?.[0] ?? null;
     return { name: t.n, slug: slug(t.n), files: t.f, content, kids, drive, cover: own ?? kids.map((k) => k.cover).find(Boolean) ?? null,
-      total: t.f + kids.reduce((a, k) => a + k.total, 0) };
+      total: t.f + kids.reduce((a, k) => a + k.total, 0),
+      shown: (content?.book?.pages.length ?? content?.gallery?.length ?? 0) + kids.reduce((a, k) => a + k.shown, 0) };
   });
 }
 export const ROOT = build(TREE);
