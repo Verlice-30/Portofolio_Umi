@@ -23,7 +23,8 @@ export const CONTENT = {
   "Game/Game/Board Game Math Survival camp": { gallery: imgs("math-survival-camp", 10).filter((_, i) => i !== 6 && i !== 9) },
   "Game/Game/Board Game Math Survival camp/booklet": { book: { pages: pages("Game/Game/Board Game Math Survival camp/booklet", 18), ratio: 2481 / 1749 } },
   "Game/Game/expedition Quest": { gallery: imgs("expedition-quest", 1), video: "/videos/Gameplay.mp4" },
-  "Ilustrasi, Komik/Buku cerita remaja": { gallery: imgs("cergam", 8) },
+  // Halaman 20 sama persis dengan 19 (file dobel di Drive) jadi dibuang. Rasio = ukuran asli file (1273 x 2001).
+  "Ilustrasi, Komik/Buku cerita remaja": { book: { pages: pages("Ilustrasi Komik/Buku cerita remaja", 24).filter((_, i) => i !== 19), ratio: 1273 / 2001 } },
   // Tanpa "Green Chemistry" (interim #11); semua gambar lain dari Drive + 2 ilustrasi interim yang belum ada di Drive-import.
   "Ilustrasi, Komik/Ilustrasi": { scatter: true, gallery: pages("Ilustrasi Komik/Ilustrasi", 10) },
   "Ilustrasi, Komik/Komik/Please Take Me!": { gallery: imgs("webtoon", 6) },
