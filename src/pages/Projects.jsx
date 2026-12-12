@@ -27,7 +27,7 @@ export default function Projects() {
   }
   if (!slugs.length) return <Navigate replace to={`/projects/${deepPath(ROOT[0]).join("/")}`} />;
   if (hit.node && isPass(hit.node)) return <Navigate replace to={`/projects/${[...slugs.slice(0, -1), ...deepPath(hit.node)].join("/")}`} />;
-  return <Folder key={slugs.join("/")} node={hit.node} trail={hit.trail} en={en} />;
+  return <Folder node={hit.node} trail={hit.trail} en={en} />;
 }
 
 const clean = (s) => s.replace(/,/g, " &");
@@ -105,7 +105,7 @@ function Folder({ node, trail, en }) {
         </nav>
       )}
 
-      <section className="project-gallery folder-body">
+      <section className="project-gallery folder-body" key={here.join("/")}>
         {bookKids.map((k) => (
           <div className="folder-block" key={k.slug}>
             <Flipbook pages={k.book.pages} title={clean(k.name)} ratio={k.book.ratio} />

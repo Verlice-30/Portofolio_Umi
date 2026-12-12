@@ -56,7 +56,7 @@ export default function App() {
         mode="wait"
         onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}
       >
-        <Routes location={location} key={location.pathname}>
+        <Routes location={location} key={location.pathname.startsWith("/projects") ? "/projects" : location.pathname}>
           <Route path="/" element={<Page><Home /></Page>} />
           <Route path="/projects/*" element={<Page><Projects /></Page>} />
         </Routes>
