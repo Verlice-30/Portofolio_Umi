@@ -28,18 +28,27 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
     images.forEach((src) => { const im = new Image(); im.onload = () => setRatio((r) => ({ ...r, [src]: im.naturalHeight / im.naturalWidth })); im.src = src; });
   }, [images]);
 
-  // Posisi sebar dirancang tangan (left %, lebar %, top x lebar layar); lebih dari 10 gambar mengulang pola ke bawah.
+  // Posisi sebar dirancang tangan (left %, lebar %, top x lebar layar), renggang. Setelah gambar asli, ditambah salinan kecil
+  // samar sebagai pengisi supaya terkesan banyak; klik salinan tetap membuka karya aslinya.
   const SLOTS = cols === 2
-    ? [[3, 50, 0], [58, 38, 0.1], [40, 50, 0.62], [2, 40, 0.78], [46, 46, 1.3], [4, 52, 1.42], [52, 42, 1.95], [2, 44, 2.15], [38, 52, 2.55], [5, 46, 2.85]]
-    : [[4, 22, 0.02], [30, 17, 0], [52, 24, 0.07], [80, 16, 0.03], [14, 20, 0.3], [38, 25, 0.26], [68, 22, 0.34], [3, 16, 0.6], [24, 22, 0.58], [54, 21, 0.66]];
-  const PITCH = cols === 2 ? 3.4 : 1.1;
+    ? [[3, 44, 0], [60, 34, 0.2], [34, 42, 0.95], [3, 34, 1.45], [52, 44, 2.0], [4, 44, 2.6], [58, 34, 3.2], [8, 40, 3.75], [40, 44, 4.3], [5, 38, 4.95]]
+    : [[3, 19, 0.02], [32, 14, 0.0], [54, 20, 0.1], [82, 13, 0.04], [14, 17, 0.42], [40, 21, 0.4], [70, 18, 0.5], [2, 13, 0.86], [26, 18, 0.9], [56, 17, 1.0]];
+  const FILL = cols === 2
+    ? [[70, 20, 0.7], [20, 20, 0.62], [74, 22, 1.5], [26, 20, 2.1], [70, 22, 2.85], [32, 20, 3.4], [72, 20, 4.0], [18, 20, 4.6]]
+    : [[22, 9, 0.02], [92, 8, 0.3], [64, 10, 0.34], [1, 10, 0.4], [48, 9, 0.66], [86, 10, 0.72], [14, 10, 0.72], [40, 9, 1.18], [78, 9, 1.0], [6, 9, 1.1]];
+  const PITCH = cols === 2 ? 5.6 : 1.5;
   const { items, height } = useMemo(() => {
     const out = images.map((src, i) => {
       const [l, wp, ty] = SLOTS[i % 10], far = [1, 3, 7].includes(i % 10);
-      const w = (wp / 100) * W, top = (ty + Math.floor(i / 10) * PITCH) * W + 30;
+      const w = (wp / 100) * W, top = (ty + Math.floor(i / 10) * PITCH) * W + 40;
       return { src, i, far, w, left: (l / 100) * W, top, rot: (rnd(i + 21) - 0.5) * 10, depth: far ? 0.45 : 1.3, delay: rnd(i + 5) * 2 };
     });
-    return { items: out, height: Math.max(...out.map((o) => o.top + o.w * (ratio[o.src] ?? 1.3))) + 120 };
+    const fill = FILL.map(([l, wp, ty], k) => {
+      const i = (k * 3 + 2) % images.length, w = (wp / 100) * W;
+      return { src: images[i], i, far: true, fill: true, w, left: (l / 100) * W, top: ty * W + 40, rot: (rnd(k + 60) - 0.5) * 16, depth: 0.25, delay: rnd(k + 70) * 2 };
+    });
+    const all = [...fill, ...out];
+    return { items: all, height: Math.max(...all.map((o) => o.top + o.w * (ratio[o.src] ?? 1.3))) + 140 };
   }, [images, cols, W, ratio]);
 
   const move = (e) => {
@@ -53,8 +62,8 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
     <div className="scatter" ref={box} style={{ height }} onPointerMove={move}>
       <div className="scatter-bg" aria-hidden="true"><div><span>Illustration</span><span>Archives</span></div></div>
       {items.map((it) => (
-        <motion.button key={it.src} type="button" className={`scatter-card${it.far ? " far" : ""}`}
-          style={{ left: it.left, top: it.top, width: it.w, "--d": it.depth, "--r": `${it.rot}deg`, zIndex: it.far ? 1 : 2 }}
+        <motion.button key={it.src + (it.fill ? "-f" + it.left : "")} type="button" className={`scatter-card${it.far ? " far" : ""}${it.fill ? " fill" : ""}`}
+          style={{ left: it.left, top: it.top, width: it.w, "--d": it.depth, "--r": `${it.rot}deg`, zIndex: it.fill ? 0 : it.far ? 1 : 2 }}
           initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }} onClick={() => setLb(it.i)} aria-label={`${title} ${it.i + 1}`}>
           <span className="scatter-float" style={{ animationDelay: `-${it.delay}s` }}>

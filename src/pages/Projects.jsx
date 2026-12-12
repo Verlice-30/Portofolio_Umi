@@ -25,20 +25,25 @@ export default function Projects() {
       </main>
     );
   }
+  if (!slugs.length) return <Navigate replace to={`/projects/${deepPath(ROOT[0]).join("/")}`} />;
   if (hit.node && isPass(hit.node)) return <Navigate replace to={`/projects/${[...slugs.slice(0, -1), ...deepPath(hit.node)].join("/")}`} />;
   return <Folder key={slugs.join("/")} node={hit.node} trail={hit.trail} en={en} />;
 }
 
 const clean = (s) => s.replace(/,/g, " &");
 
+// folder berisi buku (GSM, Book, booklet) tampil sebagai buku, bukan sebagai pilihan tab
+const bookOf = (k) => (k.content?.book && !k.kids.length ? { name: k.name, slug: k.slug, book: k.content.book }
+  : !k.content && k.kids.length === 1 && k.kids[0].content?.book && !k.kids[0].kids.length
+    ? { name: k.kids[0].name === "Book" ? k.name : k.kids[0].name, slug: k.slug, book: k.kids[0].content.book } : null);
+
+
+
 function Folder({ node, trail, en }) {
   const [lb, setLb] = useState(null);
   const all = node ? node.kids : ROOT;
   // folder berisi buku (GSM, Book, booklet) langsung tampil sebagai buku di folder induknya, tanpa masuk lagi
   // folder pembungkus yang isinya hanya satu folder buku ikut dilebur: yang muncul langsung bukunya
-  const bookOf = (k) => (k.content?.book && !k.kids.length ? { name: k.name, slug: k.slug, book: k.content.book }
-    : !k.content && k.kids.length === 1 && k.kids[0].content?.book && !k.kids[0].kids.length
-      ? { name: k.kids[0].name === "Book" ? k.name : k.kids[0].name, slug: k.slug, book: k.kids[0].content.book } : null);
   const bookKids = all.map(bookOf).filter(Boolean);
   const kids = all.filter((k) => !bookOf(k));
   const c = node?.content;
@@ -49,6 +54,19 @@ function Folder({ node, trail, en }) {
   const up = trail.slice(0, -1).map((t, i) => [t, i]).filter(([t]) => !isPass(t)).pop();
   const backTo = up ? urlOf(here.slice(0, up[1] + 1)) : "/projects";
   const empty = node && !kids.length && !c && !bookKids.length;
+
+  // Pilihan folder = baris tab di atas (satu baris per tingkat), jadi pindah folder cukup klik tanpa menutup/kembali.
+  const rows = [];
+  trail.forEach((t, i) => {
+    if (isPass(t)) return;
+    const parent = i ? trail[i - 1] : null;
+    const sibs = (parent ? parent.kids : ROOT).filter((k) => !bookOf(k));
+    const items = sibs.map((k) => ({ key: k.slug, label: clean(k.name), active: k === t, to: urlOf([...here.slice(0, i), ...deepPath(k)]) }));
+    if (parent && (parent.content || parent.kids.some((k) => bookOf(k)))) items.unshift({ key: "_ov" + parent.slug, label: en ? "Overview" : "Ringkasan", active: false, to: urlOf(here.slice(0, i)) });
+    if (items.length > 1) rows.push(items);
+  });
+  if (node && kids.length) rows.push(kids.map((k) => ({ key: k.slug, label: clean(k.name), active: false, to: urlOf([...here, ...deepPath(k)]) })));
+  if (node && !c && !bookKids.length && kids.length) return <Navigate replace to={rows[rows.length - 1][0].to} />;
 
   return (
     <main className="project-page">
@@ -75,6 +93,18 @@ function Folder({ node, trail, en }) {
         </motion.div>
       </section>
 
+      {rows.length > 0 && (
+        <nav className="folder-tabs" aria-label="folder">
+          {rows.map((row, ri) => (
+            <div className="folder-tabrow" key={ri}>
+              {row.map((it) => (
+                <Link key={it.key} to={it.to} replace className={`folder-pill${it.active ? " on" : ""}`} aria-current={it.active ? "page" : undefined}>{it.label}</Link>
+              ))}
+            </div>
+          ))}
+        </nav>
+      )}
+
       <section className="project-gallery folder-body">
         {bookKids.map((k) => (
           <div className="folder-block" key={k.slug}>
@@ -85,26 +115,6 @@ function Folder({ node, trail, en }) {
         {c?.book && (
           <div className="folder-block">
             <Flipbook pages={c.book.pages} title={clean(node.name)} ratio={c.book.ratio} />
-          </div>
-        )}
-
-        {kids.length > 0 && (
-          <div className="folder-grid">
-            {kids.map((k, i) => (
-              <motion.div key={k.slug} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.45, delay: (i % 3) * 0.07 }}>
-                <Link to={urlOf([...here, ...deepPath(k).slice(0)])} className="folder-card">
-                  <div className="folder-cover">
-                    {k.cover ? <img src={k.cover} alt="" loading="lazy" /> : <span className="folder-empty">▢</span>}
-                    <span className="folder-tab">{k.kids.length ? `${k.kids.length} ${en ? "folders" : "folder"}` : en ? "folder" : "folder"}</span>
-                  </div>
-                  <div className="folder-info">
-                    <h3>{clean(k.name)}</h3>
-                    <span>{k.shown > 0 && k.shown < k.total ? `${k.shown} ${en ? "of" : "dari"} ${k.total}` : k.total} {en ? "files" : "file"}</span>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
           </div>
         )}
 

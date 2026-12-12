@@ -518,3 +518,17 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 @keyframes scatter-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @media (prefers-reduced-motion: reduce) { .scatter-card .scatter-float { animation: none; } .scatter-card { transition: none; } }
 @media (max-width: 700px) { .scatter-bg > div { font-size: 25vw; } .scatter-card img { border-radius: 9px; } }
+
+/* ===== Pilihan folder sebagai tab (pill) ===== */
+.folder-tabs { padding: 4px 6% 0; display: flex; flex-direction: column; gap: 12px; }
+.folder-tabrow { display: flex; gap: 12px; overflow-x: auto; padding: 8px 4px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.folder-tabrow::-webkit-scrollbar { display: none; }
+.folder-pill { flex: none; white-space: nowrap; text-decoration: none; color: #8d8d8d; border: 1.5px solid #333; border-radius: 999px; padding: 10px 22px; font-size: 15px;
+  background: transparent; transition: color .2s, border-color .2s, box-shadow .25s; }
+.folder-pill:hover { color: #fff; border-color: #666; }
+.folder-pill.on { color: #fff; background: #000; border-color: var(--red); box-shadow: 0 0 18px rgba(228,43,43,.45); }
+.folder-tabrow:not(:last-child) .folder-pill { padding: 7px 18px; font-size: 13px; }
+@media (min-width: 900px) { .folder-tabs { position: sticky; top: 62px; z-index: 40; background: rgba(10,10,10,.88); backdrop-filter: blur(10px); padding-bottom: 6px; } }
+@media (max-width: 600px) { .folder-pill { padding: 8px 16px; font-size: 14px; } }
+.scatter-card.fill img { filter: blur(2.6px) brightness(.55); opacity: .75; box-shadow: none; }
+.scatter-card.fill:hover img { filter: none; opacity: 1; }
