@@ -28,21 +28,18 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
     images.forEach((src) => { const im = new Image(); im.onload = () => setRatio((r) => ({ ...r, [src]: im.naturalHeight / im.naturalWidth })); im.src = src; });
   }, [images]);
 
-  // Susun per kolom terpendek (seperti masonry) lalu digeser acak supaya terlihat bertebaran.
+  // Posisi sebar dirancang tangan (left %, lebar %, top x lebar layar); lebih dari 10 gambar mengulang pola ke bawah.
+  const SLOTS = cols === 2
+    ? [[3, 50, 0], [58, 38, 0.1], [40, 50, 0.62], [2, 40, 0.78], [46, 46, 1.3], [4, 52, 1.42], [52, 42, 1.95], [2, 44, 2.15], [38, 52, 2.55], [5, 46, 2.85]]
+    : [[4, 22, 0.02], [30, 17, 0], [52, 24, 0.07], [80, 16, 0.03], [14, 20, 0.3], [38, 25, 0.26], [68, 22, 0.34], [3, 16, 0.6], [24, 22, 0.58], [54, 21, 0.66]];
+  const PITCH = cols === 2 ? 3.4 : 1.1;
   const { items, height } = useMemo(() => {
-    const colH = Array.from({ length: cols }, (_, c) => 30 + (c % 2) * 70);
-    const colW = W / cols, out = [];
-    images.forEach((src, i) => {
-      const far = i % 5 === 3 || i % 7 === 1;
-      const cw = colW * (cols === 3 ? 0.86 : 0.9) * (far ? 0.8 : 1);
-      const h = cw * (ratio[src] ?? 1.3);
-      let c = 0; colH.forEach((v, k) => { if (v < colH[c] - 1) c = k; });
-      const left = Math.max(14, Math.min(W - cw - 14, c * colW + (colW - cw) / 2 + (rnd(i + 3) - 0.5) * colW * 0.18));
-      const top = colH[c] + (rnd(i + 11) - 0.3) * 30;
-      colH[c] = top + h + 28 + rnd(i + 7) * 40;
-      out.push({ src, i, far, w: cw, left, top, rot: (rnd(i + 21) - 0.5) * 7, depth: far ? 0.5 : 1.2, delay: rnd(i + 5) * 2 });
+    const out = images.map((src, i) => {
+      const [l, wp, ty] = SLOTS[i % 10], far = [1, 3, 7].includes(i % 10);
+      const w = (wp / 100) * W, top = (ty + Math.floor(i / 10) * PITCH) * W + 30;
+      return { src, i, far, w, left: (l / 100) * W, top, rot: (rnd(i + 21) - 0.5) * 10, depth: far ? 0.45 : 1.3, delay: rnd(i + 5) * 2 };
     });
-    return { items: out, height: Math.max(...colH) + 60 };
+    return { items: out, height: Math.max(...out.map((o) => o.top + o.w * (ratio[o.src] ?? 1.3))) + 120 };
   }, [images, cols, W, ratio]);
 
   const move = (e) => {
@@ -54,9 +51,7 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
 
   return (
     <div className="scatter" ref={box} style={{ height }} onPointerMove={move}>
-      <div className="scatter-bg" aria-hidden="true">
-        <span>Illustration</span><span>Archives</span>
-      </div>
+      <div className="scatter-bg" aria-hidden="true"><div><span>Illustration</span><span>Archives</span></div></div>
       {items.map((it) => (
         <motion.button key={it.src} type="button" className={`scatter-card${it.far ? " far" : ""}`}
           style={{ left: it.left, top: it.top, width: it.w, "--d": it.depth, "--r": `${it.rot}deg`, zIndex: it.far ? 1 : 2 }}
