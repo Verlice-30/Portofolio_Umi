@@ -532,3 +532,14 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 @media (max-width: 600px) { .folder-pill { padding: 8px 16px; font-size: 14px; } }
 .scatter-card.fill img { filter: blur(2.6px) brightness(.55); opacity: .75; box-shadow: none; }
 .scatter-card.fill:hover img { filter: none; opacity: 1; }
+
+/* tab folder berlabel + hero ringkas */
+.folder-hero { padding-top: 110px !important; padding-bottom: 8px !important; }
+.folder-hero h1 { font-size: clamp(32px, 5vw, 54px); margin-bottom: 8px; }
+.folder-hero .back-link { display: inline-block; margin-top: 6px; }
+.folder-tabgroup { display: flex; flex-direction: column; gap: 2px; }
+.folder-tablabel { margin: 6px 4px 0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #777; }
+.folder-tabs { gap: 6px; }
+.folder-tabrow:not(:last-child) .folder-pill { padding: 10px 22px; font-size: 15px; }
+.folder-block > h2 { color: #aaa; }
+@media (min-width: 900px) { .folder-tabs { padding-left: calc(10% - 4px); padding-right: 10%; } }

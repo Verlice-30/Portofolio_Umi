@@ -52,7 +52,7 @@ export default function Navbar() {
       {isDetail ? (
         <div className="nav-detail-right">
           <LangSwitch />
-          <Link to="/projects" className="back-link" style={{ margin: 0 }}>{lang === "en" ? "← BACK TO PROJECTS" : "← KEMBALI KE PROYEK"}</Link>
+          <Link to="/#archive" className="back-link" style={{ margin: 0 }}>{lang === "en" ? "← BACK TO ARCHIVE" : "← KEMBALI KE ARSIP"}</Link>
         </div>
       ) : (
         <>

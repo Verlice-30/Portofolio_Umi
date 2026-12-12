@@ -45,8 +45,11 @@ export default function App() {
 
   // scroll ke #section kalau masih di halaman yang sama
   useEffect(() => {
-    if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth" });
-  }, [location.hash]);
+    if (!location.hash) return;
+    // dari halaman folder: tunggu tirai transisi selesai dan Home terpasang, baru geser ke bagian tujuan
+    const t = setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth" }), location.pathname === "/" ? 1400 : 0);
+    return () => clearTimeout(t);
+  }, [location.hash, location.pathname]);
 
   return (
     <>

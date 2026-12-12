@@ -51,8 +51,6 @@ function Folder({ node, trail, en }) {
   const urlOf = (slugsArr) => `/projects/${slugsArr.join("/")}`;
   const here = trail.map((t) => t.slug);
   const lbImages = (c?.gallery ?? []).map((src) => ({ src }));
-  const up = trail.slice(0, -1).map((t, i) => [t, i]).filter(([t]) => !isPass(t)).pop();
-  const backTo = up ? urlOf(here.slice(0, up[1] + 1)) : "/projects";
   const empty = node && !kids.length && !c && !bookKids.length;
 
   // Pilihan folder = baris tab di atas (satu baris per tingkat), jadi pindah folder cukup klik tanpa menutup/kembali.
@@ -63,19 +61,18 @@ function Folder({ node, trail, en }) {
     const sibs = (parent ? parent.kids : ROOT).filter((k) => !bookOf(k));
     const items = sibs.map((k) => ({ key: k.slug, label: clean(k.name), active: k === t, to: urlOf([...here.slice(0, i), ...deepPath(k)]) }));
     if (parent && (parent.content || parent.kids.some((k) => bookOf(k)))) items.unshift({ key: "_ov" + parent.slug, label: en ? "Overview" : "Ringkasan", active: false, to: urlOf(here.slice(0, i)) });
-    if (items.length > 1) rows.push(items);
+    if (items.length > 1) rows.push({ label: (en ? "In " : "Di dalam ") + clean(parent.name), items });
   });
-  if (node && kids.length) rows.push(kids.map((k) => ({ key: k.slug, label: clean(k.name), active: false, to: urlOf([...here, ...deepPath(k)]) })));
-  if (node && !c && !bookKids.length && kids.length) return <Navigate replace to={rows[rows.length - 1][0].to} />;
+  if (node && kids.length) rows.push({ label: (en ? "Inside " : "Isi ") + clean(node.name), items: kids.map((k) => ({ key: k.slug, label: clean(k.name), active: false, to: urlOf([...here, ...deepPath(k)]) })) });
+  if (node && !c && !bookKids.length && kids.length) return <Navigate replace to={rows[rows.length - 1].items[0].to} />;
 
   return (
     <main className="project-page">
       <PixelFlower />
       <section className="project-hero folder-hero">
         <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <p className="eyebrow">{en ? "MY CREATIVE ARCHIVE" : "ARSIP KREATIF SAYA"} / 2020 — 2026</p>
-          <nav className="crumbs" aria-label="breadcrumb">
-            <Link to="/projects">{en ? "Projects" : "Proyek"}</Link>
+                    <nav className="crumbs" aria-label="breadcrumb">
+            <Link to="/#archive">{en ? "Visual Archive" : "Arsip Visual"}</Link>
             {trail.map((t, i) => (isPass(t) ? null : (
               <span key={t.slug}>
                 <i>/</i>
@@ -85,21 +82,19 @@ function Folder({ node, trail, en }) {
           </nav>
           <h1>{node ? title : <>{en ? "Selected" : "Karya"}<br /><span>{en ? "Works." : "Pilihan."}</span></>}</h1>
           {!node && <p>{en ? "Pick a folder to explore." : "Pilih folder untuk menjelajah."}</p>}
-          {node && (
-            <Link to={backTo} className="back-link">
-              {en ? "← Back" : "← Kembali"}
-            </Link>
-          )}
         </motion.div>
       </section>
 
       {rows.length > 0 && (
         <nav className="folder-tabs" aria-label="folder">
           {rows.map((row, ri) => (
-            <div className="folder-tabrow" key={ri}>
-              {row.map((it) => (
+            <div className="folder-tabgroup" key={ri}>
+              <p className="folder-tablabel">{row.label}</p>
+              <div className="folder-tabrow">
+              {row.items.map((it) => (
                 <Link key={it.key} to={it.to} replace className={`folder-pill${it.active ? " on" : ""}`} aria-current={it.active ? "page" : undefined}>{it.label}</Link>
               ))}
+              </div>
             </div>
           ))}
         </nav>
@@ -133,7 +128,7 @@ function Folder({ node, trail, en }) {
 
         {c?.gallery && !c.scatter && (
           <div className="folder-block">
-            <h2>{en ? "FILES" : "ISI FOLDER"}</h2>
+            <h2>{en ? "FILES" : "ISI FOLDER"} · {c.gallery.length}</h2>
             <div className="detail-gallery">
               {c.gallery.map((src, i) => (
                 <div key={src} className="detail-image" onClick={() => setLb(i)}>
