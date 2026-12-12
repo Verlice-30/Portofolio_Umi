@@ -58,7 +58,7 @@ function Folder({ node, trail, en }) {
   // Pilihan folder = baris tab di atas (satu baris per tingkat), jadi pindah folder cukup klik tanpa menutup/kembali.
   const rows = [];
   trail.forEach((t, i) => {
-    if (isPass(t)) return;
+    if (isPass(t) || !i) return; // folder induk sudah ada di tag beranda, jadi nggak dibikin pill
     const parent = i ? trail[i - 1] : null;
     const sibs = (parent ? parent.kids : ROOT).filter((k) => !bookOf(k));
     const items = sibs.map((k) => ({ key: k.slug, label: clean(k.name), active: k === t, to: urlOf([...here.slice(0, i), ...deepPath(k)]) }));
