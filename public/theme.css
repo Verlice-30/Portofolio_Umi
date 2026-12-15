@@ -228,3 +228,55 @@ body.lt .petals i.spark { transform-origin: center; }
 body.lt .sf-wrap { position: absolute; will-change: transform; }
 body.lt .sf-wrap .sf-fl { position: relative; width: 100%; animation: sf-spin var(--spin) linear infinite var(--dir), sf-bob var(--bob) ease-in-out infinite; }
 body.lt .sf-base { -webkit-mask-image: linear-gradient(#000 82%, transparent 96%); mask-image: linear-gradient(#000 82%, transparent 96%); }
+
+/* ===== tema putih-kuning untuk seluruh halaman (beranda + folder) ===== */
+/* kartu tag arsip visual */
+body.lt .porto-pull { color: #4a3600; }
+body.lt .porto-tag { filter: drop-shadow(0 .6em .8em rgba(160,115,0,.28)); }
+body.lt .porto-card { background: linear-gradient(160deg, #fff0b8 0%, #ffd45c 60%, #ffc83d 100%); }
+body.lt .porto-card::after { border-color: rgba(120,85,0,.28); }
+body.lt .porto-eye { background: radial-gradient(circle at 50% 50%, #fff 0 .33em, #f2b705 .4em .55em, #8a6200 .62em .75em); box-shadow: 0 1px 2px rgba(120,85,0,.4); }
+body.lt .porto-no, body.lt .porto-go { color: #7a5600; }
+body.lt .porto-card h3 { color: #3d2c00; text-shadow: none; }
+body.lt .porto-card ul { color: #5b4300; }
+body.lt .porto-card li::before { color: #b57d00; }
+body.lt .porto-knot { filter: drop-shadow(0 3px 3px rgba(120,85,0,.35)); }
+body.lt .archive-tag { background: rgba(255,255,255,.9); color: #4a3600; }
+/* halaman folder */
+body.lt .project-hero { background: radial-gradient(circle at 80% 50%, rgba(255,214,90,.16), transparent 38%); }
+body.lt .pixel-flower { color: #f6d66a; opacity: .38; }
+body.lt .crumbs, body.lt .crumbs a { color: #9a8d70; }
+body.lt .folder-tabs { background: rgba(255,255,255,.9) !important; }
+body.lt .folder-tablabel { color: #b0a37f; }
+body.lt .folder-pill { color: #8a7b55; background: #fff; border-color: #f3e4b4; }
+body.lt .folder-pill:hover { color: #4a3600; border-color: #ffd45c; background: #fffaea; }
+body.lt .folder-pill.on { color: #4a3600; background: #ffd45c; border-color: #e0aa10; box-shadow: 0 4px 0 #f0c040, 0 8px 18px rgba(235,175,20,.28); }
+body.lt .folder-block > h2 { color: #6a614c; }
+body.lt .folder-note { color: #9a8d70; }
+body.lt .drive-link { border-color: #e0aa10; color: #7a5600; background: #fff; }
+body.lt .drive-link:hover { background: #ffd45c; color: #4a3600; }
+/* galeri tebar (ilustrasi) */
+body.lt .scatter { background: linear-gradient(180deg, #fffdf5, #fff6d9 55%, #fffdf5); }
+body.lt .scatter-bg { color: rgba(240,185,40,.2); }
+body.lt .scatter-card img { box-shadow: 0 18px 40px rgba(140,100,0,.28); background: #fff3cc; }
+/* flipbook */
+body.lt .fb-icon, body.lt .fb-btn { background: #fff; color: #4a3600; border-color: #f3e4b4; }
+body.lt .fb-icon:hover, body.lt .fb-btn:hover:not(:disabled) { border-color: #e0aa10; background: #fff6d9; }
+body.lt .fb-title { color: #3d3626; }
+body.lt .fb.fb-full { background: #fffdf5; }
+body.lt .fb-book { box-shadow: 0 30px 60px -20px rgba(140,100,0,.4), 3px 3px 0 -1px #e6dcc0, 6px 6px 0 -2px #d3c6a0, 9px 9px 0 -3px #bfb083; }
+body.lt .fb-spine { background: linear-gradient(90deg, #b5892a, #e0aa10 60%, #a07418); }
+body.lt .fb2-base-r { box-shadow: 0 1px 0 #e6dcc0, 0 2px 0 #ddd2b0, 0 3px 0 #d3c6a0, 0 4px 0 #c9bb90, 0 5px 0 #bfb083, 0 6px 0 #b5a576, 0 7px 0 #c9951a, 0 8px 0 #b5851a, 0 9px 0 #9c7414, 0 36px 50px -16px rgba(140,100,0,.5); }
+body.lt .fb2-base-l { box-shadow: 0 1px 0 #e6dcc0, 0 2px 0 #ddd2b0, 0 3px 0 #d3c6a0, 0 4px 0 #c9bb90, 0 5px 0 #bfb083, 0 6px 0 #b5a576, 0 7px 0 #c9951a, 0 8px 0 #b5851a, 0 9px 0 #9c7414, 0 36px 50px -16px rgba(140,100,0,.5); }
+body.lt .fb2-base { background: #f3ead2; }
+/* lightbox */
+body.lt .lightbox { background: rgba(255,252,238,.97); }
+body.lt .lightbox button { color: #4a3600; background: #fff; border: 1px solid #f3e4b4; }
+body.lt .lightbox button:hover { background: #ffd45c; }
+body.lt .lightbox > p, body.lt .lightbox-content p { color: #6a614c; }
+/* halaman detail (cadangan) */
+body.lt .detail-item, body.lt .detail-image { background: #fff; border-color: #f3e4b4; }
+body.lt .detail-header h1, body.lt .detail-item h3 { color: #3d3626; }
+body.lt .scatter-bg, body.lt .scatter-bg *, body.lt .scatter-bg span { color: rgba(240,185,40,.22) !important; }
+body.lt .fb2-book.is-closed-front .fb2-sheet.cover .fb2-front { box-shadow: 0 0 0 2px #b5851a, 0 6px 0 #9c7414, 0 9px 0 #7f5e18; }
+body.lt .fb2-sheet.cover .fb2-front { box-shadow: inset 0 0 0 3px rgba(255,255,255,.12), 0 0 0 1px rgba(120,85,0,.35); }

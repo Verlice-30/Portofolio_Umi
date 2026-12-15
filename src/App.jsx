@@ -46,7 +46,7 @@ export default function App() {
 
   // tema ceria hanya untuk beranda; halaman folder tetap tampilan aslinya
   const isHome = location.pathname === "/";
-  useEffect(() => { document.body.classList.toggle("lt", isHome); return () => document.body.classList.remove("lt"); }, [isHome]);
+  useEffect(() => { document.body.classList.add("lt"); return () => document.body.classList.remove("lt"); }, []);
 
   // scroll ke #section kalau masih di halaman yang sama
   useEffect(() => {
