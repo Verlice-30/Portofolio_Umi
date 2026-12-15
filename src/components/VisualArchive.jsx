@@ -6,7 +6,7 @@ import { useLang } from "../i18n.jsx";
 
 const clean = (s) => s.replace(/,/g, " &");
 
-const REST = [35, 0, -35];   // sudut gantung tiap tag (derajat), saling menimpa
+const REST = [45, 0, -45];   // sudut gantung tiap tag (derajat), saling menimpa
 
 export default function VisualArchive() {
   const { lang } = useLang();
@@ -22,7 +22,7 @@ export default function VisualArchive() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const st = tags.map((_, i) => ({ th: 0, w: 0, y: 0, vy: 0, ph: i * 2.1 }));
     let raf = 0, last = 0, t = 0, visible = false, kicked = false;
-    const sc = () => (window.innerWidth <= 650 ? 0.74 : 1);
+    const sc = () => (window.innerWidth <= 650 ? 0.9 : 1);
     const apply = () => tags.forEach((el, i) => {
       const o = st[i];
       el.style.setProperty("--th", `${REST[i] * sc() + o.th}deg`);
@@ -35,7 +35,7 @@ export default function VisualArchive() {
       const dt = Math.min(0.033, (now - (last || now)) / 1000); last = now; t += dt;
       st.forEach((o, i) => {
         // bandul: pegas ke sudut gantung + redaman + hembusan angin pelan
-        const wind = Math.sin(t * 0.9 + o.ph) * 1.6 + Math.sin(t * 0.37 + o.ph * 1.7) * 1.1;
+        const wind = (Math.sin(t * 0.9 + o.ph) * 1.6 + Math.sin(t * 0.37 + o.ph * 1.7) * 1.1) * 0.6;
         o.w += (-9 * o.th - (hov.current[i] ? 3 : 0.75) * o.w + wind) * dt;
         o.w = Math.max(-90, Math.min(90, o.w));
         o.th = Math.max(-38, Math.min(38, o.th + o.w * dt));
@@ -95,7 +95,7 @@ export default function VisualArchive() {
           </defs>
         </svg>
         {ROOT.map((f, i) => (
-          <div key={f.slug} className="porto-tag" style={{ "--th": `${REST[i % 3]}deg`, "--i": i }}>
+          <div key={f.slug} className={`porto-tag${i === 1 ? " long" : ""}`} style={{ "--th": `${REST[i % 3]}deg`, "--i": i }}>
             <Link to={`/projects/${deepPath(f).join("/")}`} className="porto-pull">
               <svg className="porto-string" viewBox="0 0 40 171" aria-hidden="true">
                 <g filter="url(#rope-soft)" fill="none" strokeLinecap="round">
@@ -109,11 +109,14 @@ export default function VisualArchive() {
                 </g>
               </svg>
               <span className="porto-card">
+                <img className="porto-flower" src="/images/sf-tag.webp" alt="" draggable="false" />
                 <span className="porto-eye" aria-hidden="true" />
-                <span className="porto-no">0{i + 1}</span>
-                <h3>{clean(f.name)}</h3>
-                <ul>{f.kids.map((k) => <li key={k.slug}>{clean(k.name)}</li>)}</ul>
-                <span className="porto-go">{en ? "Open folder" : "Buka folder"} ↗</span>
+                <span className="porto-body">
+                  <span className="porto-no">0{i + 1}</span>
+                  <h3>{clean(f.name)}</h3>
+                  <ul>{f.kids.map((k) => <li key={k.slug}>{clean(k.name)}</li>)}</ul>
+                  <span className="porto-go">{en ? "Open folder" : "Buka folder"} ↗</span>
+                </span>
               </span>
             </Link>
           </div>

@@ -1,3 +1,5 @@
+import DuckFamily from "../components/DuckFamily.jsx";
+import SlideHeading from "../components/SlideHeading.jsx";
 import FlowerField from "../components/FlowerField.jsx";
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -66,16 +68,14 @@ export default function Home() {
 
       {/* ABOUT */}
       <section className="section about" id="about">
-        <Reveal className="section-heading">
-          <p className="eyebrow">01 / {en ? "ABOUT ME" : "TENTANG SAYA"}</p>
-          <h2>{en ? "A little bit " : "Sedikit "}<span>{en ? "about me." : "tentang saya."}</span></h2>
-        </Reveal>
+        <SlideHeading eyebrow={`01 / ${en ? "ABOUT ME" : "TENTANG SAYA"}`} plain={en ? "A little bit" : "Sedikit"} accent={en ? "about me." : "tentang saya."} />
         <Reveal>
           <div className="about-grid">
             <div className="about-main">
               <p className="large-text">{en ? "I turn ideas into visual stories through illustration, design, and creativity." : "Saya mengubah ide menjadi cerita visual melalui ilustrasi, desain, dan kreativitas."}</p>
               <p className="body-text">{en ? "I'm an illustrator, comic artist, and graphic designer. I adapt easily to new environments and to a wide variety of illustration styles." : "Saya adalah seorang ilustrator, komikus, dan desainer grafis. Saya memiliki kemampuan beradaptasi dengan lingkungan maupun berbagai art style ilustrasi."}</p>
               <p className="body-text">{en ? "I solve problems through illustration and design, work well both in a team and independently, and manage my time effectively." : "Saya mampu memecahkan masalah menggunakan ilustrasi dan desain, bekerja secara tim maupun personal, serta mengelola waktu dengan baik."}</p>
+              <DuckFamily />
             </div>
             <div className="about-details">
               {[

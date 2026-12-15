@@ -233,13 +233,17 @@ body.lt .sf-base { -webkit-mask-image: linear-gradient(#000 82%, transparent 96%
 /* kartu tag arsip visual */
 body.lt .porto-pull { color: #4a3600; }
 body.lt .porto-tag { filter: drop-shadow(0 .6em .8em rgba(160,115,0,.28)); }
-body.lt .porto-card { background: linear-gradient(160deg, #fff0b8 0%, #ffd45c 60%, #ffc83d 100%); }
-body.lt .porto-card::after { border-color: rgba(120,85,0,.28); }
-body.lt .porto-eye { background: radial-gradient(circle at 50% 50%, #fff 0 .33em, #f2b705 .4em .55em, #8a6200 .62em .75em); box-shadow: 0 1px 2px rgba(120,85,0,.4); }
-body.lt .porto-no, body.lt .porto-go { color: #7a5600; }
-body.lt .porto-card h3 { color: #3d2c00; text-shadow: none; }
-body.lt .porto-card ul { color: #5b4300; }
-body.lt .porto-card li::before { color: #b57d00; }
+body.lt .porto-pull { padding-top: 8.8em; }
+body.lt .porto-card { width: 24em; min-height: 24em; height: 24em; margin-left: -4.5em; padding: 0; background: none; clip-path: none; display: block; }
+body.lt .porto-card::after { display: none; }
+body.lt .porto-flower { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
+body.lt .porto-body { position: absolute; left: 50%; top: 50%; width: 9.2em; transform: translate(-50%, -50%) rotate(calc(var(--th, 0deg) * -1)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: .28em; }
+body.lt .porto-eye { top: .55em; background: radial-gradient(circle at 50% 50%, #fff 0 .33em, #f2b705 .4em .55em, #8a6200 .62em .75em); box-shadow: 0 1px 2px rgba(120,85,0,.5); z-index: 2; }
+body.lt .porto-no { color: #ffd45c; font-size: .68em; letter-spacing: .22em; }
+body.lt .porto-card h3 { color: #fff3c9; font-size: 1.12em; line-height: 1.1; max-width: 7.6em; text-shadow: 0 1px 3px rgba(40,20,0,.6); }
+body.lt .porto-card ul { color: #ffe9a8; font-size: .74em; line-height: 1.22; gap: .1em; max-width: 9em; flex: none; justify-items: center; }
+body.lt .porto-card li::before { content: ""; }
+body.lt .porto-go { color: #ffd45c; font-size: .62em; margin-top: .25em; }
 body.lt .porto-knot { filter: drop-shadow(0 3px 3px rgba(120,85,0,.35)); }
 body.lt .archive-tag { background: rgba(255,255,255,.9); color: #4a3600; }
 /* halaman folder */
@@ -285,3 +289,25 @@ body.lt .fb2-sheet.cover .fb2-front { box-shadow: inset 0 0 0 3px rgba(255,255,2
 .scatter-flower { position: absolute; pointer-events: none; display: block; transform: translate3d(calc(var(--mx) * var(--d) * -60px), calc(var(--my) * var(--d) * -60px), 0); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .scatter-flower img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(180,125,0,.3)); animation: sf-spin var(--spin) linear infinite var(--dir), scatter-bob 6.5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .scatter-flower img { animation: none; } }
+
+.slide-heading { overflow-x: clip; padding-bottom: .15em; }
+body.lt .slide-heading h2 span.slide-accent { color: var(--red); font-style: italic; }
+body.lt .slide-heading h2 span.slide-plain { color: inherit; font-style: normal; font-family: inherit; font-weight: inherit; }
+
+/* ===== keluarga bebek di bawah About ===== */
+.about-main { display: flex; flex-direction: column; }
+.ducks { position: relative; width: 100%; max-width: 560px; height: 125px; margin-top: auto; padding-top: 10px; overflow: hidden; pointer-events: none; }
+.ducks .duck { position: absolute; left: 0; top: 0; display: block; transform-origin: 50% 100%; will-change: transform; user-select: none; filter: drop-shadow(0 2px 2px rgba(150,110,0,.22)); }
+.ducks .duck-heart { position: absolute; left: 0; top: 0; z-index: 6; transform-origin: 50% 100%; will-change: transform, opacity; }
+@media (max-width: 900px) { .about-main .ducks { margin-top: 26px; } }
+body.lt .porto-fan { height: 36.5em; max-width: 52em; }
+body.lt .porto-tag.long .porto-pull { padding-top: 10.4em; }
+body.lt .porto-tag.long .porto-string { height: 12.3em; }
+body.lt .porto-tag.long { z-index: 5; }
+body.lt .porto-tag.long:hover, body.lt .porto-tag.long:focus-within { z-index: 20; }
+@media (max-width: 650px) {
+  body.lt .porto-fan { font-size: 1.95vw; height: 42em; }
+  body.lt .porto-tag.long .porto-pull { padding-top: 14.8em; }
+  body.lt .porto-tag.long .porto-string { height: 16.7em; }
+  body.lt .porto-no { font-size: .86em; } body.lt .porto-card h3 { font-size: 1.36em; } body.lt .porto-card ul { font-size: .98em; } body.lt .porto-go { font-size: .76em; }
+}
