@@ -29,7 +29,7 @@ export default function Home() {
     <main>
       {/* HERO */}
       <section className="hero section" id="home">
-        <div className="hero-bigname" aria-hidden="true">Umi</div>
+        <div className="hero-bigname" aria-hidden="true">{en ? "Portfolio" : "Portofolio"}</div>
 
         <motion.div className="hero-left" variants={container} initial="hidden" animate="show">
           <motion.p variants={item} className="eyebrow">{en ? "GRAPHIC DESIGNER / ILLUSTRATOR / COMIC ARTIST" : "DESAINER GRAFIS / ILUSTRATOR / KOMIKUS"}</motion.p>
@@ -40,11 +40,13 @@ export default function Home() {
         <motion.div className="hero-visual"
           initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}>
-          <img src="/images/blossom.webp" alt="" aria-hidden="true" className="hf hf-back" />
-          <img src="/images/umi-cutout.webp" alt="Umi Nur Jannahtillah" className="profile-cutout" />
-          <img src="/images/lily.webp" alt="" aria-hidden="true" className="hf hf-lily" />
-          <img src="/images/blossom.webp" alt="" aria-hidden="true" className="hf hf-bl1" />
-          <img src="/images/blossom.webp" alt="" aria-hidden="true" className="hf hf-bl2" />
+          <div className="sf-stage">
+            <img src="/images/umi-sf-bl.webp" alt="" aria-hidden="true" className="sf-fl sf-fl-c" style={{ left: "15.29%", top: "65.43%", width: "23.47%" }} />
+            <img src="/images/umi-sf-br.webp" alt="" aria-hidden="true" className="sf-fl sf-fl-d" style={{ left: "52.28%", top: "61.21%", width: "27.03%" }} />
+            <img src="/images/umi-sf-base.webp" alt="Umi Nur Jannahtillah" className="sf-base" />
+            <img src="/images/umi-sf-2.webp" alt="" aria-hidden="true" className="sf-fl sf-fl-a" style={{ left: "81.86%", top: "21.81%", width: "18.42%" }} />
+            <img src="/images/umi-sf-3.webp" alt="" aria-hidden="true" className="sf-fl sf-fl-b" style={{ left: "-0.28%", top: "34.47%", width: "18.42%" }} />
+          </div>
         </motion.div>
 
         <motion.div className="hero-right" variants={container} initial="hidden" animate="show">

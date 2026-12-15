@@ -4,7 +4,8 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
-import { Petals } from "./components/Garden.jsx";
+import { Petals, Bees } from "./components/Garden.jsx";
+import LadybugCursor from "./components/LadybugCursor.jsx";
 import Projects from "./pages/Projects.jsx";
 import { useLang } from "./i18n.jsx";
 
@@ -23,13 +24,13 @@ function Page({ children }) {
       </motion.div>
 
       {/* tirai gelap (menyusul) */}
-      <motion.div className="curtain curtain-dark"
+      <motion.div className="curtain curtain-dark" style={{ background: "#fff3cc" }}
         initial={{ scaleY: 1, originY: 0 }}
         animate={{ scaleY: 0, originY: 0, transition: { duration: 0.7, delay: 0.22, ease } }}
         exit={{ scaleY: 1, originY: 1, transition: { duration: 0.55, delay: 0.08, ease } }}
       />
       {/* tirai merah (di depan) */}
-      <motion.div className="curtain"
+      <motion.div className="curtain" style={{ background: "#ffffff" }}
         initial={{ scaleY: 1, originY: 0 }}
         animate={{ scaleY: 0, originY: 0, transition: { duration: 0.7, delay: 0.1, ease } }}
         exit={{ scaleY: 1, originY: 1, transition: { duration: 0.55, ease } }}
@@ -58,8 +59,10 @@ export default function App() {
 
   return (
     <>
+      <LadybugCursor />
       <motion.div className="progress" style={{ scaleX }} />
       {isHome && <Petals />}
+      {isHome && <Bees />}
       <Navbar />
       <AnimatePresence
         mode="wait"
