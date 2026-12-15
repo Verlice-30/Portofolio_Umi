@@ -51,6 +51,16 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
     return { items: all, height: Math.max(...all.map((o) => o.top + o.w * (ratio[o.src] ?? 1.3))) + 140 };
   }, [images, cols, W, ratio]);
 
+  // bunga matahari & daisy yang ikut "ngambang" di antara kartu
+  const flowers = useMemo(() => {
+    const n = cols === 2 ? Math.max(5, Math.round(height / (W * 1.1))) : Math.max(10, Math.round(height / (W * 0.2)));
+    return Array.from({ length: n }, (_, k) => {
+      const sun = k % 4 !== 3, size = cols === 2 ? W * (0.22 + ((k * 0.43) % 1) * 0.1) : W * (0.07 + ((k * 0.43) % 1) * 0.07);
+      return { k, sun, size, left: (0.04 + ((k * 0.618 + 0.13) % 1) * 0.9) * W - size / 2, top: ((k + 0.25 + rnd(k + 140) * 0.6) / n) * (height - 120) + 20,
+        depth: 0.6 + ((k * 0.37) % 1) * 1.6, spin: 16 + rnd(k + 160) * 16, dir: k % 2 ? 1 : -1, front: k % 4 === 0, delay: rnd(k + 170) * 5 };
+    });
+  }, [height, W, cols]);
+
   const move = (e) => {
     const el = box.current; if (!el || e.pointerType === "touch") return;
     const r = el.getBoundingClientRect();
@@ -70,6 +80,13 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
             <img src={it.src} alt={`${title} ${it.i + 1}`} loading="lazy" draggable="false" />
           </span>
         </motion.button>
+      ))}
+      {flowers.map((f) => (
+        <span key={"fl" + f.k} className="scatter-flower" aria-hidden="true"
+          style={{ left: f.left, top: f.top, width: f.size, "--d": f.depth, zIndex: f.front ? 4 : 0 }}>
+          <img src={f.sun ? "/images/sf-sun.webp" : "/images/sf-daisy.webp"} alt="" draggable="false"
+            style={{ "--spin": `${f.spin}s`, "--dir": f.dir > 0 ? "normal" : "reverse", animationDelay: `-${f.delay}s, -${f.delay * 1.3}s` }} />
+        </span>
       ))}
       <Lightbox images={images.map((src) => ({ src }))} index={lb} setIndex={setLb} title={title} />
     </div>
