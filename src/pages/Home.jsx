@@ -2,14 +2,12 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import Reveal from "../components/Reveal.jsx";
-import PixelField from "../components/PixelField.jsx";
+import Garden from "../components/Garden.jsx";
 import { skills, softSkills, experience } from "../data.js";
 import { useLang } from "../i18n.jsx";
-import SpiderWeb from "../components/SpiderWeb.jsx";
-import Cobwebs from "../components/Cobwebs.jsx";
 import VisualArchive from "../components/VisualArchive.jsx";
 import SoftwareCards from "../components/SoftwareCards.jsx";
-import SkillStamps from "../components/SkillStamps.jsx";
+import SkillCards from "../components/SkillCards.jsx";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } };
 const item = {
@@ -30,11 +28,9 @@ export default function Home() {
 
   return (
     <main>
-      <SpiderWeb />
       {/* HERO */}
       <section className="hero section" id="home">
-        <Cobwebs />
-        <PixelField /> 
+        <Garden variant="hero" />
         <motion.div className="hero-content" variants={container} initial="hidden" animate="show">
           <motion.p variants={item} className="eyebrow">{en ? "GRAPHIC DESIGNER / ILLUSTRATOR / COMIC ARTIST" : "DESAINER GRAFIS / ILUSTRATOR / KOMIKUS"}</motion.p>
           <motion.h1 variants={item} className="hero-title">{en ? "Portfolio" : "Portofolio"}<span className="hero-sub">{en ? "Graphic Design & Illustration." : "Desain Grafis & Ilustrasi."}</span></motion.h1>
@@ -109,13 +105,13 @@ export default function Home() {
           <p className="eyebrow">02 / {en ? "WHAT I DO" : "KEAHLIAN"}</p>
           <h2>{en ? "Creative " : "Keahlian "}<span>{en ? "Expertise." : "Kreatif."}</span></h2>
         </Reveal>
-        <SkillStamps skills={skills} />
+        <SkillCards skills={skills} />
         <div className="soft-skills">
           {softSkills.map((s, i) => (
             <motion.span key={s.en}
               initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-              whileHover={{ y: -3, borderColor: "#e5252a", color: "#fff" }}>
+              whileHover={{ y: -3, scale: 1.06 }}>
               {t(s)}
             </motion.span>
           ))}

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
+import { Petals } from "./components/Garden.jsx";
 import Projects from "./pages/Projects.jsx";
 import { useLang } from "./i18n.jsx";
 
@@ -54,6 +55,7 @@ export default function App() {
   return (
     <>
       <motion.div className="progress" style={{ scaleX }} />
+      <Petals />
       <Navbar />
       <AnimatePresence
         mode="wait"
