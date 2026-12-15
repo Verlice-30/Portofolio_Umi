@@ -83,7 +83,8 @@ body.lt .sp3 { left: 14%; top: 46%; animation-delay: 1.5s !important; }
 @keyframes sway { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-8px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes twinkle { 0%, 100% { transform: scale(.6) rotate(0); opacity: .5; } 50% { transform: scale(1.2) rotate(30deg); opacity: 1; } }
-body.lt .petals { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+body.lt .petals { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 26%, transparent 37%, transparent 63%, #000 74%, #000 100%); mask-image: linear-gradient(90deg, #000 0, #000 26%, transparent 37%, transparent 63%, #000 74%, #000 100%); }
 @keyframes fall { 0% { transform: translate3d(0,-30px,0) rotate(0); } 50% { transform: translate3d(40px, 50vh, 0) rotate(180deg); } 100% { transform: translate3d(-30px, 110vh, 0) rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   body.lt .petals, body.lt .garden-flower, body.lt .flower-spin, body.lt .garden .sparkle { animation: none !important; }
@@ -203,10 +204,11 @@ body.lt .petals i { position: absolute; width: var(--sz); height: var(--sz); bor
   animation: bubble-spread ease-in-out infinite; will-change: transform, opacity; }
 body.lt .petals i.spark { border-radius: 0; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
   box-shadow: none; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px rgba(255,205,70,.9)); animation-name: spark-spread; }
-@keyframes bubble-spread { 0% { transform: translate3d(0,0,0) scale(.4); opacity: 0; } 18% { opacity: 1; } 55% { opacity: .95; } 100% { transform: translate3d(var(--dx), var(--dy), 0) scale(1.3); opacity: 0; } }
+@keyframes bubble-spread { 0% { transform: translate3d(0,0,0) scale(.4); opacity: 0; } 18% { opacity: .7; } 55% { opacity: .6; } 100% { transform: translate3d(var(--dx), var(--dy), 0) scale(1.3); opacity: 0; } }
 @keyframes spark-spread { 0% { transform: translate3d(0,0,0) scale(.2) rotate(0); opacity: 0; } 25% { opacity: 1; transform: translate3d(calc(var(--dx) * .25), calc(var(--dy) * .25), 0) scale(1) rotate(45deg); } 50% { opacity: .35; transform: translate3d(calc(var(--dx) * .5), calc(var(--dy) * .5), 0) scale(.6) rotate(90deg); } 75% { opacity: 1; transform: translate3d(calc(var(--dx) * .75), calc(var(--dy) * .75), 0) scale(1.05) rotate(135deg); } 100% { transform: translate3d(var(--dx), var(--dy), 0) scale(.2) rotate(180deg); opacity: 0; } }
 /* lebah (gambar user), terbang halus */
-.bees { position: fixed; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+body.lt { position: relative; }
+.bees { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
 .bee-path { position: absolute; left: 0; will-change: transform; animation-timing-function: linear; animation-iteration-count: infinite; }
 .bee-r { animation-name: bee-go-r; } .bee-l { animation-name: bee-go-l; }
 @keyframes bee-go-r { from { transform: translate3d(-120px,0,0); } to { transform: translate3d(calc(100vw + 120px),0,0); } }
@@ -220,15 +222,9 @@ body.lt .petals i.spark { border-radius: 0; background: #fff; clip-path: polygon
 @keyframes bee-flap { from { transform: rotate(-11deg); } to { transform: rotate(7deg); } }
 @media (prefers-reduced-motion: reduce) { .bees, body.lt .petals { display: none; } }
 @media (max-width: 900px) { .bee-unit { zoom: .72; } }
-/* kursor kepik (gambar user) */
-html.has-lb, html.has-lb * { cursor: none !important; }
-.lb-cursor { position: fixed; left: 0; top: 0; z-index: 2147483000; pointer-events: none; will-change: transform; opacity: 0; transition: opacity .15s; }
-.lb-cursor.on { opacity: 1; }
-.lb-in { position: relative; width: 38px; height: 38px; margin: -19px 0 0 -19px; transform: rotate(-12deg); transition: transform .18s ease-out; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
-.lb-cursor.hov .lb-in { transform: rotate(-12deg) scale(1.22); }
-.lb-in img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lb-wl, .lb-wr { transform-origin: 55.2% 40%; }
-.lb-flap .lb-wl { animation: lb-fl .75s ease-in-out; }
-.lb-flap .lb-wr { animation: lb-fr .75s ease-in-out; }
-@keyframes lb-fl { 0%,100% { transform: rotate(0); } 22% { transform: rotate(30deg); } 44% { transform: rotate(5deg); } 66% { transform: rotate(26deg); } }
-@keyframes lb-fr { 0%,100% { transform: rotate(0); } 22% { transform: rotate(-30deg); } 44% { transform: rotate(-5deg); } 66% { transform: rotate(-26deg); } }
+
+/* glow lebih halus & tidak menutupi teks/wajah */
+body.lt .petals i { filter: blur(.3px); }
+body.lt .petals i.spark { transform-origin: center; }
+
+@media (max-width: 900px) { body.lt .petals { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 14%, transparent 28%, transparent 72%, #000 86%, #000 100%); mask-image: linear-gradient(90deg, #000 0, #000 14%, transparent 28%, transparent 72%, #000 86%, #000 100%); } }

@@ -5,7 +5,6 @@ import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
 import { Petals, Bees } from "./components/Garden.jsx";
-import LadybugCursor from "./components/LadybugCursor.jsx";
 import Projects from "./pages/Projects.jsx";
 import { useLang } from "./i18n.jsx";
 
@@ -59,7 +58,6 @@ export default function App() {
 
   return (
     <>
-      <LadybugCursor />
       <motion.div className="progress" style={{ scaleX }} />
       {isHome && <Petals />}
       {isHome && <Bees />}

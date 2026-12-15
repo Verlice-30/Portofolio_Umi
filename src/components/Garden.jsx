@@ -76,13 +76,13 @@ const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; 
 export function Petals() {
   return (
     <div className="petals" aria-hidden="true">
-      {Array.from({ length: 34 }, (_, i) => {
+      {Array.from({ length: 20 }, (_, i) => {
         const ang = rnd(i, 1) * Math.PI * 2, dist = 70 + rnd(i, 2) * 150;
         return (
           <i key={i} className={i % 5 === 0 ? "spark" : ""} style={{
             left: `${3 + rnd(i, 3) * 94}%`, top: `${6 + rnd(i, 4) * 88}%`,
             animationDelay: `${-rnd(i, 5) * 14}s`, animationDuration: `${9 + rnd(i, 6) * 9}s`,
-            "--sz": `${(i % 5 === 0 ? 14 : 8) + rnd(i, 7) * 26}px`,
+            "--sz": `${(i % 5 === 0 ? 10 : 7) + rnd(i, 7) * 18}px`,
             "--dx": `${Math.cos(ang) * dist}px`, "--dy": `${Math.sin(ang) * dist}px`,
           }} />
         );
@@ -92,16 +92,16 @@ export function Petals() {
 }
 
 const BEES = [
-  { dir: "r", y: 16, dur: 34, delay: 0, bob: 6.5, amp: 46, w: 62 },
-  { dir: "l", y: 48, dur: 42, delay: -14, bob: 7.5, amp: 60, w: 54 },
-  { dir: "r", y: 70, dur: 48, delay: -30, bob: 8.5, amp: 40, w: 58 },
-  { dir: "l", y: 30, dur: 52, delay: -38, bob: 6, amp: 52, w: 48 },
+  { dir: "r", y: 6, dur: 34, delay: 0, bob: 6.5, amp: 46, w: 62 },
+  { dir: "l", y: 22, dur: 42, delay: -14, bob: 7.5, amp: 60, w: 54 },
+  { dir: "r", y: 44, dur: 48, delay: -30, bob: 8.5, amp: 40, w: 58 },
+  { dir: "l", y: 68, dur: 52, delay: -38, bob: 6, amp: 52, w: 48 },
 ];
 export function Bees() {
   return (
     <div className="bees" aria-hidden="true">
       {BEES.map((b, i) => (
-        <div key={i} className={`bee-path bee-${b.dir}`} style={{ top: `${b.y}vh`, animationDuration: `${b.dur}s`, animationDelay: `${b.delay}s` }}>
+        <div key={i} className={`bee-path bee-${b.dir}`} style={{ top: `${b.y}%`, animationDuration: `${b.dur}s`, animationDelay: `${b.delay}s` }}>
           <div className="bee-bob" style={{ animationDuration: `${b.bob}s`, "--amp": `${b.amp}px` }}>
             <div className="bee-flip">
               <div className="bee-unit" style={{ width: b.w }}>
