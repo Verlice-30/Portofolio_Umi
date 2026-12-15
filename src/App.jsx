@@ -44,6 +44,10 @@ export default function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
+  // tema ceria hanya untuk beranda; halaman folder tetap tampilan aslinya
+  const isHome = location.pathname === "/";
+  useEffect(() => { document.body.classList.toggle("lt", isHome); return () => document.body.classList.remove("lt"); }, [isHome]);
+
   // scroll ke #section kalau masih di halaman yang sama
   useEffect(() => {
     if (!location.hash) return;
@@ -55,7 +59,7 @@ export default function App() {
   return (
     <>
       <motion.div className="progress" style={{ scaleX }} />
-      <Petals />
+      {isHome && <Petals />}
       <Navbar />
       <AnimatePresence
         mode="wait"

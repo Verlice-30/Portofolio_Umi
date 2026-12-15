@@ -5,7 +5,7 @@ import { ROOT, find, isPass, deepPath } from "../folders.js";
 import Flipbook from "../components/Flipbook.jsx";
 import ScatterArchive from "../components/ScatterArchive.jsx";
 import Lightbox from "../components/Lightbox.jsx";
-import Garden from "../components/Garden.jsx";
+import PixelFlower from "../components/PixelFlower.jsx";
 import { useLang } from "../i18n.jsx";
 
 // Penelusur folder: tampilannya hanya folder yang disusun di Drive; masuk ke folder untuk melihat isi/sub-folder.
@@ -68,7 +68,7 @@ function Folder({ node, trail, en }) {
 
   return (
     <main className="project-page">
-      <Garden variant="corner" />
+      <PixelFlower />
       <section className="project-hero folder-hero">
         <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
                     <nav className="crumbs" aria-label="breadcrumb">

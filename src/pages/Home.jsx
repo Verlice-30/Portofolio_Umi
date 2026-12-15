@@ -30,14 +30,33 @@ export default function Home() {
     <main>
       {/* HERO */}
       <section className="hero section" id="home">
-        <Garden variant="hero" />
-        <motion.div className="hero-content" variants={container} initial="hidden" animate="show">
+        <Garden />
+        <div className="hero-bigname" aria-hidden="true">Umi</div>
+
+        <motion.div className="hero-left" variants={container} initial="hidden" animate="show">
           <motion.p variants={item} className="eyebrow">{en ? "GRAPHIC DESIGNER / ILLUSTRATOR / COMIC ARTIST" : "DESAINER GRAFIS / ILUSTRATOR / KOMIKUS"}</motion.p>
-          <motion.h1 variants={item} className="hero-title">{en ? "Portfolio" : "Portofolio"}<span className="hero-sub">{en ? "Graphic Design & Illustration." : "Desain Grafis & Ilustrasi."}</span></motion.h1>
+          <motion.p variants={item} className="hero-hello">{en ? "Hello, I'm" : "Halo, saya"}</motion.p>
+          <motion.h1 variants={item} className="hero-title">Umi Nur<br />Jannahtillah<span className="hero-sub">{en ? "Graphic Design & Illustration." : "Desain Grafis & Ilustrasi."}</span></motion.h1>
+        </motion.div>
+
+        <motion.div className="hero-visual"
+          initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}>
+          <div className="profile-frame">
+            <img src="/images/profile-umi.jpg" alt="Umi Nur Jannahtillah" className="profile-image" />
+          </div>
+          <motion.div className="floating-label"
+            initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1, duration: 0.6 }}>
+            <motion.span className="red-dot" animate={{ opacity: [1, 0.2, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} />
+            {en ? "CREATIVE PORTFOLIO" : "PORTOFOLIO KREATIF"}
+          </motion.div>
+        </motion.div>
+
+        <motion.div className="hero-right" variants={container} initial="hidden" animate="show">
           <motion.p variants={item} className="hero-description">
             {en
-              ? "Hi! I'm Umi Nur Jannahtillah, an illustrator, comic artist, and graphic designer who loves exploring creativity through visuals and a wide range of art styles."
-              : "Halo! Saya Umi Nur Jannahtillah. Seorang ilustrator, komikus, dan desainer grafis yang senang mengeksplorasi kreativitas melalui visual dan berbagai art style."}
+              ? "I'm an illustrator, comic artist, and graphic designer who loves exploring creativity through visuals and a wide range of art styles."
+              : "Seorang ilustrator, komikus, dan desainer grafis yang senang mengeksplorasi kreativitas melalui visual dan berbagai art style."}
           </motion.p>
           <motion.div variants={item} className="hero-buttons">
             <MotionLink to="/projects" className="btn primary-btn" whileTap={{ scale: 0.96 }}>{en ? "Explore My Works" : "Lihat Karya Saya"} ↗</MotionLink>
@@ -47,22 +66,6 @@ export default function Home() {
             <span>{en ? "BASED IN BANDUNG, INDONESIA" : "BERDOMISILI DI BANDUNG, INDONESIA"}</span>
             <span>{en ? "AVAILABLE FOR CREATIVE COLLABORATION" : "TERBUKA UNTUK KOLABORASI KREATIF"}</span>
           </motion.div>
-        </motion.div>
-
-        <motion.div className="hero-visual"
-          initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: "easeOut" }}>
-          <motion.div animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}>
-            <div className="profile-frame">
-              <img src="/images/profile.jpeg" alt="Umi Nur Jannahtillah" className="profile-image" />
-            </div>
-          </motion.div>
-          <motion.div className="floating-label"
-            initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1, duration: 0.6 }}>
-            <motion.span className="red-dot" animate={{ opacity: [1, 0.2, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} />
-            {en ? "CREATIVE PORTFOLIO" : "PORTOFOLIO KREATIF"}
-          </motion.div>
-          <div className="hero-number">01 — 06</div>
         </motion.div>
       </section>
 

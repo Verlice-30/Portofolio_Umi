@@ -1,22 +1,43 @@
-// Hiasan taman: bunga-bunga lucu yang bergoyang pelan + kilau kecil. Murni dekorasi (aria-hidden).
-const PALETTES = [
-  ["#ff8fb8", "#ffe27a"], ["#ffb3c9", "#ffd166"], ["#c9a7ff", "#fff3a3"],
-  ["#ffc48a", "#fff7c2"], ["#9fe3d0", "#ffe27a"], ["#ff9bb3", "#fff3a3"],
-];
+import { useId } from "react";
 
-export function Flower({ size = 90, pal = 0, petals = 6, className = "", style }) {
-  const [p, c] = PALETTES[pal % PALETTES.length];
-  const arr = Array.from({ length: petals }, (_, i) => (360 / petals) * i);
+// Bunga lily (pink-putih, benang sari) dan bunga matahari. Murni dekorasi.
+export function Lily({ size = 110, tone = 0, className = "", style }) {
+  const id = useId().replace(/:/g, "");
+  const [a, b] = [["#fff4f8", "#f27aa8"], ["#ffffff", "#ff9ec0"], ["#fff0f6", "#d96aa0"]][tone % 3];
+  const petal = "M0 2 C-13 -12 -11 -36 0 -47 C11 -36 13 -12 0 2Z";
   return (
-    <svg className={`flower ${className}`} style={style} width={size} height={size} viewBox="-50 -50 100 100" aria-hidden="true">
+    <svg className={`flower lily ${className}`} style={style} width={size} height={size} viewBox="-50 -50 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={b} /><stop offset=".55" stopColor={a} /><stop offset="1" stopColor="#fff" /></linearGradient>
+      </defs>
       <g className="flower-spin">
-        {arr.map((a) => <ellipse key={a} cx="0" cy="-24" rx="14" ry="22" fill={p} transform={`rotate(${a})`} opacity=".95" />)}
-        <circle r="15" fill={c} />
-        <circle cx="-4" cy="-4" r="3" fill="#fff" opacity=".7" />
-        <circle cx="5" cy="3" r="1.6" fill="#e8a33a" opacity=".6" /><circle cx="-5" cy="6" r="1.4" fill="#e8a33a" opacity=".6" />
-        {/* wajah imut */}
-        <circle cx="-5" cy="-1" r="1.7" fill="#6b3a4a" /><circle cx="5" cy="-1" r="1.7" fill="#6b3a4a" />
-        <path d="M-3 4 Q0 7 3 4" fill="none" stroke="#6b3a4a" strokeWidth="1.4" strokeLinecap="round" />
+        {[30, 90, 150, 210, 270, 330].map((r) => <path key={r} d={petal} fill={`url(#${id})`} opacity=".9" transform={`rotate(${r}) scale(.92)`} stroke={b} strokeWidth=".5" strokeOpacity=".5" />)}
+        {[0, 60, 120, 180, 240, 300].map((r) => (
+          <g key={r} transform={`rotate(${r})`}>
+            <path d={petal} fill={`url(#${id})`} stroke={b} strokeWidth=".6" strokeOpacity=".6" />
+            <path d="M0 -6 L0 -34" stroke={b} strokeWidth="1" strokeLinecap="round" opacity=".55" />
+            <circle cx="-3" cy="-18" r=".9" fill={b} opacity=".7" /><circle cx="3" cy="-24" r=".9" fill={b} opacity=".7" /><circle cx="-2.5" cy="-29" r=".8" fill={b} opacity=".7" />
+          </g>
+        ))}
+        {[15, 75, 135, 195, 255, 315].map((r) => (
+          <g key={r} transform={`rotate(${r})`}><path d="M0 0 L0 -17" stroke="#e0a458" strokeWidth="1" /><ellipse cx="0" cy="-19" rx="1.9" ry="3.2" fill="#b5651d" /></g>
+        ))}
+        <circle r="2.6" fill="#c9d98a" />
+      </g>
+    </svg>
+  );
+}
+
+export function Sunflower({ size = 100, className = "", style }) {
+  const outer = Array.from({ length: 16 }, (_, i) => (360 / 16) * i);
+  return (
+    <svg className={`flower sunflower ${className}`} style={style} width={size} height={size} viewBox="-50 -50 100 100" aria-hidden="true">
+      <g className="flower-spin">
+        {outer.map((r) => <ellipse key={r} cx="0" cy="-33" rx="6" ry="15" fill="#ffc21a" transform={`rotate(${r})`} />)}
+        {outer.map((r) => <ellipse key={"i" + r} cx="0" cy="-27" rx="5.2" ry="12" fill="#ffd84d" transform={`rotate(${r + 11.25})`} />)}
+        <circle r="17" fill="#6b3d1e" />
+        <circle r="17" fill="none" stroke="#4a2810" strokeWidth="2" opacity=".6" />
+        {Array.from({ length: 22 }, (_, i) => { const a = i * 2.4, rr = 3 + (i * 0.62) % 12; return <circle key={i} cx={Math.cos(a) * rr} cy={Math.sin(a) * rr} r="1.1" fill="#a06a3c" opacity=".85" />; })}
       </g>
     </svg>
   );
@@ -25,40 +46,36 @@ export function Flower({ size = 90, pal = 0, petals = 6, className = "", style }
 export function Sparkle({ size = 22, className = "", style }) {
   return (
     <svg className={`sparkle ${className}`} style={style} width={size} height={size} viewBox="-10 -10 20 20" aria-hidden="true">
-      <path d="M0 -9 Q1 -1 9 0 Q1 1 0 9 Q-1 1 -9 0 Q-1 -1 0 -9Z" fill="#ffd166" />
+      <path d="M0 -9 Q1 -1 9 0 Q1 1 0 9 Q-1 1 -9 0 Q-1 -1 0 -9Z" fill="#ffd1e3" />
     </svg>
   );
 }
 
-const SETS = {
-  hero: [
-    { s: 150, l: "-3%", t: "6%", p: 0, d: 0 }, { s: 90, l: "44%", t: "2%", p: 2, d: 1.2 }, { s: 70, l: "6%", t: "70%", p: 4, d: .6 },
-    { s: 120, l: "88%", t: "62%", p: 1, d: 1.8 }, { s: 56, l: "52%", t: "82%", p: 3, d: 2.4 }, { s: 64, l: "93%", t: "6%", p: 5, d: .3 },
-  ],
-  corner: [
-    { s: 130, l: "-2%", t: "-10px", p: 0, d: 0 }, { s: 84, l: "14%", t: "40px", p: 3, d: 1 }, { s: 110, l: "92%", t: "-8px", p: 2, d: .5 },
-    { s: 60, l: "82%", t: "60px", p: 1, d: 1.6 },
-  ],
-};
+// jenis: l = lily, s = bunga matahari
+const HERO = [
+  { k: "l", s: 170, l: "-3%", t: "4%", tone: 0, d: 0 }, { k: "s", s: 84, l: "40%", t: "3%", d: 1.2 }, { k: "l", s: 90, l: "5%", t: "72%", tone: 1, d: .6 },
+  { k: "l", s: 150, l: "90%", t: "58%", tone: 2, d: 1.8 }, { k: "s", s: 70, l: "86%", t: "10%", d: .3 }, { k: "l", s: 70, l: "55%", t: "84%", tone: 1, d: 2.4 },
+  { k: "s", s: 62, l: "24%", t: "86%", d: 1.5 },
+];
 
-export default function Garden({ variant = "hero", className = "" }) {
+export default function Garden({ className = "" }) {
   return (
-    <div className={`garden garden-${variant} ${className}`} aria-hidden="true">
-      {SETS[variant].map((f, i) => (
-        <Flower key={i} size={f.s} pal={f.p} petals={i % 3 === 0 ? 8 : i % 3 === 1 ? 6 : 5}
-          className="garden-flower" style={{ left: f.l, top: f.t, animationDelay: `${f.d}s` }} />
-      ))}
+    <div className={`garden ${className}`} aria-hidden="true">
+      {HERO.map((f, i) => {
+        const st = { left: f.l, top: f.t, animationDelay: `${f.d}s` };
+        return f.k === "l" ? <Lily key={i} size={f.s} tone={f.tone} className="garden-flower" style={st} /> : <Sunflower key={i} size={f.s} className="garden-flower" style={st} />;
+      })}
       <Sparkle className="sp1" /><Sparkle className="sp2" size={16} /><Sparkle className="sp3" size={26} />
     </div>
   );
 }
 
-// kelopak jatuh pelan di seluruh halaman
+// kelopak jatuh pelan
 export function Petals() {
   return (
     <div className="petals" aria-hidden="true">
       {Array.from({ length: 16 }, (_, i) => (
-        <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${-(i * 1.7) % 14}s`, animationDuration: `${12 + (i % 5) * 2}s`, "--sz": `${10 + (i % 4) * 4}px`, "--hue": ["#ffb3c9", "#ffd1dc", "#ffe1a8", "#d9c4ff"][i % 4] }} />
+        <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${-(i * 1.7) % 14}s`, animationDuration: `${12 + (i % 5) * 2}s`, "--sz": `${10 + (i % 4) * 4}px`, "--hue": ["#ffc2d6", "#ffd9e4", "#ffe6ee", "#f9b4cc"][i % 4] }} />
       ))}
     </div>
   );

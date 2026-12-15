@@ -91,7 +91,7 @@ export default function VisualArchive() {
               <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" result="d" />
               <feGaussianBlur in="d" stdDeviation=".35" />
             </filter>
-            <radialGradient id="pin-g" cx="36%" cy="30%" r="75%"><stop offset="0" stopColor="#ffd1e3" /><stop offset=".35" stopColor="#f4679f" /><stop offset="1" stopColor="#c2477f" /></radialGradient>
+            <radialGradient id="pin-g" cx="36%" cy="30%" r="75%"><stop offset="0" stopColor="#ff8a8f" /><stop offset=".35" stopColor="#e0202c" /><stop offset="1" stopColor="#6d0d15" /></radialGradient>
           </defs>
         </svg>
         {ROOT.map((f, i) => (
@@ -101,9 +101,9 @@ export default function VisualArchive() {
                 <g filter="url(#rope-soft)" fill="none" strokeLinecap="round">
                   {["M20 2 C 6 40, 7 118, 20 168", "M20 2 C 34 40, 33 118, 20 168"].map((d) => (
                     <g key={d}>
-                      <path d={d} stroke="#c2477f" strokeWidth="4.6" />
-                      <path d={d} stroke="#ff7eb0" strokeWidth="3.2" />
-                      <path d={d} stroke="#fff" strokeWidth=".9" strokeDasharray="2.2 2.6" transform="translate(-.5 0)" opacity=".8" />
+                      <path d={d} stroke="#5e0b13" strokeWidth="4.6" />
+                      <path d={d} stroke="#c8222d" strokeWidth="3.2" />
+                      <path d={d} stroke="#ef5c63" strokeWidth=".9" strokeDasharray="2.2 2.6" transform="translate(-.5 0)" opacity=".8" />
                     </g>
                   ))}
                 </g>
@@ -123,7 +123,7 @@ export default function VisualArchive() {
           <path d="M26 36 L30 52 L34 36 Z" fill="#9aa0a8" /><path d="M30 36 L30 52 L34 36 Z" fill="#6a7078" />
           <circle cx="30" cy="26" r="17" fill="url(#pin-g)" />
           <ellipse cx="24" cy="18" rx="6.5" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 24 18)" />
-          <circle cx="30" cy="26" r="17" fill="none" stroke="#b0396f" strokeWidth="1" opacity=".6" />
+          <circle cx="30" cy="26" r="17" fill="none" stroke="#5a0a11" strokeWidth="1" opacity=".6" />
         </svg>
       </motion.div>
 
