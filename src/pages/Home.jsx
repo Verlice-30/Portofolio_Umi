@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import Reveal from "../components/Reveal.jsx";
-import Garden from "../components/Garden.jsx";
 import { skills, softSkills, experience } from "../data.js";
 import { useLang } from "../i18n.jsx";
 import VisualArchive from "../components/VisualArchive.jsx";
@@ -30,7 +29,6 @@ export default function Home() {
     <main>
       {/* HERO */}
       <section className="hero section" id="home">
-        <Garden />
         <div className="hero-bigname" aria-hidden="true">Umi</div>
 
         <motion.div className="hero-left" variants={container} initial="hidden" animate="show">
@@ -42,14 +40,11 @@ export default function Home() {
         <motion.div className="hero-visual"
           initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}>
-          <div className="profile-frame">
-            <img src="/images/profile-umi.jpg" alt="Umi Nur Jannahtillah" className="profile-image" />
-          </div>
-          <motion.div className="floating-label"
-            initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1, duration: 0.6 }}>
-            <motion.span className="red-dot" animate={{ opacity: [1, 0.2, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} />
-            {en ? "CREATIVE PORTFOLIO" : "PORTOFOLIO KREATIF"}
-          </motion.div>
+          <img src="/images/blossom.webp" alt="" aria-hidden="true" className="hf hf-back" />
+          <img src="/images/umi-cutout.webp" alt="Umi Nur Jannahtillah" className="profile-cutout" />
+          <img src="/images/lily.webp" alt="" aria-hidden="true" className="hf hf-lily" />
+          <img src="/images/blossom.webp" alt="" aria-hidden="true" className="hf hf-bl1" />
+          <img src="/images/blossom.webp" alt="" aria-hidden="true" className="hf hf-bl2" />
         </motion.div>
 
         <motion.div className="hero-right" variants={container} initial="hidden" animate="show">

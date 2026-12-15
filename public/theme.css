@@ -139,3 +139,19 @@ body.lt .profile-frame::before, body.lt .profile-frame::after { content: none !i
 body.lt .hero-bigname { opacity: .5; }
 body.lt .hero { background: none !important; }
 body.lt .hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: url("/images/bg-blob.jpg") center / cover no-repeat; -webkit-mask-image: linear-gradient(#000 62%, transparent 100%); mask-image: linear-gradient(#000 62%, transparent 100%); }
+
+/* ===== hero ala referensi: foto cutout di depan nama besar, bunga menimpa foto ===== */
+body.lt .hero-visual { overflow: visible; width: min(100%, 470px); justify-self: center; }
+body.lt .profile-cutout { position: relative; z-index: 2; display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 72%, transparent 100%); mask-image: linear-gradient(#000 72%, transparent 100%); filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px rgba(255,255,255,.9)); }
+body.lt .hf { position: absolute; height: auto; pointer-events: none; filter: drop-shadow(0 14px 18px rgba(200,70,120,.28)); transform-origin: 50% 60%; animation: sway 6s ease-in-out infinite; }
+body.lt .hf-back { width: 30%; left: -9%; top: 18%; z-index: 1; animation-delay: .6s; }
+body.lt .hf-lily { width: 54%; left: -38%; bottom: 4%; z-index: 3; animation-delay: 0s; }
+body.lt .hf-bl1 { width: 36%; right: -24%; top: 20%; z-index: 3; animation-delay: 1.2s; }
+body.lt .hf-bl2 { width: 30%; right: -14%; bottom: 3%; z-index: 3; animation-delay: 2s; }
+body.lt .hero-bigname { top: 38%; font-size: clamp(190px, 31vw, 450px); opacity: .6; }
+body.lt .skill-flower { width: 58px !important; height: auto !important; right: -14px; top: -22px; }
+@media (max-width: 900px) { body.lt .hero-visual { width: min(78%, 340px); } body.lt .hero-bigname { top: 36%; } }
+body.lt .hf-bl1 { width: 30%; right: -10%; top: 14%; }
+body.lt .hf-bl2 { width: 26%; right: -6%; bottom: 3%; }
+body.lt .hf-lily { width: 48%; left: -28%; bottom: 3%; }
+body.lt .hero-right { padding-left: 24px; }
