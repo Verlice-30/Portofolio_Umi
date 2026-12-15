@@ -12,7 +12,7 @@ export default function SkillCards({ skills }) {
         <motion.article key={name} className="skill-card" style={{ "--tint": TINTS[i % 4], "--rot": `${[-2.2, 1.6, -1.2, 2.2][i % 4]}deg` }}
           initial={{ opacity: 0, y: 30, rotate: 0 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.6 }}
           whileHover={{ y: -8, rotate: 0, scale: 1.03 }}>
-          <img src="/images/umi-sf-3.webp" alt="" aria-hidden="true" className="skill-flower" />
+          <img src="/images/sf-sun.webp" alt="" aria-hidden="true" className="skill-flower" />
           <span className="skill-no">0{i + 1}</span>
           <h3>{name}</h3>
           <p>{t(desc)}</p>
