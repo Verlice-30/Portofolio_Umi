@@ -4,9 +4,10 @@ import Lightbox from "./Lightbox.jsx";
 
 // Ilustrasi "bertebaran" ala referensi: kartu menyebar acak, ada yang jauh (agak blur & kecil), parallax mengikuti kursor,
 // teks besar di belakang. Klik kartu = buka file asli di lightbox.
+const lerp = (a, b, p) => a + (b - a) * p;
 const rnd = (seed) => { let s = seed * 9301 + 49297; s = (s * 233280) % 233280; return (s % 1000) / 1000; };
 
-export default function ScatterArchive({ images, title = "Illustration Archives", bgWords = ["Illustration", "Archives"] }) {
+export default function ScatterArchive({ images, title = "Illustration Archives", bgWords = ["Illustration", "Archives"], auto = false }) {
   const [lb, setLb] = useState(null);
   const [cols, setCols] = useState(3);
   const box = useRef(null);
@@ -38,6 +39,47 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
     : [[22, 9, 0.02], [92, 8, 0.3], [64, 10, 0.34], [1, 10, 0.4], [48, 9, 0.66], [86, 10, 0.72], [14, 10, 0.72], [40, 9, 1.18], [78, 9, 1.0], [6, 9, 1.1]];
   const PITCH = cols === 2 ? 5.6 : 1.5;
   const { items, height } = useMemo(() => {
+    if (auto) {
+      // Susunan otomatis (bebas, tidak kaku) untuk jumlah gambar berapa pun: tiap kartu mencoba beberapa posisi acak
+      // lalu dipilih yang paling atas, dengan jarak minimal ke kartu lain -> terkesan bertebaran tapi tidak saling tindih.
+      const r2 = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      const two = cols === 2;
+      const mx = (two ? 0.035 : 0.03) * W, my = (two ? 0.06 : 0.045) * W;
+      const placed = [];
+      const find = (w, h, seed, tries, free) => {
+        let best = null;
+        for (let k = 0; k < tries; k++) {
+          const x = 0.02 * W + r2(seed * 7.3 + k * 13.1) * (W * 0.96 - w);
+          let top = 40;
+          for (const r of placed) if (x < r.x + r.w + mx && x + w > r.x - mx) top = Math.max(top, r.y + r.h + my);
+          if (free && placed.some((r) => x < r.x + r.w + mx && x + w > r.x - mx && top > r.y - 1 && top < r.y + r.h)) continue;
+          const score = top + r2(seed * 3.7 + k * 5.9) * 0.12 * W;
+          if (!best || score < best.score) best = { x, top, score };
+        }
+        return best;
+      };
+      const list = images.map((src, i) => {
+        const far = i % 5 === 3;
+        const wp = (two ? lerp(0.36, 0.5, r2(i + 3)) : lerp(0.17, 0.27, r2(i + 3))) * (far ? 0.72 : 1);
+        const w = wp * W, h = w * (ratio[src] ?? 1.2);
+        const pos = find(w, h, i + 1, 16, false);
+        placed.push({ x: pos.x, y: pos.top, w, h });
+        return { src, i, far, w, left: pos.x, top: pos.top, rot: (r2(i + 21) - 0.5) * 9, depth: far ? 0.45 : 1.3, delay: r2(i + 5) * 2 };
+      });
+      const total = Math.max(...placed.map((r) => r.y + r.h));
+      // kartu kecil samar pengisi di celah kosong (di belakang)
+      const fills = [];
+      const nFill = two ? 5 : 9;
+      for (let k = 0; k < nFill; k++) {
+        const w = (two ? 0.2 : 0.09) * W * (0.9 + r2(k + 50) * 0.3), i = (k * 3 + 2) % images.length, h = w * (ratio[images[i]] ?? 1.2);
+        for (let t = 0; t < 60; t++) {
+          const x = 0.02 * W + r2(k * 11.3 + t * 2.7 + 90) * (W * 0.96 - w), y = 40 + r2(k * 5.1 + t * 3.3 + 120) * Math.max(10, total - h - 40);
+          const hit = placed.some((r) => x < r.x + r.w + mx * 0.6 && x + w > r.x - mx * 0.6 && y < r.y + r.h + my * 0.5 && y + h > r.y - my * 0.5);
+          if (!hit) { placed.push({ x, y, w, h }); fills.push({ src: images[i], i, far: true, fill: true, w, left: x, top: y, rot: (r2(k + 60) - 0.5) * 16, depth: 0.25, delay: r2(k + 70) * 2 }); break; }
+        }
+      }
+      return { items: [...fills, ...list], height: total + 100 };
+    }
     const out = images.map((src, i) => {
       const [l, wp, ty] = SLOTS[i % 10], far = [1, 3, 7].includes(i % 10);
       const w = (wp / 100) * W, top = (ty + Math.floor(i / 10) * PITCH) * W + 40;
@@ -49,7 +91,7 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
     });
     const all = [...fill, ...out];
     return { items: all, height: Math.max(...all.map((o) => o.top + o.w * (ratio[o.src] ?? 1.3))) + 140 };
-  }, [images, cols, W, ratio]);
+  }, [images, cols, W, ratio, auto]);
 
   // bunga matahari & daisy yang ikut "ngambang" di antara kartu
   const flowers = useMemo(() => {
