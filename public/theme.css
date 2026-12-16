@@ -342,3 +342,16 @@ body.lt .porto-tag.long:hover, body.lt .porto-tag.long:focus-within { z-index: 2
 .dkb-dust { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: radial-gradient(circle, rgba(214,196,160,.9), rgba(214,196,160,0) 70%); opacity: 0; }
 .dkb-alert { opacity: 0; transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: reduce) { .dkb > .dkb-cl { animation: none; } }
+
+/* --- bar pilihan folder: ringkas --- */
+body.lt .folder-tabs { gap: 0; padding-top: 0; padding-bottom: 4px; }
+body.lt .folder-tabgroup { flex-direction: row; align-items: center; gap: 12px; }
+body.lt .folder-tablabel { margin: 0; flex: none; font-size: 10px; letter-spacing: 1.5px; white-space: nowrap; min-width: 108px; }
+body.lt .folder-tabrow { gap: 7px; padding: 3px 2px 5px; }
+body.lt .folder-tabrow .folder-pill { padding: 5px 14px; font-size: 13px; line-height: 1.25; }
+body.lt .folder-pill.on { box-shadow: 0 2px 0 #f0c040, 0 4px 10px rgba(235,175,20,.25); }
+@media (max-width: 700px) {
+  body.lt .folder-tabgroup { flex-direction: column; align-items: stretch; gap: 0; }
+  body.lt .folder-tablabel { min-width: 0; margin: 4px 2px 0; }
+  body.lt .folder-tabrow .folder-pill { padding: 5px 13px; font-size: 12.5px; }
+}

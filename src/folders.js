@@ -39,6 +39,12 @@ for (const [k, v] of Object.entries(PORTO)) {
   CONTENT[k] = { ...(cur ?? {}), gallery: v.images.map(enc) };
 }
 
+// Postingan JN Crepes: tampil melayang seperti galeri Ilustrasi.
+{
+  const k = "Desain, Branding/Rebranding/Rebranding JN creps/Postingan";
+  if (PORTO[k]) CONTENT[k] = { scatter: true, gallery: PORTO[k].images.map(enc) };
+}
+
 // Link folder Drive asli (kualitas penuh) untuk folder yang file-nya belum/tidak semuanya dimuat di web. Sub-folder ikut link induknya.
 const D = (id) => `https://drive.google.com/drive/folders/${id}`;
 export const DRIVE = {

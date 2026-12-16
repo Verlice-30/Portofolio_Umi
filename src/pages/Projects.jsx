@@ -118,7 +118,7 @@ function Folder({ node, trail, en }) {
 
         {c?.scatter && (
           <div className="folder-block">
-            <ScatterArchive images={c.gallery} title={clean(node.name) + " Archives"} />
+            <ScatterArchive images={c.gallery} title={clean(node.name) + " Archives"} bgWords={clean(node.name) === "Ilustrasi" ? undefined : [clean(node.name), "Gallery"]} />
           </div>
         )}
 

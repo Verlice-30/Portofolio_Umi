@@ -6,7 +6,7 @@ import Lightbox from "./Lightbox.jsx";
 // teks besar di belakang. Klik kartu = buka file asli di lightbox.
 const rnd = (seed) => { let s = seed * 9301 + 49297; s = (s * 233280) % 233280; return (s % 1000) / 1000; };
 
-export default function ScatterArchive({ images, title = "Illustration Archives" }) {
+export default function ScatterArchive({ images, title = "Illustration Archives", bgWords = ["Illustration", "Archives"] }) {
   const [lb, setLb] = useState(null);
   const [cols, setCols] = useState(3);
   const box = useRef(null);
@@ -70,7 +70,7 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
 
   return (
     <div className="scatter" ref={box} style={{ height }} onPointerMove={move}>
-      <div className="scatter-bg" aria-hidden="true"><div><span>Illustration</span><span>Archives</span></div></div>
+      <div className="scatter-bg" aria-hidden="true"><div><span>{bgWords[0]}</span><span>{bgWords[1]}</span></div></div>
       {items.map((it) => (
         <motion.button key={it.src + (it.fill ? "-f" + it.left : "")} type="button" className={`scatter-card${it.far ? " far" : ""}${it.fill ? " fill" : ""}`}
           style={{ left: it.left, top: it.top, width: it.w, "--d": it.depth, "--r": `${it.rot}deg`, zIndex: it.fill ? 0 : it.far ? 1 : 2 }}
