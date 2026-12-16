@@ -5,7 +5,7 @@ import { ROOT, find, isPass, deepPath } from "../folders.js";
 import Flipbook from "../components/Flipbook.jsx";
 import ScatterArchive from "../components/ScatterArchive.jsx";
 import Lightbox from "../components/Lightbox.jsx";
-import PixelFlower from "../components/PixelFlower.jsx";
+import DuckBuilder from "../components/DuckBuilder.jsx";
 import { useLang } from "../i18n.jsx";
 
 // Penelusur folder: tampilannya hanya folder yang disusun di Drive; masuk ke folder untuk melihat isi/sub-folder.
@@ -33,18 +33,14 @@ export default function Projects() {
 const clean = (s) => s.replace(/,/g, " &");
 
 // folder berisi buku (GSM, Book, booklet) tampil sebagai buku, bukan sebagai pilihan tab
-const bookOf = (k) => (k.content?.book && !k.kids.length ? { name: k.name, slug: k.slug, book: k.content.book }
-  : !k.content && k.kids.length === 1 && k.kids[0].content?.book && !k.kids[0].kids.length
-    ? { name: k.kids[0].name === "Book" ? k.name : k.kids[0].name, slug: k.slug, book: k.kids[0].content.book } : null);
-
-
+const bookOf = (k) => (k.content?.book && !k.kids.length ? { name: k.name, slug: k.slug, book: k.content.book } : null);
 
 function Folder({ node, trail, en }) {
   const [lb, setLb] = useState(null);
   const all = node ? node.kids : ROOT;
   // folder berisi buku (GSM, Book, booklet) langsung tampil sebagai buku di folder induknya, tanpa masuk lagi
-  // folder pembungkus yang isinya hanya satu folder buku ikut dilebur: yang muncul langsung bukunya
-  const bookKids = all.map(bookOf).filter(Boolean);
+  // folder pembungkus (mis. Revisual Reventive, Fonto font) tetap jadi pilihan pill; di dalamnya baru muncul bukunya
+  const bookKids = all.map(bookOf).filter(Boolean).map((b) => (b.name === "Book" && node ? { ...b, name: node.name } : b));
   const kids = all.filter((k) => !bookOf(k));
   const c = node?.content;
   const title = node ? clean(node.name) : en ? "Works." : "Karya.";
@@ -56,7 +52,7 @@ function Folder({ node, trail, en }) {
   // Pilihan folder = baris tab di atas (satu baris per tingkat), jadi pindah folder cukup klik tanpa menutup/kembali.
   const rows = [];
   trail.forEach((t, i) => {
-    if (isPass(t) || !i) return; // folder induk sudah ada di tag beranda, jadi nggak dibikin pill
+    if (!i) return; // folder induk sudah ada di tag beranda, jadi nggak dibikin pill
     const parent = i ? trail[i - 1] : null;
     const sibs = (parent ? parent.kids : ROOT).filter((k) => !bookOf(k));
     const items = sibs.map((k) => ({ key: k.slug, label: clean(k.name), active: k === t, to: urlOf([...here.slice(0, i), ...deepPath(k)]) }));
@@ -68,8 +64,8 @@ function Folder({ node, trail, en }) {
 
   return (
     <main className="project-page">
-      <PixelFlower />
       <section className="project-hero folder-hero">
+        <DuckBuilder />
         <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
                     <nav className="crumbs" aria-label="breadcrumb">
             <Link to="/#archive">{en ? "Visual Archive" : "Arsip Visual"}</Link>

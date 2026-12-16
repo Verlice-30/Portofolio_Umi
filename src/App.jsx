@@ -59,8 +59,8 @@ export default function App() {
   return (
     <>
       <motion.div className="progress" style={{ scaleX }} />
-      {isHome && <Petals />}
-      {isHome && <Bees />}
+      <Petals />
+      <Bees />
       <Navbar />
       <AnimatePresence
         mode="wait"
