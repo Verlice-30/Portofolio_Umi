@@ -11,10 +11,10 @@ export default function SlideHeading({ eyebrow, plain, accent }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const p = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.6 });
   const a = (v) => (calm ? 0 : v * k);
-  const x1 = useTransform(p, [0, 0.4, 1], [a(300), 0, a(-60)]);
-  const x2 = useTransform(p, [0, 0.4, 1], [a(520), 0, a(-90)]);
-  const xe = useTransform(p, [0, 0.4, 1], [a(180), 0, a(-35)]);
-  const o = useTransform(p, [0, 0.22, 0.7, 1], [0, 1, 1, 0.35]);
+  const x1 = useTransform(p, [0, 0.4, 1], [a(300), 0, 0]);
+  const x2 = useTransform(p, [0, 0.4, 1], [a(520), 0, 0]);
+  const xe = useTransform(p, [0, 0.4, 1], [a(180), 0, 0]);
+  const o = useTransform(p, [0, 0.22, 1], [0, 1, 1]);
   return (
     <div ref={ref} className="section-heading slide-heading">
       <motion.p className="eyebrow" style={{ x: xe, opacity: o }}>{eyebrow}</motion.p>

@@ -295,8 +295,8 @@ body.lt .slide-heading h2 span.slide-accent { color: var(--red); font-style: ita
 body.lt .slide-heading h2 span.slide-plain { color: inherit; font-style: normal; font-family: inherit; font-weight: inherit; }
 
 /* ===== keluarga bebek di bawah About ===== */
-.about-main { display: flex; flex-direction: column; }
-.ducks { position: relative; width: 100%; max-width: 560px; height: 125px; margin-top: auto; padding-top: 10px; overflow: hidden; pointer-events: none; }
+.about-main { display: flex; flex-direction: column; min-width: 0; }
+.ducks { position: relative; width: 100%; height: 125px; margin-top: auto; padding-top: 10px; overflow: hidden; pointer-events: none; }
 .ducks .duck { position: absolute; left: 0; top: 0; display: block; transform-origin: 50% 100%; will-change: transform; user-select: none; filter: drop-shadow(0 2px 2px rgba(150,110,0,.22)); }
 .ducks .duck-heart { position: absolute; left: 0; top: 0; z-index: 6; transform-origin: 50% 100%; will-change: transform, opacity; }
 @media (max-width: 900px) { .about-main .ducks { margin-top: 26px; } }

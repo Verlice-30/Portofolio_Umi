@@ -3,10 +3,10 @@ import { useEffect, useRef } from "react";
 /* Induk bebek + 4 anak: jalan masuk, berkumpul, induk mencium anak satu-satu, lalu jalan pergi. Satu siklus ~27 dtk. */
 const MH = 84, CH = 50;                 // tinggi tampil (px) pada skala 1
 const MW = MH * 300 / 415, CW = CH * 170 / 257;
-const T = { walk: 5.4, gather: 7.2, kiss0: 9.6, kissLen: 2.7, rest: 1.2, out: 4.6 };
+const T = { walk: 5.4, gather: 7.2, kiss0: 9.6, kissLen: 2.7, rest: 1.2, out: 6.4 };
 T.kissEnd = T.kiss0 + 4 * T.kissLen;
 T.outStart = T.kissEnd + T.rest;
-T.total = T.outStart + T.out + 0.8;
+T.total = T.outStart + T.out + 0.6;
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const eo = (p) => Math.sin(clamp(p) * Math.PI / 2);
@@ -16,7 +16,7 @@ const lerp = (a, b, p) => a + (b - a) * p;
 
 function layout(W) {
   const s = Math.min(1, W / 430);
-  const mx = Math.min(Math.max(W * 0.38, 135 * s), W - 185 * s);
+  const mx = 165 * s;   // kelompok dekat tepi kiri layar
   return { s, mx };
 }
 
@@ -28,9 +28,17 @@ export default function DuckFamily() {
     const root = box.current;
     if (!root) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W = root.clientWidth, H = root.clientHeight;
-    const ro = new ResizeObserver(() => { W = root.clientWidth; H = root.clientHeight; });
-    ro.observe(root);
+    let W = 0, H = 0;
+    const fit = () => {   // bentangkan panggung sampai tepi kiri-kanan layar
+      root.style.marginLeft = "0px"; root.style.width = "auto";
+      const r = root.getBoundingClientRect();
+      root.style.marginLeft = `${-r.left}px`; root.style.width = `${document.documentElement.clientWidth}px`;
+      W = root.clientWidth; H = root.clientHeight;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(root.parentElement);
+    window.addEventListener("resize", fit);
     let raf = 0, visible = false, t0 = 0, last = 0, clock = 0;
 
     const put = (el, x, y, rot, flip, w, h, sc = 1) => {   // w,h = ukuran dasar; sc = skala layar
@@ -45,12 +53,13 @@ export default function DuckFamily() {
       const spot = [78, 104, 130, 156].map((d) => mx + d * s);
       const kissX = mx + 42 * s;
       const queue = [1, 2, 3, 4].map((i) => mx - 29 * s * i);
-      const startX = -50 * s, exitX = W + 60 * s;
+      const startX = -50 * s, outX = -250 * s;
 
       // ---- induk ----
-      let mxp = mx, mMove = 0;
+      let mxp = mx, mMove = 0, mFlip = 1;
       if (t < T.walk) { mxp = lerp(startX, mx, eo(t / T.walk)); mMove = 1 - clamp((t - T.walk * 0.6) / (T.walk * 0.4)); }
-      else if (t > T.outStart + 0.9) { const p = (t - T.outStart - 0.9) / (T.out - 0.9); mxp = lerp(mx, exitX, ei(p)); mMove = 1; }
+      else if (t > T.outStart + 0.6) { const p = (t - T.outStart - 0.6) / (T.out - 1.0); mxp = lerp(mx, outX, ei(p)); mMove = 1; mFlip = -1; }
+      else if (t > T.outStart + 0.3) mFlip = -1;
       // condong ke depan saat mencium
       let lean = 0, leanX = 0, heart = null;
       if (t >= T.kiss0 && t < T.kissEnd) {
@@ -60,7 +69,7 @@ export default function DuckFamily() {
         if (u > 1.0 && u < 2.1) heart = { k, p: (u - 1.0) / 1.1 };
       }
       const wob = Math.sin(clock * 2 * Math.PI * 1.9);
-      put(els.current.m, mxp, gy - Math.abs(wob) * 2.2 * s * mMove, (wob * 4.5 * mMove + lean * 8), 1, MW, MH, s);
+      put(els.current.m, mxp, gy - Math.abs(wob) * 2.2 * s * mMove, (wob * 4.5 * mMove + lean * 8), mFlip, MW, MH, s);
       els.current.m.style.zIndex = 2;
 
       // ---- anak ----
@@ -91,13 +100,13 @@ export default function DuckFamily() {
             else if (u < 2.0) { x = kissX; y = gy; }
             else { const p = (u - 2.0) / 0.7; x = lerp(kissX, rx, eio(p)); y = lerp(gy, ry, eio(p)); move = p < 1 ? 1 : 0; flip = p < 0.88 ? -1 : 1; }
           }
-        } else if (t < T.outStart + 0.1 * i) {
+        } else if (t < T.outStart + 0.6 + 0.12 * i) {
           x = spotX; y = gy + (i % 2 ? 5 * s : 0); flip = 1;
           const hop = Math.max(0, Math.sin((t - T.kissEnd + i * 0.15) * 7));
           y -= hop * 4 * s * (t < T.kissEnd + 0.8 ? 1 : 0);
         } else {
-          const p = clamp((t - T.outStart - 0.1 * i) / (T.out - 0.2));
-          x = lerp(spotX, exitX, ei(p)); y = gy + (i % 2 ? 5 * s : 0); flip = -1; move = p > 0 ? 1 : 0;
+          const p = clamp((t - T.outStart - 0.6 - 0.12 * i - 0.25 * (i + 1)) / (T.out - 1.0));
+          x = lerp(mx, outX, ei(p)) + (spotX - mx); y = gy + (i % 2 ? 5 * s : 0); flip = 1; move = p > 0 ? 1 : 0;
         }
         if (t >= T.gather && t < T.outStart && flip === 1 && x === spotX) { /* diam: hadap induk */ }
         const f = 3.2 + i * 0.25, w = Math.sin(clock * 2 * Math.PI * f + i * 1.3);
@@ -132,7 +141,7 @@ export default function DuckFamily() {
     }
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.05 });
     io.observe(root);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); window.removeEventListener("resize", fit); };
   }, []);
 
   const ref = (k) => (el) => { if (el) els.current[k] = el; };
