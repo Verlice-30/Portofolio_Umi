@@ -355,3 +355,14 @@ body.lt .folder-pill.on { box-shadow: 0 2px 0 #f0c040, 0 4px 10px rgba(235,175,2
   body.lt .folder-tablabel { min-width: 0; margin: 4px 2px 0; }
   body.lt .folder-tabrow .folder-pill { padding: 5px 13px; font-size: 12.5px; }
 }
+
+/* halaman /projects: pilihan folder utama */
+body.lt .root-folders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1000px; margin: 8px auto 40px; padding: 0 20px; }
+body.lt .root-folder { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 22px; background: #fff; border: 2px dashed #ffe3a0; border-radius: 24px; color: #4a3600; text-decoration: none; box-shadow: 0 6px 0 #f6dc8a, 0 14px 28px rgba(235,175,20,.16); transition: transform .25s, box-shadow .25s; }
+body.lt .root-folder:hover { transform: translateY(-4px); box-shadow: 0 10px 0 #f0c040, 0 20px 34px rgba(235,175,20,.24); }
+body.lt .root-no { font: 600 13px var(--font-display); color: #d99a00; letter-spacing: 2px; }
+body.lt .root-folder h3 { margin: 0; font-size: 26px; line-height: 1.15; color: #3d3626; }
+body.lt .root-folder ul { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+body.lt .root-folder li { font-size: 12.5px; color: #8a7b55; background: #fff8e1; border: 1px solid #f3e4b4; border-radius: 999px; padding: 3px 11px; }
+body.lt .root-go { margin-top: auto; font-weight: 800; font-size: 13px; color: #d99a00; letter-spacing: .5px; }
+@media (max-width: 800px) { body.lt .root-folders { grid-template-columns: 1fr; gap: 16px; } body.lt .root-folder h3 { font-size: 23px; } }
