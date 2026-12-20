@@ -390,7 +390,7 @@ body.lt .cv-grid img { width: 100%; height: 100%; object-fit: cover; display: bl
 /* rule book 3D */
 body.lt .rb-pos { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
 body.lt .rb-pn { box-sizing: border-box; }
-body.lt .rb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: inset 0 0 0 .5px rgba(90,60,20,.28); }
+body.lt .rb-face { position: absolute; inset: -1px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 body.lt .rb-back { transform: rotateY(180deg); }
 body.lt .rb-twine { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: none; overflow: visible; filter: drop-shadow(0 1.5px 1.2px rgba(60,40,10,.45)); }
 body.lt .rb-twine .tw { stroke: #c9a56a; stroke-width: 2.4; }
@@ -412,3 +412,12 @@ body.lt .cs-hint { text-align: center; color: #a08a4a; font-size: .8rem; margin:
 
 /* animasi tali rami dibuka: simpul ditarik -> loop mengendur -> tali meluncur lepas -> hilang */
 body.lt .rb-twine.gone { opacity: 0; visibility: hidden; animation: none; }
+
+body.lt .lb-zoom { overflow: hidden; border-radius: 12px; max-width: 92vw; max-height: 78vh; display: grid; place-items: center; user-select: none; -webkit-user-select: none; }
+body.lt .lb-zoom img { max-width: 92vw; max-height: 78vh; object-fit: contain; transform-origin: center; will-change: transform; }
+body.lt .lb-tools { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; font: 700 13px Nunito, sans-serif; color: #4a3600; }
+body.lt .lb-tools button { min-width: 40px; height: 36px; padding: 0 12px; border-radius: 999px; border: 2px solid #ffd45c; background: #fffdf5; color: #4a3600; font: inherit; font-size: 16px; cursor: pointer; }
+body.lt .lb-tools button:disabled { opacity: .4; cursor: default; }
+body.lt .lb-tools span { min-width: 48px; text-align: center; }
+body.lt .lightbox .lb-tools button { position: static; width: auto; height: 36px; padding: 0 12px; font-size: 16px; border: 2px solid #ffd45c; background: #fffdf5; }
+body.lt .lightbox .lb-tools button:hover:not(:disabled) { background: #ffd45c; }

@@ -24,7 +24,7 @@ export const CONTENT = {
   "Game/Game/Board Game Math Survival camp/Card/silver card": { cards3d: true, gallery: pages("Game/Game/Board Game Math Survival camp/Card/silver card", 31) },
   "Game/Game/Board Game Math Survival camp/Card/card tambahan": { cards3d: true, gallery: pages("Game/Game/Board Game Math Survival camp/Card/card tambahan", 6) },
   "Game/Game/Board Game Math Survival camp/Pion": { stack: true, ratio: 1400 / 990, gallery: pages("Game/Game/Board Game Math Survival camp/Pion", 5) },
-  "Game/Game/Board Game Math Survival camp/Rule Book": { rulebook: { base: enc("/portfolio/Game/Game/Board Game Math Survival camp/Rule Book/3d") } },
+  "Game/Game/Board Game Math Survival camp/Rule Book": { gallery: pages("Game/Game/Board Game Math Survival camp/Rule Book", 2), rulebook: { base: enc("/portfolio/Game/Game/Board Game Math Survival camp/Rule Book/3d") } },
   "Game/Game/Board Game Math Survival camp/Box": { model: { w: 1, h: 1, d: 827 / 2962, edge: "#2f4a1f", start: { rx: 38, ry: -35 }, fit: 1.05, faces: { front: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/atas.webp"), back: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/bawah.webp"), left: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/kiri.webp"), right: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/kanan.webp"), up: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/belakang.webp"), down: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/depan.webp") } } },
   "Game/Game/Board Game Math Survival camp/board": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/board", 2),
     // papan 5 mm (asumsi sisi 40 cm → tebal 1,25% dari sisi)
