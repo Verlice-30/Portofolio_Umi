@@ -118,6 +118,40 @@ function Folder({ node, trail, en }) {
           </div>
         ))}
 
+        {c?.webtoon && (() => {
+          const w = c.webtoon;
+          return (
+            <div className="folder-block">
+              <article className="wt-card" style={{ "--wt": w.tone, "--wt-ink": w.ink }}>
+                <div className="wt-head">
+                  <img className={"wt-cover" + (w.round ? " round" : "")} src={w.cover} alt={w.title} />
+                  <div className="wt-meta">
+                    <p className="wt-genres">{w.genres.map((g) => <span key={g}>{g}</span>)}</p>
+                    <h2>{w.title}</h2>
+                    <p className="wt-by">{w.creator}{w.verified && <i className="wt-ok" title="Verified" />}</p>
+                    {w.role && <p className="wt-role">{en ? "My part" : "Peran gue"}: {w.role}</p>}
+                  </div>
+                </div>
+                <div className="wt-body">
+                  <p className="wt-syn">{w.synopsis}</p>
+                  <a className="wt-btn" href={w.url} target="_blank" rel="noopener noreferrer">{en ? "Read on" : "Baca di"} {w.platform} ↗</a>
+                </div>
+              </article>
+            </div>
+          );
+        })()}
+
+        {c?.reader && c.gallery && (
+          <div className="folder-block">
+            <div className="wt-reader">
+              {c.gallery.map((src, i) => (
+                <img key={src} src={src} alt={`${clean(node.name)} ${i + 1}`} loading="lazy" onClick={() => setLb(i)} />
+              ))}
+            </div>
+            <Lightbox images={lbImages} index={lb} setIndex={setLb} title={clean(node.name)} />
+          </div>
+        )}
+
         {c?.book && (
           <div className="folder-block">
             <Flipbook pages={c.book.pages} title={clean(node.name)} ratio={c.book.ratio} />
@@ -161,7 +195,7 @@ function Folder({ node, trail, en }) {
           </div>
         )}
 
-        {c?.gallery && !c.scatter && !c.stack && (
+        {c?.gallery && !c.scatter && !c.stack && !c.reader && (
           <div className="folder-block">
             <h2>{en ? "FILES" : "ISI FOLDER"} · {c.gallery.length}</h2>
             <div className="detail-gallery">
