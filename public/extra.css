@@ -7,12 +7,12 @@
 .gallery-card { display: block; }
 .navbar { transition: padding .3s ease; }
 .navbar.scrolled { padding-top: 14px; padding-bottom: 14px; }
-.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--red);
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ffe08a, #ffc83d, #ffe9a8); transform: scaleX(0);
   transform-origin: 0 50%; z-index: 2000; }
 
 /* Tirai transisi antar halaman */
-.curtain { position: fixed; inset: 0; z-index: 3000; background: var(--red); pointer-events: none; }
-.curtain-dark { z-index: 2999; background: var(--red-dark); }
+.curtain { position: fixed; inset: 0; z-index: 3000; background: #fff; pointer-events: none; }
+.curtain-dark { z-index: 2999; background: #fff3cc; }
 
 /* =====================================
    FONT: Playfair Display (judul) + DM Sans (teks)
