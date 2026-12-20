@@ -394,7 +394,7 @@ body.lt .rb-face { position: absolute; inset: 0; backface-visibility: hidden; -w
 body.lt .rb-back { transform: rotateY(180deg); }
 body.lt .rb-twine { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: none; overflow: visible; filter: drop-shadow(0 1.5px 1.2px rgba(60,40,10,.45)); }
 body.lt .rb-twine .tw { stroke: #c9a56a; stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .9s ease-in; }
-body.lt .rb-twine .tw-bow { transition: opacity .5s ease .25s, transform .9s ease-in; transform-origin: 50px 60px; }
+body.lt .rb-twine .tw-bow { transition: opacity .5s ease .25s, transform .9s ease-in; transform-origin: 50px 40px; }
 body.lt .rb-twine.off .tw { stroke-dashoffset: 1; }
 body.lt .rb-twine.off .tw-bow { opacity: 0; transform: translateY(-14px) rotate(-18deg) scale(.7); }
 body.lt .rb-twine.off { transition: opacity .3s ease 1s; opacity: 0; }

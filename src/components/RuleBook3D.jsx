@@ -1,30 +1,30 @@
 import { useEffect, useRef, useState } from "react";
 
 // Rule book 3D: terlipat & diikat tali rami -> klik: tali lepas -> klik: lipatan terbuka -> lembar bisa diputar & dibalik.
-// Lembar 4 kolom x 2 baris. Lipat: baris bawah ke belakang, lalu kolom zig-zag (akordeon).
+// Lembar 4 kolom x 3 baris. Lipat: 3 baris ke bawah (akordeon: baris 2 ke belakang, baris 3 ke belakang lagi), lalu 4 kolom ke samping (akordeon).
 const G = 0.6; // jarak antar lapisan kertas (px)
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const COL = { 1: [1, 1], 2: [-1, -1], 3: [1, 1] }; // [arah putar, arah offset]
 
 export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true, start = { rx: 42, ry: -8 } }) {
   const stage = useRef(null), rot = useRef(null), pos = useRef(null), obj = useRef(null);
-  const S = useRef({ rx: start.rx, ry: start.ry, v: { r: 1, c1: 1, c2: 1, c3: 1 }, drag: null, moved: 0, run: 0 });
+  const S = useRef({ rx: start.rx, ry: start.ry, v: { r: 1, s: 1, c1: 1, c2: 1, c3: 1 }, drag: null, moved: 0, run: 0 });
   const dims = useRef({ pw: 100, ph: 140, fs: 1 });
   const [box, setBox] = useState({ w: 600, h: 440 });
   const [phase, setPhase] = useState("tied"); // tied | untied | opening | open | closing
   const ph_ = useRef("tied"); const setP = (p) => { ph_.current = p; setPhase(p); };
 
   const sheetW = Math.min(box.w * 0.9, box.h * 1.3);
-  const pw = sheetW / 4, ph = sheetW / ratio / 2;
+  const pw = sheetW / 4, ph = sheetW / ratio / 3;
   const fs = Math.max(1, (0.66 * Math.min(box.w, box.h)) / ph);
   dims.current = { pw, ph, fs };
 
   const layout = () => {
     const { pw, ph, fs } = dims.current, v = S.current.v;
-    const fold = (v.r + v.c1 + v.c2 + v.c3) / 4;
-    const cx = pw * (0.5 + 1.5 * (1 - (v.c1 + v.c2 + v.c3) / 3)), cy = ph * (0.5 + 0.5 * (1 - v.r));
+    const fold = (v.r + v.s + v.c1 + v.c2 + v.c3) / 5;
+    const cx = pw * (0.5 + 1.5 * (1 - (v.c1 + v.c2 + v.c3) / 3)), cy = (ph * (1 + (1 - v.r) * (1 + (1 - v.s)))) / 2;
     pos.current.style.transform = `scale(${1 + (fs - 1) * fold}) translate3d(${-cx}px,${-cy}px,0)`;
-    for (const k of ["r", "c1", "c2", "c3"]) obj.current.style.setProperty("--" + k, v[k]);
+    for (const k of ["r", "s", "c1", "c2", "c3"]) obj.current.style.setProperty("--" + k, v[k]);
   };
   const turn = () => { const s = S.current; rot.current.style.transform = `rotateX(${s.rx}deg) rotateY(${s.ry}deg)`; };
 
@@ -57,14 +57,14 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
     if (ph_.current !== "untied") return;
     const id = ++S.current.run; setP("opening");
     view(S.current.rx > 20 ? 38 : S.current.rx, near(S.current.ry, 0), 700);
-    await tween("r", 0, 800, id); await tween("c1", 0, 600, id); await tween("c2", 0, 600, id); await tween("c3", 0, 600, id);
+    await tween("r", 0, 800, id); await tween("s", 0, 800, id); await tween("c1", 0, 600, id); await tween("c2", 0, 600, id); await tween("c3", 0, 600, id);
     if (S.current.run === id) setP("open");
   };
   const close = async () => {
     if (ph_.current !== "open") return;
     const id = ++S.current.run; setP("closing");
     view(start.rx, near(S.current.ry, 0) + start.ry, 900);
-    await tween("c3", 1, 500, id); await tween("c2", 1, 500, id); await tween("c1", 1, 500, id); await tween("r", 1, 700, id);
+    await tween("c3", 1, 500, id); await tween("c2", 1, 500, id); await tween("c1", 1, 500, id); await tween("s", 1, 700, id); await tween("r", 1, 700, id);
     if (S.current.run === id) setP("untied");
   };
   const retie = () => { if (ph_.current === "untied") setP("tied"); };
@@ -83,6 +83,7 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
   const panel = (r, c) => {
     const st = { width: pw, height: ph, position: "absolute", transformOrigin: "0 0", transformStyle: "preserve-3d" };
     if (r === 1 && c === 0) { st.left = 0; st.top = ph; st.transform = `rotateX(calc(var(--r) * -180deg)) translateZ(calc(var(--r) * ${7 * G}px))`; }
+    else if (r === 2 && c === 0) { st.left = 0; st.top = ph; st.transform = `rotateX(calc(var(--s) * 180deg)) translateZ(calc(var(--s) * ${-7 * G}px))`; }
     else if (c > 0) { const [a, o] = COL[c]; st.left = pw; st.top = 0; st.transform = `rotateY(calc(var(--c${c}) * ${a * 180}deg)) translateZ(calc(var(--c${c}) * ${o * G}px))`; }
     else { st.left = 0; st.top = 0; }
     const img = (u) => `url("${u}") center / 100% 100% no-repeat`;
@@ -92,6 +93,7 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
         <div className="rb-face rb-back" style={{ background: img(`${base}/b-${r}${3 - c}.webp`) }} />
         {c < 3 && panel(r, c + 1)}
         {r === 0 && c === 0 && panel(1, 0)}
+        {r === 1 && c === 0 && panel(2, 0)}
       </div>
     );
   };
@@ -102,16 +104,16 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
   const mainLabel = phase === "tied" ? (en ? "Untie" : "Lepas tali") : phase === "untied" ? (en ? "Unfold" : "Buka lipatan") : phase === "open" ? (en ? "Fold" : "Lipat lagi") : "…";
 
   const Twine = ({ back }) => (
-    <svg className={"rb-twine" + (phase !== "tied" ? " off" : "")} style={{ width: pw, height: ph, transform: back ? `rotateY(180deg) translateZ(${7 * G + 2}px)` : "translateZ(2px)" }} viewBox="0 0 100 142" overflow="visible">
+    <svg className={"rb-twine" + (phase !== "tied" ? " off" : "")} style={{ width: pw, height: ph, transform: back ? `rotateY(180deg) translateZ(${14 * G + 2}px)` : "translateZ(2px)" }} viewBox="0 0 100 95" overflow="visible">
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path className="tw" pathLength="1" d="M50 -3 L50 145" />
-        <path className="tw" pathLength="1" d="M-3 60 L103 60" />
+        <path className="tw" pathLength="1" d="M50 -3 L50 98" />
+        <path className="tw" pathLength="1" d="M-3 40 L103 40" />
         {!back && <g className="tw-bow">
-          <path className="tw" pathLength="1" d="M50 60 C28 26 6 38 24 56 C34 66 46 62 50 60" />
-          <path className="tw" pathLength="1" d="M50 60 C72 26 94 38 76 56 C66 66 54 62 50 60" />
-          <path className="tw" pathLength="1" d="M50 60 C56 82 64 98 78 110" />
-          <path className="tw" pathLength="1" d="M50 60 C44 82 40 100 34 114" />
-          <circle cx="50" cy="60" r="3.2" fill="#b9935a" stroke="none" />
+          <path className="tw" pathLength="1" d="M50 40 C28 17 6 25 24 37 C34 44 46 41 50 40" />
+          <path className="tw" pathLength="1" d="M50 40 C72 17 94 25 76 37 C66 44 54 41 50 40" />
+          <path className="tw" pathLength="1" d="M50 40 C56 55 64 65 78 73" />
+          <path className="tw" pathLength="1" d="M50 40 C44 55 40 67 34 76" />
+          <circle cx="50" cy="40" r="3.2" fill="#b9935a" stroke="none" />
         </g>}
       </g>
     </svg>
