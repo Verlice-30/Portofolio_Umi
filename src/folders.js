@@ -24,7 +24,7 @@ export const CONTENT = {
   "Game/Game/Board Game Math Survival camp/Card/silver card": { gallery: pages("Game/Game/Board Game Math Survival camp/Card/silver card", 31) },
   "Game/Game/Board Game Math Survival camp/Card/card tambahan": { gallery: pages("Game/Game/Board Game Math Survival camp/Card/card tambahan", 6) },
   "Game/Game/Board Game Math Survival camp/Pion": { gallery: pages("Game/Game/Board Game Math Survival camp/Pion", 5) },
-  "Game/Game/Board Game Math Survival camp/Box/board": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/board", 1) },
+  "Game/Game/Board Game Math Survival camp/Box/board": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/board", 2) },
   "Game/Game/Board Game Math Survival camp/Box/box bagian atas/tutup": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box bagian atas/tutup", 6) },
   "Game/Game/Board Game Math Survival camp/Box/box bagian bawah": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box bagian bawah", 3) },
   "Game/Game/Board Game Math Survival camp/Box/box revisi": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box revisi", 7) },
