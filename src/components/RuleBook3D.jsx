@@ -6,18 +6,51 @@ const G = 0.6; // jarak antar lapisan kertas (px)
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const COL = { 1: [1, 1], 2: [-1, -1], 3: [1, 1] }; // [arah putar, arah offset]
 
+const cl = (x) => Math.max(0, Math.min(1, x));
+const sg = (t, a, b) => cl((t - a) / (b - a));
+const UNTIE_MS = 3400;
+
+// Tali: simpul longgar -> tali ditarik -> pita mengecil -> simpul terbuka -> tali kendur & ditarik lepas.
 function Twine({ back, pw, ph, phase }) {
+  const R = useRef({});
+  const draw = (t) => {
+    const r = R.current; if (!r.v) return;
+    const set = (el, o) => { if (el) for (const k in o) el.setAttribute(k, o[k]); };
+    const lf = 1 - ease(sg(t, 0.14, 0.52)), p = ease(sg(t, 0.0, 0.42)), q = ease(sg(t, 0.06, 0.42));
+    const kn = ease(sg(t, 0.22, 0.5)), kOff = ease(sg(t, 0.5, 0.64));
+    const sag = ease(sg(t, 0.46, 0.72)), u = ease(sg(t, 0.62, 1)), fade = 1 - sg(t, 0.93, 1);
+    const f = (n) => n.toFixed(2);
+    const L = (s) => `M50 40 C${f(50 - 22 * lf * s)} ${f(40 - 23 * lf)} ${f(50 - 44 * lf * s)} ${f(40 - 15 * lf)} ${f(50 - 26 * lf * s)} ${f(40 - 3 * lf)} C${f(50 - 16 * lf * s)} ${f(40 + 4 * lf)} ${f(50 - 4 * lf * s)} ${f(40 + 1 * lf)} 50 40`;
+    set(r.l1, { d: L(1), opacity: lf > 0.03 ? 1 : 0 });
+    set(r.l2, { d: L(-1), opacity: lf > 0.03 ? 1 : 0 });
+    const tail = 1 - sg(t, 0.6, 0.9) * 0.0;
+    set(r.t1, { d: `M50 40 C${f(56 + 4 * p)} ${f(55 + 5 * p)} ${f(64 + 10 * p)} ${f(65 + 9 * p)} ${f(78 + 22 * p)} ${f(73 + 14 * p)}`, opacity: fade * tail });
+    set(r.t2, { d: `M50 40 C${f(44 - 3 * q)} ${f(55 + 3 * q)} ${f(40 - 7 * q)} ${f(67 + 6 * q)} ${f(34 - 12 * q)} ${f(76 + 12 * q)}`, opacity: fade * tail });
+    set(r.knot, { r: f(3.2 + 2.4 * kn), opacity: (1 - kOff) * (1 - 0.35 * kn), cx: 50, cy: 40 });
+    const dh = `M-3 40 Q50 ${f(40 + 12 * sag)} 103 40`, dv = `M50 -3 Q${f(50 + 9 * sag)} 47 50 98`;
+    set(r.h, { d: dh, "stroke-dasharray": `${f(1 - 0 * u)} 3`, "stroke-dashoffset": f(-u), opacity: fade, transform: `translate(0 ${f(8 * u)})` });
+    set(r.v, { d: dv, "stroke-dasharray": `${f(1 - u)} 3`, "stroke-dashoffset": 0, opacity: fade, transform: `translate(${f(5 * u)} 0)` });
+    if (r.bow) r.bow.setAttribute("transform", `rotate(${f(-4 * Math.sin(Math.min(1, t * 3.2) * Math.PI))} 50 40)`);
+  };
+  useEffect(() => {
+    if (phase === "tied") { draw(0); return; }
+    if (phase !== "untying") return;
+    let raf, t0 = performance.now();
+    const step = (now) => { const t = cl((now - t0) / UNTIE_MS); draw(t); if (t < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [phase]);
   return (
-  <svg className={"rb-twine" + (phase === "tied" ? "" : phase === "untying" ? " off" : " gone")} style={{ width: pw, height: ph, transform: back ? `rotateY(180deg) translateZ(${14 * G + 2}px)` : "translateZ(2px)" }} viewBox="0 0 100 95" overflow="visible">
+  <svg className={"rb-twine" + (phase === "tied" || phase === "untying" ? "" : " gone")} style={{ width: pw, height: ph, transform: back ? `rotateY(180deg) translateZ(${14 * G + 2}px)` : "translateZ(2px)" }} viewBox="0 0 100 95" overflow="visible">
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path className="tw tw-v" pathLength="1" d="M50 -3 L50 98" />
-      <path className="tw tw-h" pathLength="1" d="M-3 40 L103 40" />
-      {!back && <g className="tw-bow">
-        <path className="tw tw-l1" pathLength="1" d="M50 40 C28 17 6 25 24 37 C34 44 46 41 50 40" />
-        <path className="tw tw-l2" pathLength="1" d="M50 40 C72 17 94 25 76 37 C66 44 54 41 50 40" />
-        <path className="tw tw-t1" pathLength="1" d="M50 40 C56 55 64 65 78 73" />
-        <path className="tw tw-t2" pathLength="1" d="M50 40 C44 55 40 67 34 76" />
-        <circle className="tw-knot" cx="50" cy="40" r="3.2" fill="#b9935a" stroke="none" />
+      <path ref={(e) => { R.current.v = e; }} className="tw tw-v" pathLength="1" strokeDasharray="1 3" d="M50 -3 Q50 47 50 98" />
+      <path ref={(e) => { R.current.h = e; }} className="tw tw-h" pathLength="1" strokeDasharray="1 3" d="M-3 40 Q50 40 103 40" />
+      {!back && <g ref={(e) => { R.current.bow = e; }} className="tw-bow">
+        <path ref={(e) => { R.current.l1 = e; }} className="tw tw-l1" d="M50 40 C28 17 6 25 24 37 C34 44 46 41 50 40" />
+        <path ref={(e) => { R.current.l2 = e; }} className="tw tw-l2" d="M50 40 C72 17 94 25 76 37 C66 44 54 41 50 40" />
+        <path ref={(e) => { R.current.t1 = e; }} className="tw tw-t1" d="M50 40 C56 55 64 65 78 73" />
+        <path ref={(e) => { R.current.t2 = e; }} className="tw tw-t2" d="M50 40 C44 55 40 67 34 76" />
+        <circle ref={(e) => { R.current.knot = e; }} className="tw-knot" cx="50" cy="40" r="3.2" fill="#b9935a" stroke="none" />
       </g>}
     </g>
   </svg>
@@ -32,7 +65,7 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
   const [phase, setPhase] = useState("tied"); // tied | untying | untied | opening | open | closing
   const ph_ = useRef("tied"); const setP = (p) => { ph_.current = p; setPhase(p); };
 
-  const sheetW = Math.min(box.w * 0.9, box.h * 1.3);
+  const sheetW = Math.min(box.w * 0.86, box.h * 1.02);
   const pw = sheetW / 4, ph = sheetW / ratio / 3;
   const fs = Math.max(1, (0.66 * Math.min(box.w, box.h)) / ph);
   dims.current = { pw, ph, fs };
@@ -70,11 +103,11 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
   };
   const near = (a, to) => Math.round((a - to) / 360) * 360 + to;
 
-  const untie = () => { if (ph_.current !== "tied") return; setP("untying"); setTimeout(() => { if (ph_.current === "untying") setP("untied"); }, 1900); };
+  const untie = () => { if (ph_.current !== "tied") return; setP("untying"); setTimeout(() => { if (ph_.current === "untying") setP("untied"); }, UNTIE_MS + 100); };
   const open = async () => {
     if (ph_.current !== "untied") return;
     const id = ++S.current.run; setP("opening");
-    view(S.current.rx > 20 ? 38 : S.current.rx, near(S.current.ry, 0), 700);
+    view(S.current.rx > 20 ? 24 : S.current.rx, near(S.current.ry, 0), 700);
     await tween("r", 0, 800, id); await tween("s", 0, 800, id); await tween("c1", 0, 600, id); await tween("c2", 0, 600, id); await tween("c3", 0, 600, id);
     if (S.current.run === id) setP("open");
   };
@@ -96,7 +129,7 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
   };
   const up = () => { const s = S.current; const was = s.drag; s.drag = null; if (was && s.moved < 8 && (ph_.current === "tied" || ph_.current === "untied")) main(); };
   const flip = () => view(S.current.rx, Math.round(S.current.ry / 180) * 180 + 180, 700);
-  const reset = () => view(phase === "open" ? 38 : start.rx, near(S.current.ry, 0) + (phase === "open" ? 0 : start.ry), 700);
+  const reset = () => view(phase === "open" ? 24 : start.rx, near(S.current.ry, 0) + (phase === "open" ? 0 : start.ry), 700);
 
   const panel = (r, c) => {
     const st = { width: pw, height: ph, position: "absolute", transformOrigin: "0 0", transformStyle: "preserve-3d" };
