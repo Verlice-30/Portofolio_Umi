@@ -9,6 +9,7 @@ import DuckBuilder from "../components/DuckBuilder.jsx";
 import Model3D from "../components/Model3D.jsx";
 import RuleBook3D from "../components/RuleBook3D.jsx";
 import CardViewer from "../components/CardViewer.jsx";
+import CardStack from "../components/CardStack.jsx";
 import { useLang } from "../i18n.jsx";
 
 // Penelusur folder: tampilannya hanya folder yang disusun di Drive; masuk ke folder untuk melihat isi/sub-folder.
@@ -154,7 +155,13 @@ function Folder({ node, trail, en }) {
           </div>
         )}
 
-        {c?.gallery && !c.scatter && (
+        {c?.stack && (
+          <div className="folder-block">
+            <CardStack images={c.gallery} title={clean(node.name)} en={en} ratio={c.ratio} />
+          </div>
+        )}
+
+        {c?.gallery && !c.scatter && !c.stack && (
           <div className="folder-block">
             <h2>{en ? "FILES" : "ISI FOLDER"} · {c.gallery.length}</h2>
             <div className="detail-gallery">

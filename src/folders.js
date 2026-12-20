@@ -23,7 +23,7 @@ export const CONTENT = {
   "Game/Game/Board Game Math Survival camp/Card/gold card": { cards3d: true, gallery: pages("Game/Game/Board Game Math Survival camp/Card/gold card", 31) },
   "Game/Game/Board Game Math Survival camp/Card/silver card": { cards3d: true, gallery: pages("Game/Game/Board Game Math Survival camp/Card/silver card", 31) },
   "Game/Game/Board Game Math Survival camp/Card/card tambahan": { cards3d: true, gallery: pages("Game/Game/Board Game Math Survival camp/Card/card tambahan", 6) },
-  "Game/Game/Board Game Math Survival camp/Pion": { gallery: pages("Game/Game/Board Game Math Survival camp/Pion", 5) },
+  "Game/Game/Board Game Math Survival camp/Pion": { stack: true, ratio: 1400 / 990, gallery: pages("Game/Game/Board Game Math Survival camp/Pion", 5) },
   "Game/Game/Board Game Math Survival camp/Rule Book": { rulebook: { base: enc("/portfolio/Game/Game/Board Game Math Survival camp/Rule Book/3d") } },
   "Game/Game/Board Game Math Survival camp/Box": { model: { w: 1, h: 1, d: 827 / 2962, edge: "#2f4a1f", start: { rx: 38, ry: -35 }, fit: 1.05, faces: { front: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/atas.webp"), back: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/bawah.webp"), left: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/kiri.webp"), right: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/kanan.webp"), up: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/belakang.webp"), down: enc("/portfolio/Game/Game/Board Game Math Survival camp/Box/3d/depan.webp") } } },
   "Game/Game/Board Game Math Survival camp/Box/board": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/board", 2),
@@ -32,6 +32,7 @@ export const CONTENT = {
   "Game/Game/Board Game Math Survival camp/Box/box bagian atas/tutup": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box bagian atas/tutup", 6) },
   "Game/Game/Board Game Math Survival camp/Box/box bagian bawah": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box bagian bawah", 3) },
   "Game/Game/Board Game Math Survival camp/Box/box revisi": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box revisi", 7) },
+  "Game/Game/expedition Quest/Asset": { stack: true, ratio: 4 / 3, gallery: pages("Game/Game/expedition Quest/Asset", 15) },
   "Game/Game/expedition Quest": { gallery: imgs("expedition-quest", 1), video: "/videos/Gameplay.mp4" },
   // 44 halaman, urut sesuai nama file di Drive (1.png - 44.png). Rasio = ukuran asli file.
   "Ilustrasi, Komik/Buku cerita remaja": { book: { pages: pages("Ilustrasi Komik/Buku cerita remaja", 44), ratio: 1273 / 2001 } },
