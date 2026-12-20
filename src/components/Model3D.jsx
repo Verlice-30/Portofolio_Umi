@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 // faces: front/back = w×h, left/right = d×h, up/down = w×d. Sisi tanpa gambar dicat `edge`.
 const START = { rx: 52, ry: -28 };
 
-export default function Model3D({ w, h, d, faces, edge = "#2c2418", title, start = START, en = true, grab = true, fit = 1.15 }) {
+export default function Model3D({ w, h, d, faces, edge = "#2c2418", title, start = START, en = true, grab = true, fit = 1.15, round = 0 }) {
   const stage = useRef(null);
   const obj = useRef(null);
   const st = useRef({ ...start, drag: null, auto: true, anim: false });
@@ -60,7 +60,7 @@ export default function Model3D({ w, h, d, faces, edge = "#2c2418", title, start
   const W = w * k, H = h * k, D = Math.max(d * k, 2);
   const px = (n) => `${n}px`;
   const face = (key, fw, fh, tf) => ({
-    key, style: { width: px(fw), height: px(fh), marginLeft: px(-fw / 2), marginTop: px(-fh / 2), transform: tf, background: faces[key] ? `#fff url("${faces[key]}") center / 100% 100% no-repeat` : edge },
+    key, style: { width: px(fw), height: px(fh), marginLeft: px(-fw / 2), marginTop: px(-fh / 2), transform: tf, borderRadius: round && (key === "front" || key === "back") ? `${round * 100}%` : 0, background: faces[key] ? `#fff url("${faces[key]}") center / 100% 100% no-repeat` : edge },
   });
   const list = [
     face("front", W, H, `translateZ(${D / 2}px)`),

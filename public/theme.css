@@ -380,3 +380,22 @@ body.lt .m3d-bar button { font: 800 13px var(--font-body, inherit); color: #4a36
 body.lt .m3d-bar button:hover { background: #ffd45c; }
 body.lt .m3d-title { text-align: center; margin: 10px 0 0; font-size: 13px; color: #8a7b55; }
 @media (max-width: 700px) { body.lt .m3d-stage { height: clamp(300px, 52vh, 420px); border-radius: 22px; } }
+
+body.lt .cv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; max-width: 880px; margin: 16px auto 0; }
+body.lt .cv-grid button { padding: 0; border: 2px solid #f3e4b4; border-radius: 8px; background: #fff; cursor: pointer; overflow: hidden; aspect-ratio: 2 / 3; opacity: .78; transition: transform .15s, opacity .15s; }
+body.lt .cv-grid button:hover { opacity: 1; transform: translateY(-2px); }
+body.lt .cv-grid button.on { border-color: #ffb800; opacity: 1; box-shadow: 0 0 0 2px #ffd45c; }
+body.lt .cv-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* rule book 3D */
+body.lt .rb-pos { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+body.lt .rb-pn { box-sizing: border-box; }
+body.lt .rb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: inset 0 0 0 .5px rgba(90,60,20,.28); }
+body.lt .rb-back { transform: rotateY(180deg); }
+body.lt .rb-twine { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: none; overflow: visible; filter: drop-shadow(0 1.5px 1.2px rgba(60,40,10,.45)); }
+body.lt .rb-twine .tw { stroke: #c9a56a; stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .9s ease-in; }
+body.lt .rb-twine .tw-bow { transition: opacity .5s ease .25s, transform .9s ease-in; transform-origin: 50px 60px; }
+body.lt .rb-twine.off .tw { stroke-dashoffset: 1; }
+body.lt .rb-twine.off .tw-bow { opacity: 0; transform: translateY(-14px) rotate(-18deg) scale(.7); }
+body.lt .rb-twine.off { transition: opacity .3s ease 1s; opacity: 0; }
+body.lt .rb .m3d-bar button:disabled { opacity: .5; cursor: default; }

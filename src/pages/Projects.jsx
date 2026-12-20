@@ -7,6 +7,8 @@ import ScatterArchive from "../components/ScatterArchive.jsx";
 import Lightbox from "../components/Lightbox.jsx";
 import DuckBuilder from "../components/DuckBuilder.jsx";
 import Model3D from "../components/Model3D.jsx";
+import RuleBook3D from "../components/RuleBook3D.jsx";
+import CardViewer from "../components/CardViewer.jsx";
 import { useLang } from "../i18n.jsx";
 
 // Penelusur folder: tampilannya hanya folder yang disusun di Drive; masuk ke folder untuk melihat isi/sub-folder.
@@ -137,6 +139,18 @@ function Folder({ node, trail, en }) {
         {c?.model && (
           <div className="folder-block">
             <Model3D {...c.model} title={clean(node.name)} en={en} />
+          </div>
+        )}
+
+        {c?.rulebook && (
+          <div className="folder-block">
+            <RuleBook3D {...c.rulebook} title={clean(node.name)} en={en} />
+          </div>
+        )}
+
+        {c?.cards3d && (
+          <div className="folder-block">
+            <CardViewer images={c.gallery} title={clean(node.name)} en={en} />
           </div>
         )}
 
