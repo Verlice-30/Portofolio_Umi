@@ -1,6 +1,6 @@
 // Struktur folder PERSIS seperti folder "Porto" di Google Drive. Jangan diratakan: halaman Proyek menelusuri folder ini.
 // n = nama folder, f = jumlah file langsung di folder itu (di Drive), c = sub-folder.
-export const TREE = [{"n": "Desain, Branding", "f": 0, "c": [{"n": "Personal Project", "f": 0, "c": [{"n": "Design fashion", "f": 0, "c": []}, {"n": "Design makanan", "f": 0, "c": []}, {"n": "Design maskot eiyo skin", "f": 1, "c": []}, {"n": "Design skincare & kecantikan", "f": 0, "c": []}, {"n": "NIRMANA 3D", "f": 1, "c": []}]}, {"n": "Rebranding", "f": 0, "c": [{"n": "Rebranding JN creps", "f": 0, "c": [{"n": "GSM JN Crepes", "f": 27, "c": []}, {"n": "Postingan", "f": 16, "c": []}]}, {"n": "Rebranding Koperasi Nanas Nadulang Pemalang", "f": 1, "c": [{"n": "GSM Koperasi Nanas Nadulang Pemalang", "f": 21, "c": []}]}, {"n": "Revisual Reventive", "f": 0, "c": [{"n": "GSM Katalog Reventive", "f": 12, "c": []}]}, {"n": "GSM RELOGO FPSD", "f": 1, "c": []}]}, {"n": "Thypography", "f": 0, "c": [{"n": "Fonto font", "f": 1, "c": [{"n": "Book", "f": 8, "c": []}]}, {"n": "Siger font", "f": 2, "c": [{"n": "Book", "f": 14, "c": []}]}]}]}, {"n": "Game", "f": 0, "c": [{"n": "Game", "f": 0, "c": [{"n": "Board Game Math Survival camp", "f": 0, "c": [{"n": "Box", "f": 0, "c": []}, {"n": "board", "f": 2, "c": []}, {"n": "Card", "f": 0, "c": [{"n": "card tambahan", "f": 6, "c": []}, {"n": "gold card", "f": 31, "c": []}, {"n": "silver card", "f": 31, "c": []}]}, {"n": "Pion", "f": 5, "c": []}, {"n": "Rule Book", "f": 2, "c": []}]}, {"n": "expedition Quest", "f": 22, "c": [{"n": "Asset", "f": 15, "c": []}]}]}]}, {"n": "Ilustrasi, Komik", "f": 0, "c": [{"n": "Buku cerita remaja", "f": 44, "c": []}, {"n": "Ilustrasi", "f": 13, "c": []}, {"n": "Komik", "f": 0, "c": [{"n": "Lineart Tiba-Tiba Indigo", "f": 0, "c": []}, {"n": "Mizan Pustaka", "f": 0, "c": []}, {"n": "Please Take Me!", "f": 6, "c": []}, {"n": "Tetanggaku", "f": 5, "c": []}]}, {"n": "Mizan Publishing", "f": 0, "c": []}, {"n": "Tradisional", "f": 27, "c": []}]}];
+export const TREE = [{"n": "Desain, Branding", "f": 0, "c": [{"n": "Personal Project", "f": 0, "c": [{"n": "Design fashion", "f": 0, "c": []}, {"n": "Design makanan", "f": 0, "c": []}, {"n": "Design maskot eiyo skin", "f": 1, "c": []}, {"n": "Design skincare & kecantikan", "f": 0, "c": []}, {"n": "NIRMANA 3D", "f": 1, "c": []}]}, {"n": "Rebranding", "f": 0, "c": [{"n": "Rebranding JN creps", "f": 0, "c": [{"n": "GSM JN Crepes", "f": 27, "c": []}, {"n": "Postingan", "f": 16, "c": []}]}, {"n": "Rebranding Koperasi Nanas Nadulang Pemalang", "f": 1, "c": [{"n": "GSM Koperasi Nanas Nadulang Pemalang", "f": 21, "c": []}]}, {"n": "Revisual Reventive", "f": 0, "c": [{"n": "GSM Katalog Reventive", "f": 12, "c": []}]}, {"n": "GSM RELOGO FPSD", "f": 1, "c": []}]}, {"n": "Thypography", "f": 0, "c": [{"n": "Fonto font", "f": 1, "c": [{"n": "Book", "f": 8, "c": []}]}, {"n": "Siger font", "f": 2, "c": [{"n": "Book", "f": 14, "c": []}]}]}]}, {"n": "Game", "f": 0, "c": [{"n": "Game", "f": 0, "c": [{"n": "Board Game Math Survival camp", "f": 0, "c": [{"n": "Box", "f": 0, "c": []}, {"n": "board", "f": 2, "c": []}, {"n": "Card", "f": 0, "c": [{"n": "card tambahan", "f": 6, "c": []}, {"n": "gold card", "f": 31, "c": []}, {"n": "silver card", "f": 31, "c": []}]}, {"n": "Pion", "f": 5, "c": []}, {"n": "Rule Book", "f": 2, "c": []}]}, {"n": "expedition Quest", "f": 22, "c": [{"n": "Asset", "f": 15, "c": []}]}]}]}, {"n": "Ilustrasi, Komik", "f": 0, "c": [{"n": "Buku cerita remaja", "f": 44, "c": []}, {"n": "Ilustrasi", "f": 13, "c": []}, {"n": "Komik", "f": 0, "c": [{"n": "Lineart Tiba-Tiba Indigo", "f": 0, "c": []}, {"n": "Mizan Pustaka", "f": 0, "c": []}, {"n": "Please Take Me!", "f": 6, "c": []}, {"n": "Tetanggaku", "f": 5, "c": []}]}, {"n": "Mizan Publishing", "f": 0, "c": [{"n": "komik strip KKPK", "f": 0, "c": [{"n": "Topi", "f": 5, "c": []}, {"n": "Terlambat", "f": 5, "c": []}, {"n": "Jurus melawan pocong", "f": 5, "c": []}, {"n": "Kuliner", "f": 5, "c": []}, {"n": "Semak bergerak", "f": 5, "c": []}, {"n": "Skincare palsu", "f": 4, "c": []}, {"n": "Ayam warna warni", "f": 5, "c": []}]}]}, {"n": "Tradisional", "f": 27, "c": []}]}];
 
 import PORTO from "./portoFiles.json";
 
@@ -36,6 +36,13 @@ export const CONTENT = {
   // Tanpa "Green Chemistry" (interim #11); semua gambar lain dari Drive + 2 ilustrasi interim yang belum ada di Drive-import.
   "Ilustrasi, Komik/Ilustrasi": { scatter: true, gallery: pages("Ilustrasi Komik/Ilustrasi", 10) },
   "Ilustrasi, Komik/Komik/Please Take Me!": { gallery: imgs("webtoon", 6) },
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Topi": { gallery: pages("Ilustrasi Komik/Mizan Publishing/komik strip KKPK/Topi", 5) },
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Terlambat": { gallery: pages("Ilustrasi Komik/Mizan Publishing/komik strip KKPK/Terlambat", 5) },
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Jurus melawan pocong": { gallery: pages("Ilustrasi Komik/Mizan Publishing/komik strip KKPK/Jurus melawan pocong", 5) },
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Kuliner": { gallery: pages("Ilustrasi Komik/Mizan Publishing/komik strip KKPK/Kuliner", 5) },
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Semak bergerak": { gallery: pages("Ilustrasi Komik/Mizan Publishing/komik strip KKPK/Semak bergerak", 5) },
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Skincare palsu": { gallery: pages("Ilustrasi Komik/Mizan Publishing/komik strip KKPK/Skincare palsu", 4) },
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Ayam warna warni": { gallery: pages("Ilustrasi Komik/Mizan Publishing/komik strip KKPK/Ayam warna warni", 5) },
   "Ilustrasi, Komik/Tradisional": { gallery: imgs("tradisional", 27) },
 };
 
@@ -60,6 +67,14 @@ export const DRIVE = {
   "Game/Game/Board Game Math Survival camp/Rule Book": D("1EG8OsdboGv-8AtoamOVlDP4VfKNQi13k"),
   "Game/Game/expedition Quest": D("1_GjpJSPI8ofJhhGdfEaMQVScemCnZKjU"),
   "Ilustrasi, Komik/Buku cerita remaja": D("10FN3BO2ZEoUzp2Pwj3RQD4-rxpqklExI"),
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/komik strip KKPK": D("1rvM6V9ua7uu45ub33GTuJMITparC4OC8"),
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Topi": D("10fyoJNl-2U2iCeXI5k9WAeqi5NQ0jz5R"),
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Terlambat": D("10ZToHAiN-p8MGFUineNtrqI6HoT05wG7"),
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Jurus melawan pocong": D("10gTB4D02r4wo7Gx095eOkI-mmuRsiLIK"),
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Kuliner": D("10jtYS7ScSflH9sgbN0GkcwvUZpXzFxY0"),
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Semak bergerak": D("10nAPcLVl4bJKkZnBry4xLaPm9BeqnJ55"),
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Skincare palsu": D("10XNVJynfQung6hEaTfcUJ_gI19sbk060"),
+  "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Ayam warna warni": D("10MY0BwFjOr85mBGGVnFubglWVAl5gpVg"),
   "Ilustrasi, Komik/Ilustrasi": D("1jRIGCl72dA-WfrPdrwNa0h4RnyvLebW9"),
 };
 
