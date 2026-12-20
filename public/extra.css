@@ -401,7 +401,7 @@ button.secondary-btn { background: transparent; font-family: inherit; cursor: po
 .fb2-book:not(.is-closed-front):not(.is-closed-back)::after { content: ""; position: absolute; left: 50%; top: 0; width: 6%; height: 100%;
   transform: translateX(-50%); pointer-events: none; z-index: 2000;
   background: radial-gradient(ellipse at center, rgba(0,0,0,.28), rgba(0,0,0,0) 70%); }
-.fb-spread.fb-full { }
+.fb.fb-spread.fb-full { width: auto; max-width: none; }
 .fb-full.fb-spread .fb-stage { width: min(calc(100vw - 60px), calc((100vh - 190px) * var(--fb-ratio))); }
 .fb-spread .fb-hint::after { content: ""; }
 
