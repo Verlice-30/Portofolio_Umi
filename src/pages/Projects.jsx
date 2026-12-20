@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ROOT, find, isPass, deepPath } from "../folders.js";
 import Flipbook from "../components/Flipbook.jsx";
 import ScatterArchive from "../components/ScatterArchive.jsx";
+import IGPost from "../components/IGPost";
 import Lightbox from "../components/Lightbox.jsx";
 import DuckBuilder from "../components/DuckBuilder.jsx";
 import Model3D from "../components/Model3D.jsx";
@@ -141,6 +142,12 @@ function Folder({ node, trail, en }) {
           );
         })()}
 
+        {c?.ig && c.gallery && (
+          <div className="folder-block">
+            <IGPost images={c.gallery} title={clean(node.name)} sub={clean(trail[trail.length - 2]?.name ?? "")} />
+          </div>
+        )}
+
         {c?.reader && c.gallery && (
           <div className="folder-block">
             {c.readerTitle && <h2>{c.readerTitle}</h2>}
@@ -196,7 +203,7 @@ function Folder({ node, trail, en }) {
           </div>
         )}
 
-        {c?.gallery && !c.scatter && !c.stack && !c.reader && (
+        {c?.gallery && !c.scatter && !c.stack && !c.reader && !c.ig && (
           <div className="folder-block">
             <h2>{en ? "FILES" : "ISI FOLDER"} · {c.gallery.length}</h2>
             <div className="detail-gallery">
