@@ -124,7 +124,7 @@ function Folder({ node, trail, en }) {
             <div className="folder-block">
               <article className="wt-card" style={{ "--wt": w.tone, "--wt-ink": w.ink }}>
                 <div className="wt-head">
-                  <img className={"wt-cover" + (w.round ? " round" : "")} src={w.cover} alt={w.title} />
+                  <img className={"wt-cover" + (w.round ? " round" : "") + (w.portrait ? " portrait" : "")} src={w.cover} alt={w.title} />
                   <div className="wt-meta">
                     <p className="wt-genres">{w.genres.map((g) => <span key={g}>{g}</span>)}</p>
                     <h2>{w.title}</h2>

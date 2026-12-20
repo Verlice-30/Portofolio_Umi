@@ -41,7 +41,7 @@ export const CONTENT = {
     synopsis: "Lily, seorang gadis yang dari kecil tidak merasakan kebahagiaan di hidupnya. Namun pada suatu hari Lily akhirnya mendapatkan kebahagiaan di keluarga barunya. Pada ulang tahunnya yang ke 10 lily akan merayakan ulang tahunnya bersama keluarganya, namun sebuah kemalangan terjadi. Sebuah kecelakaan besar telah mengubah seluruh hidup lily, akan kah lily dapat beradaptasi dengan hidupnya yang baru, yang membuatnya melihat hal yang tidak bisa dilihat orang lain?" } },
   "Ilustrasi, Komik/Komik/Lineart Tiba-Tiba Indigo": { webtoon: {
     title: "Tiba-Tiba Indigo", creator: "FAN.NDIA_KOMIK", role: "Lineart", genres: ["Slice of life"], tone: "#8fdcff", ink: "#16324a",
-    cover: "/images/webtoon-cover-indigo.webp", url: "https://www.webtoons.com/id/slice-of-life/tiba-tiba-indigo/list?title_no=9285", platform: "WEBTOON",
+    cover: "/images/webtoon-cover-indigo.webp", portrait: true, url: "https://www.webtoons.com/id/slice-of-life/tiba-tiba-indigo/list?title_no=9285", platform: "WEBTOON",
     synopsis: "Setelah terkena musibah yang membuat matanya buta, Aren beruntung mendapatkan seorang donor mata. Semua berlangsung lancar, namun ternyata... pengelihatan baru Aren membuatnya bisa melihat makhluk halus! Apakah ini berkah atau musibah? Bisakah Aren terbiasa dengan kemampuannya ini?" } },
   "Ilustrasi, Komik/Komik/Tetanggaku": { reader: true, gallery: pages("Ilustrasi Komik/Komik/Tetanggaku", 1) },
   "Ilustrasi, Komik/Mizan Publishing/komik strip KKPK/Topi": { gallery: pages("Ilustrasi Komik/Mizan Publishing/komik strip KKPK/Topi", 5) },
