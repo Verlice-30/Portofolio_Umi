@@ -143,6 +143,7 @@ function Folder({ node, trail, en }) {
 
         {c?.reader && c.gallery && (
           <div className="folder-block">
+            {c.readerTitle && <h2>{c.readerTitle}</h2>}
             <div className="wt-reader">
               {c.gallery.map((src, i) => (
                 <img key={src} src={src} alt={`${clean(node.name)} ${i + 1}`} loading="lazy" onClick={() => setLb(i)} />
