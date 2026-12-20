@@ -6,6 +6,7 @@ import Flipbook from "../components/Flipbook.jsx";
 import ScatterArchive from "../components/ScatterArchive.jsx";
 import Lightbox from "../components/Lightbox.jsx";
 import DuckBuilder from "../components/DuckBuilder.jsx";
+import Model3D from "../components/Model3D.jsx";
 import { useLang } from "../i18n.jsx";
 
 // Penelusur folder: tampilannya hanya folder yang disusun di Drive; masuk ke folder untuk melihat isi/sub-folder.
@@ -130,6 +131,12 @@ function Folder({ node, trail, en }) {
         {c?.scatter && (
           <div className="folder-block">
             <ScatterArchive images={c.gallery} title={clean(node.name) + " Archives"} auto={clean(node.name) !== "Ilustrasi"} bgWords={clean(node.name) === "Ilustrasi" ? undefined : [clean(node.name), "Gallery"]} />
+          </div>
+        )}
+
+        {c?.model && (
+          <div className="folder-block">
+            <Model3D {...c.model} title={clean(node.name)} en={en} />
           </div>
         )}
 

@@ -24,7 +24,9 @@ export const CONTENT = {
   "Game/Game/Board Game Math Survival camp/Card/silver card": { gallery: pages("Game/Game/Board Game Math Survival camp/Card/silver card", 31) },
   "Game/Game/Board Game Math Survival camp/Card/card tambahan": { gallery: pages("Game/Game/Board Game Math Survival camp/Card/card tambahan", 6) },
   "Game/Game/Board Game Math Survival camp/Pion": { gallery: pages("Game/Game/Board Game Math Survival camp/Pion", 5) },
-  "Game/Game/Board Game Math Survival camp/Box/board": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/board", 2) },
+  "Game/Game/Board Game Math Survival camp/Box/board": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/board", 2),
+    // papan 5 mm (asumsi sisi 40 cm → tebal 1,25% dari sisi)
+    model: { w: 1, h: 1, d: 0.0125, fit: 1.2, edge: "#2c2418", start: { rx: 58, ry: -32 }, faces: { front: pages("Game/Game/Board Game Math Survival camp/Box/board", 2)[0], back: pages("Game/Game/Board Game Math Survival camp/Box/board", 2)[1] } } },
   "Game/Game/Board Game Math Survival camp/Box/box bagian atas/tutup": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box bagian atas/tutup", 6) },
   "Game/Game/Board Game Math Survival camp/Box/box bagian bawah": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box bagian bawah", 3) },
   "Game/Game/Board Game Math Survival camp/Box/box revisi": { gallery: pages("Game/Game/Board Game Math Survival camp/Box/box revisi", 7) },

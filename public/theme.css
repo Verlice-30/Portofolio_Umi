@@ -366,3 +366,17 @@ body.lt .root-folder ul { list-style: none; margin: 4px 0 8px; padding: 0; displ
 body.lt .root-folder li { font-size: 12.5px; color: #8a7b55; background: #fff8e1; border: 1px solid #f3e4b4; border-radius: 999px; padding: 3px 11px; }
 body.lt .root-go { margin-top: auto; font-weight: 800; font-size: 13px; color: #d99a00; letter-spacing: .5px; }
 @media (max-width: 800px) { body.lt .root-folders { grid-template-columns: 1fr; gap: 16px; } body.lt .root-folder h3 { font-size: 23px; } }
+
+/* model 3D (board, box, rule book) */
+body.lt .m3d { max-width: 880px; margin: 0 auto 8px; }
+body.lt .m3d-stage { position: relative; height: clamp(340px, 62vh, 560px); display: grid; place-items: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 28px; background: radial-gradient(ellipse at 50% 38%, #fffdf3 0%, #fff6d6 70%, #ffefb8 100%); border: 2px dashed #ffe3a0; overflow: hidden; }
+body.lt .m3d-stage:active { cursor: grabbing; }
+body.lt .m3d-obj { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+body.lt .m3d-face { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+body.lt .m3d-shadow { position: absolute; bottom: 16px; left: 50%; height: 16px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(120,90,10,.22), rgba(120,90,10,0) 70%); pointer-events: none; }
+body.lt .m3d-bar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 12px 4px 0; flex-wrap: wrap; }
+body.lt .m3d-hint { margin-right: auto; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #a8975f; }
+body.lt .m3d-bar button { font: 800 13px var(--font-body, inherit); color: #4a3600; background: #fff; border: 2px solid #ffd45c; border-radius: 999px; padding: 6px 16px; cursor: pointer; box-shadow: 0 2px 0 #f0c040; }
+body.lt .m3d-bar button:hover { background: #ffd45c; }
+body.lt .m3d-title { text-align: center; margin: 10px 0 0; font-size: 13px; color: #8a7b55; }
+@media (max-width: 700px) { body.lt .m3d-stage { height: clamp(300px, 52vh, 420px); border-radius: 22px; } }
