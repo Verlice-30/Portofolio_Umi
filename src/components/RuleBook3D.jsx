@@ -6,12 +6,30 @@ const G = 0.6; // jarak antar lapisan kertas (px)
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const COL = { 1: [1, 1], 2: [-1, -1], 3: [1, 1] }; // [arah putar, arah offset]
 
+function Twine({ back, pw, ph, phase }) {
+  return (
+  <svg className={"rb-twine" + (phase === "tied" ? "" : phase === "untying" ? " off" : " gone")} style={{ width: pw, height: ph, transform: back ? `rotateY(180deg) translateZ(${14 * G + 2}px)` : "translateZ(2px)" }} viewBox="0 0 100 95" overflow="visible">
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path className="tw tw-v" pathLength="1" d="M50 -3 L50 98" />
+      <path className="tw tw-h" pathLength="1" d="M-3 40 L103 40" />
+      {!back && <g className="tw-bow">
+        <path className="tw tw-l1" pathLength="1" d="M50 40 C28 17 6 25 24 37 C34 44 46 41 50 40" />
+        <path className="tw tw-l2" pathLength="1" d="M50 40 C72 17 94 25 76 37 C66 44 54 41 50 40" />
+        <path className="tw tw-t1" pathLength="1" d="M50 40 C56 55 64 65 78 73" />
+        <path className="tw tw-t2" pathLength="1" d="M50 40 C44 55 40 67 34 76" />
+        <circle className="tw-knot" cx="50" cy="40" r="3.2" fill="#b9935a" stroke="none" />
+      </g>}
+    </g>
+  </svg>
+);
+}
+
 export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true, start = { rx: 42, ry: -8 } }) {
   const stage = useRef(null), rot = useRef(null), pos = useRef(null), obj = useRef(null);
   const S = useRef({ rx: start.rx, ry: start.ry, v: { r: 1, s: 1, c1: 1, c2: 1, c3: 1 }, drag: null, moved: 0, run: 0 });
   const dims = useRef({ pw: 100, ph: 140, fs: 1 });
   const [box, setBox] = useState({ w: 600, h: 440 });
-  const [phase, setPhase] = useState("tied"); // tied | untied | opening | open | closing
+  const [phase, setPhase] = useState("tied"); // tied | untying | untied | opening | open | closing
   const ph_ = useRef("tied"); const setP = (p) => { ph_.current = p; setPhase(p); };
 
   const sheetW = Math.min(box.w * 0.9, box.h * 1.3);
@@ -52,7 +70,7 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
   };
   const near = (a, to) => Math.round((a - to) / 360) * 360 + to;
 
-  const untie = () => { if (ph_.current !== "tied") return; setP("untied"); };
+  const untie = () => { if (ph_.current !== "tied") return; setP("untying"); setTimeout(() => { if (ph_.current === "untying") setP("untied"); }, 1900); };
   const open = async () => {
     if (ph_.current !== "untied") return;
     const id = ++S.current.run; setP("opening");
@@ -101,23 +119,7 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
   const hint = phase === "tied" ? (en ? "Click to untie the twine" : "Klik untuk melepas tali")
     : phase === "untied" ? (en ? "Click to unfold" : "Klik untuk membuka lipatan")
     : phase === "open" ? (en ? "Drag to rotate" : "Geser untuk memutar") : "";
-  const mainLabel = phase === "tied" ? (en ? "Untie" : "Lepas tali") : phase === "untied" ? (en ? "Unfold" : "Buka lipatan") : phase === "open" ? (en ? "Fold" : "Lipat lagi") : "…";
-
-  const Twine = ({ back }) => (
-    <svg className={"rb-twine" + (phase !== "tied" ? " off" : "")} style={{ width: pw, height: ph, transform: back ? `rotateY(180deg) translateZ(${14 * G + 2}px)` : "translateZ(2px)" }} viewBox="0 0 100 95" overflow="visible">
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path className="tw" pathLength="1" d="M50 -3 L50 98" />
-        <path className="tw" pathLength="1" d="M-3 40 L103 40" />
-        {!back && <g className="tw-bow">
-          <path className="tw" pathLength="1" d="M50 40 C28 17 6 25 24 37 C34 44 46 41 50 40" />
-          <path className="tw" pathLength="1" d="M50 40 C72 17 94 25 76 37 C66 44 54 41 50 40" />
-          <path className="tw" pathLength="1" d="M50 40 C56 55 64 65 78 73" />
-          <path className="tw" pathLength="1" d="M50 40 C44 55 40 67 34 76" />
-          <circle cx="50" cy="40" r="3.2" fill="#b9935a" stroke="none" />
-        </g>}
-      </g>
-    </svg>
-  );
+  const mainLabel = phase === "untying" ? "…" : phase === "tied" ? (en ? "Untie" : "Lepas tali") : phase === "untied" ? (en ? "Unfold" : "Buka lipatan") : phase === "open" ? (en ? "Fold" : "Lipat lagi") : "…";
 
   return (
     <div className="m3d rb">
@@ -127,7 +129,7 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
           <div className="rb-pos" ref={pos} style={{ transformStyle: "preserve-3d" }}>
             <div ref={obj} className="rb-obj" style={{ transformStyle: "preserve-3d", position: "absolute", left: 0, top: 0 }}>
               {panel(0, 0)}
-              <div className="rb-tw-wrap" style={{ transformStyle: "preserve-3d" }}><Twine /><Twine back /></div>
+              <div className="rb-tw-wrap" style={{ transformStyle: "preserve-3d" }}><Twine pw={pw} ph={ph} phase={phase} /><Twine back pw={pw} ph={ph} phase={phase} /></div>
             </div>
           </div>
         </div>
@@ -135,7 +137,7 @@ export default function RuleBook3D({ base, ratio = 7047 / 5000, title, en = true
       </div>
       <div className="m3d-bar">
         <span className="m3d-hint">{hint}</span>
-        <button type="button" onClick={main} disabled={phase === "opening" || phase === "closing"}>{mainLabel}</button>
+        <button type="button" onClick={main} disabled={phase === "untying" || phase === "opening" || phase === "closing"}>{mainLabel}</button>
         {phase === "untied" && <button type="button" onClick={retie}>{en ? "Tie again" : "Ikat lagi"}</button>}
         <button type="button" onClick={flip}>{en ? "Flip over" : "Balik"}</button>
         <button type="button" onClick={reset}>Reset</button>
