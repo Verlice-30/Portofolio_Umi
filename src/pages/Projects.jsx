@@ -162,7 +162,18 @@ function Folder({ node, trail, en }) {
 
         {c?.book && (
           <div className="folder-block">
-            <Flipbook pages={c.book.pages} title={clean(node.name)} ratio={c.book.ratio} />
+            <Flipbook pages={c.book.pages} title={c.bookTitle || clean(node.name)} ratio={c.book.ratio} />
+          </div>
+        )}
+
+        {c?.duo && (
+          <div className="folder-block duo">
+            {c.duo.map((d) => (
+              <div className="duo-col" key={d.title}>
+                <h2>{d.title} · {d.images.length}</h2>
+                <CardStack images={d.images} title={d.title} en={en} ratio={d.ratio} />
+              </div>
+            ))}
           </div>
         )}
 

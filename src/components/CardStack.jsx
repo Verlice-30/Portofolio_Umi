@@ -7,6 +7,7 @@ export default function CardStack({ images, title, en = true, ratio = 4 / 3 }) {
   const [i, setI] = useState(0);
   const [fly, setFly] = useState(0); // arah kartu atas yang lagi terbang keluar (-1 / 1)
   const busy = useRef(false);
+  const root = useRef(null);
   const wrap = (k) => ((k % n) + n) % n;
 
   const next = (dir = 1) => {
@@ -18,7 +19,7 @@ export default function CardStack({ images, title, en = true, ratio = 4 / 3 }) {
   const prev = () => { if (!busy.current && n > 1) setI((v) => wrap(v - 1)); };
 
   useEffect(() => {
-    const el = document.getElementById("cs-root");
+    const el = root.current;
     const onKey = (e) => {
       if (!el || !el.contains(document.activeElement)) return;
       if (e.key === "ArrowRight") next(1);
@@ -30,7 +31,7 @@ export default function CardStack({ images, title, en = true, ratio = 4 / 3 }) {
 
   const show = Math.min(n, 4);
   return (
-    <div className="cs" id="cs-root" tabIndex={0} aria-label={title}>
+    <div className="cs" ref={root} tabIndex={0} aria-label={title}>
       <div className="cs-stage" style={{ aspectRatio: String(ratio) }}>
         {images.map((src, k) => {
           const d = wrap(k - i);

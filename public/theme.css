@@ -478,3 +478,10 @@ body.lt .ig-cap { padding: 6px 16px 16px; color: #4a3600; }
   body.lt .folder-tabgroup:last-child { position: sticky; top: 62px; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-top: 2px; padding-bottom: 4px; box-shadow: 0 6px 14px -10px rgba(120,90,0,.25); }
   body.lt .folder-tabgroup:not(:last-child) { margin-bottom: 2px; }
 }
+
+/* duo: dua tumpukan kartu sejejer */
+body.lt .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+body.lt .duo-col { min-width: 0; }
+body.lt .duo-col h2 { margin-top: 0; }
+body.lt .duo .cs-hint { display: none; }
+@media (max-width: 700px) { body.lt .duo { grid-template-columns: 1fr; gap: 36px; } }
