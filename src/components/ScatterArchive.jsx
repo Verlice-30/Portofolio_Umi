@@ -80,14 +80,17 @@ export default function ScatterArchive({ images, title = "Illustration Archives"
       }
       return { items: [...fills, ...list], height: total + 100 };
     }
+    // gambar pertama = "hero": besar, di tengah paling atas; sisanya disebar di bawahnya
+    const heroW = (cols === 2 ? 0.88 : 0.52) * W, heroH = heroW * (ratio[images[0]] ?? 0.7), shift = heroH + 0.06 * W;
     const out = images.map((src, i) => {
-      const [l, wp, ty] = SLOTS[i % 10], far = [1, 3, 7].includes(i % 10);
-      const w = (wp / 100) * W, top = (ty + Math.floor(i / 10) * PITCH) * W + 40;
+      if (i === 0) return { src, i, far: false, w: heroW, left: (W - heroW) / 2, top: 40, rot: -1.5, depth: 0.9, delay: 0 };
+      const j = i - 1, [l, wp, ty] = SLOTS[j % 10], far = [1, 3, 7].includes(j % 10);
+      const w = (wp / 100) * W, top = (ty + Math.floor(j / 10) * PITCH) * W + 40 + shift;
       return { src, i, far, w, left: (l / 100) * W, top, rot: (rnd(i + 21) - 0.5) * 10, depth: far ? 0.45 : 1.3, delay: rnd(i + 5) * 2 };
     });
     const fill = FILL.map(([l, wp, ty], k) => {
       const i = (k * 3 + 2) % images.length, w = (wp / 100) * W;
-      return { src: images[i], i, far: true, fill: true, w, left: (l / 100) * W, top: ty * W + 40, rot: (rnd(k + 60) - 0.5) * 16, depth: 0.25, delay: rnd(k + 70) * 2 };
+      return { src: images[i], i, far: true, fill: true, w, left: (l / 100) * W, top: ty * W + 40 + shift, rot: (rnd(k + 60) - 0.5) * 16, depth: 0.25, delay: rnd(k + 70) * 2 };
     });
     const all = [...fill, ...out];
     return { items: all, height: Math.max(...all.map((o) => o.top + o.w * (ratio[o.src] ?? 1.3))) + 140 };

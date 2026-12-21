@@ -36,7 +36,7 @@ export const CONTENT = {
   "Ilustrasi, Komik/Cergam Ello and a Wizard": { book: { pages: pages("Ilustrasi Komik/Cergam Ello and a Wizard", 8), ratio: 841.92 / 595.5 } },
   "Ilustrasi, Komik/Buku cerita remaja": { book: { pages: pages("Ilustrasi Komik/Buku cerita remaja", 44), ratio: 1273 / 2001 } },
   // Tanpa "Green Chemistry" (interim #11); semua gambar lain dari Drive + 2 ilustrasi interim yang belum ada di Drive-import.
-  "Ilustrasi, Komik/Ilustrasi": { scatter: true, gallery: pages("Ilustrasi Komik/Ilustrasi", 11) },
+  "Ilustrasi, Komik/Ilustrasi": { scatter: true, gallery: (() => { const g = pages("Ilustrasi Komik/Ilustrasi", 11); return [g[10], ...g.slice(0, 10)]; })() },
   "Ilustrasi, Komik/Komik/Please Take Me!": { gallery: imgs("webtoon", 6), webtoon: {
     title: "Please Take Me!", creator: "Bubictheredpanda", verified: true, genres: ["Romantis", "Horor"], tone: "#ff3181", ink: "#fff",
     cover: "/images/webtoon-cover-ptm.webp", round: true, url: "https://www.webtoons.com/id/canvas/please-take-me/list?title_no=1020325", platform: "WEBTOON CANVAS",
