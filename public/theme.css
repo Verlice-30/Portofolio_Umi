@@ -470,3 +470,11 @@ body.lt .ig-dots button { width: 7px; height: 7px; padding: 0; border-radius: 50
 body.lt .ig-dots button.on { background: #ffb938; transform: scale(1.35); }
 body.lt .ig-cap { padding: 6px 16px 16px; color: #4a3600; }
 @media (hover: none) { body.lt .ig-nav { display: none; } }
+
+/* Tab folder: di laptop cuma baris terdalam yang nempel (sticky), baris atasnya ikut scroll supaya layar nggak sempit */
+@media (min-width: 900px) {
+  body.lt .folder-tabs { display: contents; }
+  body.lt .folder-tabgroup { padding: 0 10%; background: transparent; }
+  body.lt .folder-tabgroup:last-child { position: sticky; top: 62px; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-top: 2px; padding-bottom: 4px; box-shadow: 0 6px 14px -10px rgba(120,90,0,.25); }
+  body.lt .folder-tabgroup:not(:last-child) { margin-bottom: 2px; }
+}
